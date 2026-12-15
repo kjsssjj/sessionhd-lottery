@@ -1,0 +1,33 @@
+{
+  "_about": "W3 前端对账：线上 102 项互动功能 ↔ 项目客户端/大屏产物。由子智能体 sa-0-a8e9e963 产出，助手已抽样复核。",
+  "_verified_by_helper": {
+    "screen_route_count": "独立复算 = 87（与子智能体一致）",
+    "data_patterns_count": "独立复算 = 101（子智能体报 100，差 1）",
+    "missing_two": "独立复核 = 是，且与助手早先在配置页亲见「该两项无设置按钮」一致"
+  },
+  "total": 102,
+  "counts": { "full": 89, "shell": 11, "missing": 2 },
+  "missing": ["年会抽奖", "3D摇一摇"],
+  "missing_evidence": "route:null 且无设置按钮；全仓仅 live-hudong-102.json / live-hudong-routes.json 出现这两个名字；data/patterns/ 无对应 code；三端产物无任何对应物",
+  "shell": [
+    { "name": "头像边框", "why": "无独立互动页；仅 /auth/passed/avatar/frame/list 配置 + clientapp avatar 渲染分支 frameStatus" },
+    { "name": "漫画头像", "why": "仅 clientapp photograph.cartoonStatus 开关 + /auth/passed/avatar/cartoon/list，无独立页" },
+    { "name": "版权信息", "why": "仅屏幕水印分支 showHudong(\"copyright\")，无玩法页" },
+    { "name": "霸屏", "why": "仅 /weixin/chat/pa + 后台配置，clientapp/screen 无专属路由" },
+    { "name": "超级弹幕", "why": "仅 /weixin/chat/super_barrage + 共享消息墙内分支，无专属页" },
+    { "name": "赞赞赞", "why": "仅 /weixin/chat/zan + 屏幕 zanStatus 分支，无专属页" },
+    { "name": "虚拟角色", "why": "仅活动清单配置 + 屏幕 virtual.* 消息分支，无专属页" },
+    { "name": "红包总榜", "why": "仅屏幕 hudongCode:\"overall\" 面板配置，无专属路由" },
+    { "name": "位置限制", "why": "仅 /auth/passed/location/config + clientapp N.location() 校验，无独立互动页" },
+    { "name": "活动直播", "why": "仅 clientapp live 分支 + /m/activity/other/live 配置，无专属页面" },
+    { "name": "活动微站", "why": "仅 clientapp h5site 图片分支 + 配置，无专属页" }
+  ],
+  "shell_caveat": "★ 这 11 项在共享组件/客户端内确有逻辑分支，按更宽口径可计入「有实现」；本表按硬口径（可运行可渲染实体＝专属页面/路由/组件）归类。报数时须分开说。",
+  "evidence_samples": {
+    "full_screen": "output/screen/js/index.29926703.js 内置路由表 87 条 {path,name,component}，全部绑定真实 chunk",
+    "full_clientapp": "output/clientapp/js/*.js 含 pages/winning/rain、pages/lottery/avatar、pages/game/answer 等",
+    "full_data": "data/patterns/<code>.json 101 份",
+    "full_server": "server/lottery_state.py 为 winning 族种默认轮次"
+  },
+  "method": "name→hudongCode 映射（live-hudong-routes.json + data/decrypted/live_hudong_categories.json）→ 提取 screen 路由数组 87 条 / clientapp pages 清单 ~109 个 → 交叉核对 data/patterns/、server/*.py、Hudong*/Game* 后台组件"
+}

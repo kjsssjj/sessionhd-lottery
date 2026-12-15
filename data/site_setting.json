@@ -1,0 +1,14 @@
+{
+ "skinCode": "acquiesce",
+ "homeBgType": "v",
+ "homeBg": "/m/material/asset/21",
+ "homeVideo": "/admin/cdn-res/yjhdv3/20211022/59884ddb02e24c6da7a44849cc57d6ef.mp4",
+ "signinBgType": "v",
+ "signinBg": "/admin/cdn-static/yjhdv3/core/20200908/32ff22078cea48aa886fd454d5357e94.jpg",
+ "signinVideo": "/admin/cdn-res/yjhdv3/20211022/59884ddb02e24c6da7a44849cc57d6ef.mp4",
+ "clientBg": "/admin/cdn-res/yjhdv3/20211022/c7a5f78655db4c82ab3a546ec8f4fa9d.jpg",
+ "pageAni": "fade",
+ "screenQrBorder": "/admin/cdn-res/yjhdv3/20220222/f43038a301a64360bc7262a1d71ccd67.png",
+ "bgmList": [],
+ "clientBanner": ""
+}

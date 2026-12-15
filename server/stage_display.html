@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<title>统一舞台</title>
+<style>
+:root{--accent:#5b8cff;--back:#101522;--fg:#fff}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;background:#05070b;color:var(--fg);font-family:system-ui,sans-serif;overflow:hidden}
+#viewport{height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:clamp(8px,2vw,24px)}
+header,footer{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#title{font-size:clamp(17px,2.4vw,30px);font-weight:700;letter-spacing:.03em}
+#status{color:#aab7ca;font-size:12px}
+button,select,input{font:inherit;color:var(--fg);background:#121a2acc;border:1px solid #ffffff30;border-radius:8px;padding:8px 11px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}
+#stage{position:relative;place-self:center;aspect-ratio:16/9;width:min(100%,calc((100vh - 138px)*1.7778));max-height:calc(100vh - 138px);overflow:hidden;border-radius:12px;background:var(--back) center/cover no-repeat;box-shadow:0 12px 60px #000a}
+#stage video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#game{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:1}
+#fallback{position:absolute;z-index:2;inset:0;display:grid;place-items:center;text-align:center;padding:5%;background:radial-gradient(ellipse at 70% 20%,color-mix(in srgb,var(--accent) 25%,transparent),transparent 42%),linear-gradient(145deg,#101522,#070a10)}
+#fallback[hidden]{display:none}
+.card{max-width:760px;padding:clamp(20px,5vw,70px);border:1px solid #ffffff30;border-radius:22px;background:#0a0f1dcc;box-shadow:0 18px 70px #0008}
+.eyebrow{color:var(--accent);font-size:clamp(11px,1.3vw,16px);text-transform:uppercase;letter-spacing:.2em}
+h1{font-size:clamp(28px,6vw,76px);margin:10px 0}
+#rules{font-size:clamp(13px,1.6vw,20px);color:#c6d0df;white-space:pre-wrap}
+#mediaRow{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:24px}
+#mediaRow img{max-width:140px;max-height:100px;object-fit:contain}
+#controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+header>div:first-child{flex:0 0 auto;max-width:22%}
+#controls button,#controls select{padding:6px 9px;font-size:13px}
+#controls input[type=range]{width:80px;padding:0}
+#volume{width:100px;padding:0}
+#qrbox{display:none;position:absolute;z-index:4;right:14px;top:14px;background:#fff;color:#111;padding:10px;border-radius:8px;max-width:180px;text-align:center}
+#qrbox img{display:block;width:130px;height:130px;object-fit:contain}
+#qrbox small{display:block;max-width:150px;overflow-wrap:anywhere;margin-top:5px}
+.round-actions{display:flex;gap:6px}
+@media(max-aspect-ratio:4/3){#viewport{grid-template-rows:auto 1fr auto}#stage{width:min(100%,calc((100vh - 154px)*1.7778))}#status{display:none}header{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="viewport">
+  <header>
+    <div><div id="title">活动现场</div><div id="status">正在连接舞台配置…</div></div>
+    <div id="controls">
+      <select id="scene" aria-label="场景"></select>
+      <button id="activate">设为活动场景</button>
+      <button id="qr">二维码</button>
+      <button id="music">播放音乐</button>
+      <label aria-label="音量">音量 <input id="volume" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+      <div class="round-actions">
+        <button id="start">开始</button><button id="over">停止/开奖</button>
+        <button id="void">作废并重抽</button><button id="history">操作记录</button>
+      </div>
+      <button id="fullscreen">全屏</button>
+    </div>
+  </header>
+  <main id="stage">
+    <video id="bgVideo" class="bg" autoplay muted loop playsinline hidden></video>
+    <iframe id="game" title="当前大屏场景" allow="autoplay; fullscreen"></iframe>
+    <section id="fallback" hidden>
+      <div class="card">
+        <div class="eyebrow">LIVE STAGE · <span id="sceneName">SIGN IN</span></div>
+        <h1 id="fallbackTitle">活动现场</h1>
+        <div id="rules">游戏场景加载中；游戏参数与素材由各自模块管理</div>
+        <div id="mediaRow"></div>
+      </div>
+    </section>
+    <aside id="qrbox"><img id="qrimage" alt="活动二维码" hidden><div id="qrmissing">请在素材设置中上传活动二维码</div><small id="shareurl"></small></aside>
+  </main>
+  <footer>
+    <span>统一舞台 · 16:9</span>
+    <span><a href="/stage/admin" style="color:var(--accent)">素材与场景设置</a></span>
+  </footer>
+</div>
+<audio id="musicAudio" loop></audio>
+<dialog id="historyDialog" style="max-width:min(760px,92vw);max-height:80vh;background:#101522;color:#fff;border:1px solid #ffffff40;border-radius:12px">
+  <h2>主持操作记录</h2><pre id="historyText" style="white-space:pre-wrap;overflow:auto;max-height:55vh"></pre>
+  <button id="closeHistory">关闭</button>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let scenes=[], roundScenes=[], scene='', lastVersion=0, route='', currentConfig={};
+function setStatus(text){$('status').textContent=text;}
+function sameOriginRoute(value){return typeof value==='string'&&value.startsWith('/screen/')&&!value.startsWith('//')&&!value.includes('..')&&!value.includes('\\');}
+const preloaded=new Set();
+function preload(url,kind){
+  if(!url||preloaded.has(url))return;preloaded.add(url);
+  if(kind==='image'){const image=new Image();image.src=url;}
+  else if(kind==='font'){const link=document.createElement('link');link.rel='preload';link.as='font';link.crossOrigin='anonymous';link.href=url;document.head.append(link);}
+  else{const media=document.createElement(kind==='video'?'video':'audio');media.preload='auto';media.src=url;}
+}
+function navigateFrame(next,previous){
+  const frame=$('game');
+  if(previous){
+    try{
+      const before=new URL(previous,location.href),after=new URL(next,location.href);
+      if(before.origin===after.origin&&before.pathname===after.pathname&&before.search===after.search){
+        const loaded=new URL(frame.contentWindow.location.href);
+        if(loaded.origin===before.origin&&loaded.pathname===before.pathname&&loaded.search===before.search){
+          frame.contentWindow.location.hash=after.hash;
+          return true;  // 同页切 hash：不触发 iframe load 事件
+        }
+      }
+    }catch(_){}
+  }
+  frame.src=next;
+  return false;
+}
+function apply(data){
+  const c=data.config||{};
+  currentConfig=c;scene=data.scene||scene;
+  document.documentElement.style.setProperty('--accent',c.themeColor||'#5b8cff');
+  document.documentElement.style.setProperty('--back',c.backgroundColor||'#101522');
+  $('title').textContent=c.title||'活动现场';
+  $('fallbackTitle').textContent=c.title||'活动现场';
+  $('sceneName').textContent=scene.toUpperCase();
+  $('rules').textContent='游戏场景加载中；游戏参数与素材由各自模块管理';
+  $('stage').style.backgroundColor=c.backgroundColor||'#101522';
+  $('stage').style.backgroundImage=c.backgroundImage?`url("${c.backgroundImage}")`:'';
+  for(const key of ['backgroundImage','qrImage'])preload(c[key],'image');
+  for(const url of Object.values(c.soundEffects||{}))preload(url,'audio');
+  preload(c.music,'audio');preload(c.backgroundVideo,'video');preload(c.font,'font');
+  const video=$('bgVideo');
+  if(c.backgroundVideo){if(video.src!==new URL(c.backgroundVideo,location.href).href)video.src=c.backgroundVideo;video.hidden=false;video.play().catch(()=>{});}
+  else{video.pause();video.removeAttribute('src');video.hidden=true;}
+  if(c.music&&$('musicAudio').getAttribute('src')!==c.music){$('musicAudio').src=c.music;audioReady=false;$('music').textContent='播放音乐';}
+  if(c.font){document.getElementById('stage-font')?.remove();const style=document.createElement('style');style.id='stage-font';style.textContent=`@font-face{font-family:StageUserFont;src:url("${c.font}")}body{font-family:StageUserFont,system-ui,sans-serif}`;document.head.append(style);}
+  if(route!==c.route&&sameOriginRoute(c.route)){
+    const previous=route;route=c.route;
+    // 整页加载：先盖加载层，等 iframe load 事件揭开；同页切 hash 不会再有
+    // load 事件，必须立即揭开（否则加载层永久盖住游戏画面）
+    $('fallback').hidden=navigateFrame(route,previous);
+  }
+  $('scene').value=scene;
+  // 上传了二维码图片优先用它；否则用服务端按手机参与地址自动生成的二维码
+  const qrSrc=c.qrImage||'/stage/qr.svg';
+  if($('qrimage').getAttribute('src')!==qrSrc)$('qrimage').src=qrSrc;
+  $('qrimage').hidden=false;$('qrmissing').hidden=true;
+  if(!shareLoaded){shareLoaded=true;fetch('/stage/share',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+    $('shareurl').textContent=d.url+(d.lanReachable?'':'（服务只监听本机，手机扫码打不开：请以局域网方式启动）');
+  }).catch(()=>{$('shareurl').textContent=location.origin+'/client/';});}
+  // 抽奖类：服务端轮次控制（落库、可作废重抽）；其余场景：调用现场页面自带
+  // 的底栏控制（与原站大屏底栏「开始/结束」同一入口），所以全部场景都可控
+  const serverRound=roundScenes.includes(scene);
+  $('start').disabled=false;$('over').disabled=false;
+  $('start').textContent=serverRound?'开始':'开始/结束';
+  $('over').textContent=serverRound?'停止/开奖':'下一轮';
+  $('void').disabled=!roundScenes.includes(scene);
+  $('history').disabled=!roundScenes.includes(scene);
+  setStatus(`场景 ${scene} · 配置版本 ${data.version} · 在线`);
+  lastVersion=data.version||lastVersion;
+}
+async function loadConfig(nextScene){
+  const target=nextScene||scene||'signin';
+  const response=await fetch('/stage/config?scene='+encodeURIComponent(target),{cache:'no-store'});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||response.statusText);
+  if(!scenes.length){
+    scenes=data.scenes||[];
+    roundScenes=data.roundScenes||[];
+    const names=data.sceneNames||{};
+    $('scene').innerHTML=scenes.map(s=>`<option value="${s}">${esc(names[s]||s)}（${s}）</option>`).join('');
+  }
+  if(!nextScene&&data.activeScene&&data.activeScene!==scene){scene=data.activeScene;return loadConfig(scene);}
+  apply(data);
+}
+function targetScene(value){scene=value;$('scene').value=value;loadConfig(value).catch(e=>setStatus('配置加载失败：'+e.message));}
+// 管理口令只留在本页内存（不写 localStorage/cookie）：主持一场只输一次；
+// 口令错误（401）时清掉并重新询问一次。
+let adminToken='';
+let shareLoaded=false;
+async function adminFetch(url,options={}){
+  for(let attempt=0;attempt<2;attempt++){
+    if(!adminToken){adminToken=prompt(attempt?'口令不正确，请重新输入 SESSIONHD_ADMIN_TOKEN':'输入 SESSIONHD_ADMIN_TOKEN（仅本页内存保存，关闭页面即清除）')||'';if(!adminToken)return null;}
+    const r=await fetch(url,{...options,headers:{...(options.headers||{}),'X-Admin-Token':adminToken}});
+    if(r.status!==401)return r;
+    adminToken='';
+  }
+  setStatus('口令不正确');return null;
+}
+$('scene').addEventListener('change',e=>targetScene(e.target.value));
+$('activate').addEventListener('click',async()=>{
+  const r=await adminFetch('/stage/active',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scene})});if(!r)return;
+  const d=await r.json();if(!r.ok){setStatus(d.error||'设置失败');return;}setStatus(`已设为活动场景 ${scene}`);
+});
+$('fullscreen').addEventListener('click',async()=>{if(!document.fullscreenElement)await $('stage').requestFullscreen();else await document.exitFullscreen();});
+$('qr').addEventListener('click',()=>$('qrbox').style.display=$('qrbox').style.display==='block'?'none':'block');
+$('music').addEventListener('click',async()=>{
+  const a=$('musicAudio');if(!a.src){setStatus('请先配置背景音乐');return;}
+  if(a.paused){await a.play();audioReady=true;$('music').textContent='暂停音乐';}
+  else{a.pause();$('music').textContent='播放音乐';}
+});
+$('volume').addEventListener('input',e=>{
+  const v=Number(e.target.value);$('musicAudio').volume=v;$('bgVideo').volume=v;
+  try{for(const media of $('game').contentDocument.querySelectorAll('audio,video'))media.volume=v;}catch(_){}
+});
+async function roundAction(action,extra={}){
+  const r=await adminFetch('/stage/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scene,action,...extra})});if(!r)return;
+  const d=await r.json();setStatus(r.ok?`${action==='start'?'已开始':action==='over'?'已停止/开奖':'已作废并重开'}：${scene}`:(d.error||'控制失败'));
+  if(r.ok){
+    const effect=currentConfig.soundEffects||{};
+    const sound=effect[action]||effect[action==='start'?'开始':'结束'];
+    if(sound){const audio=new Audio(sound);audio.volume=Number($('volume').value);audio.play().catch(()=>{});}
+  }
+}
+function frameToolbar(){
+  // 原站大屏底栏组件：带 startOverTurn / nextTurn / prevTurn 方法的 Vue 实例
+  try{
+    for(const el of $('game').contentDocument.querySelectorAll('*')){
+      const vm=el.__vue__;if(vm&&typeof vm.startOverTurn==='function'&&typeof vm.nextTurn==='function')return vm;
+    }
+  }catch(_){}
+  return null;
+}
+function pageControl(method,label){
+  const bar=frameToolbar();
+  if(!bar){setStatus('当前页面没有可用的开始/结束控制');return;}
+  bar[method]();setStatus(`${label}：${scene}（现场页面控制）`);
+}
+$('start').addEventListener('click',()=>roundScenes.includes(scene)?roundAction('start'):pageControl('startOverTurn','已切换开始/结束'));
+$('over').addEventListener('click',()=>roundScenes.includes(scene)?roundAction('over'):pageControl('nextTurn','已切到下一轮'));
+$('void').addEventListener('click',()=>{
+  const tradeNo=prompt('输入需要作废的中奖订单号');if(!tradeNo)return;
+  const reason=prompt('输入作废原因');if(!reason)return;
+  roundAction('void',{tradeNo,reason});
+});
+$('history').addEventListener('click',async()=>{
+  try{
+    const r=await adminFetch('/stage/actions?scene='+encodeURIComponent(scene),{cache:'no-store'});if(!r)return;
+    const d=await r.json();if(!r.ok)throw new Error(d.error||r.statusText);
+    $('historyText').textContent=JSON.stringify(d.actions,null,2)||'暂无操作记录';
+    $('historyDialog').showModal();
+  }catch(error){setStatus('读取操作记录失败：'+error.message);}
+});
+$('closeHistory').addEventListener('click',()=>$('historyDialog').close());
+$('game').addEventListener('load',()=>{
+  try{
+    const body=$('game').contentDocument.body;
+    const unavailable=$('game').contentDocument.title==='404 Not Found'||/Not Found/.test(body.innerText||'');
+    $('fallback').hidden=!unavailable;
+  }catch(_){$('fallback').hidden=true;}
+});
+let wasOffline=!navigator.onLine;
+window.addEventListener('offline',()=>{wasOffline=true;setStatus('网络断开 · 保留当前场景，等待恢复')});
+window.addEventListener('online',async()=>{
+  if(wasOffline){wasOffline=false;try{await loadConfig();if(route)$('game').src=route;setStatus('连接恢复 · 当前场景已重新同步');}catch(e){setStatus('恢复失败：'+e.message);}}
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadConfig().catch(e=>setStatus(e.message));});
+setInterval(()=>loadConfig().catch(e=>setStatus('配置同步失败：'+e.message)),1200);
+loadConfig().catch(e=>setStatus('配置加载失败：'+e.message));
+</script>
+</body>
+</html>

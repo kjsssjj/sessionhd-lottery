@@ -1,0 +1,28 @@
+{
+  "_说明": "手机端（嘉宾）进场机制 —— 实测于 2026-11-25",
+  "entry": {
+    "格式": "https://client.sessionhd.com/alone/redirect?uid=<活动uid>&path=<页面路径>",
+    "会话": "跳转后建立 client.sessionhd.com 的 JSESSIONID（httpOnly）",
+    "落地": "https://client.sessionhd.com/webapps/index.html#/<path>",
+    "坑": [
+      "uid 必须是活动的 uid（57b4b7df448e4493bc80e31c58d45bad），不是 customerId 也不是 activity.id",
+      "path 必须是 webapps 的真实路由；给 signin 会被 /:pathMatch(.*)* 兜底成空白页",
+      "直接 GET /webapps/index.html 不带会话只会返回「登录已过期，请重新扫码」HTML 壳",
+      "webapps 的资源在 https://static.newstartjx.com/sxhd/client/webapps/（构建 29898867），",
+      "  与主包 https://static.newstartjx.com/client/app/（构建 29872935）是两个不同应用"
+    ]
+  },
+  "paths": [
+    {"path": "pages/brand/tapho", "title": "品牌打点(logo)", "note": "标题显示活动名"},
+    {"path": "pages/other/contract", "title": "电子签约", "rendered": "刷新 | 签约方"},
+    {"path": "pages/other/contract-record", "title": "电子签约", "rendered": "签字区 | 刷新 | 清除 | 提交"},
+    {"path": "pages/other/rush", "title": "抢答", "rendered": "得分： | 排名： | 抢答"},
+    {"path": "pages/score/grade", "title": "评委评分", "rendered": "主办方未发起评分"},
+    {"path": "pages/score/vote", "title": "投票", "rendered": "主办方未发起投票"},
+    {"path": "pages/starter/writing", "title": "手写", "rendered": "重 写 | 提 交"},
+    {"path": "pages/other/koi", "title": "祝福锦鲤", "rendered": "吉祥如意 | 心想事成 | 身体安康 | 选择福牌"},
+    {"path": "pages/message/result", "title": "操作提示", "rendered": "似乎出了点问题 | 确认"}
+  ],
+  "数据通道": "webapps 用 WebSocket 取数（不是 HTTP）——所以页面上看不到 XHR，页面内容是 WS 推来的",
+  "非路由": ["(空)", "signin"]
+}

@@ -1,0 +1,154 @@
+[
+ {
+  "patternCode": "award_default",
+  "name": "最佳团队奖",
+  "mode": "together",
+  "openingTagline": "年度最佳项目团队",
+  "subtitle": "年度最佳项目团队",
+  "description": "年度最佳项目团队",
+  "awardDetailList": [
+   {
+    "name": "赵伟",
+    "photo": "/m/avatar-pool/avatar_1.jpg",
+    "position": "默认名单",
+    "sort": 1,
+    "guid": "ec277cf685fa59ff837422dad2dd5c81"
+   },
+   {
+    "name": "钱伟",
+    "photo": "/m/avatar-pool/avatar_2.jpg",
+    "position": "默认名单",
+    "sort": 2,
+    "guid": "e9bab0aa8543d4e15e26a6a3d6f084c6"
+   }
+  ],
+  "extraData": {
+   "duration": 3
+  },
+  "hudongJoinDisplay": {
+   "status": "0",
+   "row": "",
+   "column": "",
+   "pattern": "center",
+   "pages": "0"
+  },
+  "id": 129015,
+  "hudongPattern": {
+   "code": "award_default",
+   "name": "award_default"
+  }
+ },
+ {
+  "patternCode": "award_default",
+  "name": "最佳个人奖",
+  "mode": "together",
+  "openingTagline": "年度突出贡献个人",
+  "subtitle": "年度突出贡献个人",
+  "description": "年度突出贡献个人",
+  "awardDetailList": [
+   {
+    "name": "孙伟",
+    "photo": "/m/avatar-pool/avatar_3.jpg",
+    "position": "默认名单",
+    "sort": 1,
+    "guid": "12d9d6025a070cc6268260ef09e7ecdd"
+   },
+   {
+    "name": "李伟",
+    "photo": "/m/avatar-pool/avatar_4.jpg",
+    "position": "默认名单",
+    "sort": 2,
+    "guid": "6fdfe21ab20925230212f3859e7c26fc"
+   }
+  ],
+  "extraData": {
+   "duration": 3
+  },
+  "hudongJoinDisplay": {
+   "status": "0",
+   "row": "",
+   "column": "",
+   "pattern": "center",
+   "pages": "0"
+  },
+  "id": 129016,
+  "hudongPattern": {
+   "code": "award_default",
+   "name": "award_default"
+  }
+ },
+ {
+  "patternCode": "award_default",
+  "name": "最佳创意奖",
+  "mode": "together",
+  "openingTagline": "年度最具创意提案",
+  "subtitle": "年度最具创意提案",
+  "description": "年度最具创意提案",
+  "awardDetailList": [
+   {
+    "name": "周伟",
+    "photo": "/m/avatar-pool/avatar_5.jpg",
+    "position": "默认名单",
+    "sort": 1,
+    "guid": "3c782cf14dab2f0792980d160ac36fc0"
+   },
+   {
+    "name": "吴伟",
+    "photo": "/m/avatar-pool/avatar_6.jpg",
+    "position": "默认名单",
+    "sort": 2,
+    "guid": "7071510fd5a5beb7e661a93d97bcab99"
+   }
+  ],
+  "extraData": {
+   "duration": 3
+  },
+  "hudongJoinDisplay": {
+   "status": "0",
+   "row": "",
+   "column": "",
+   "pattern": "center",
+   "pages": "0"
+  },
+  "id": 129017,
+  "hudongPattern": {
+   "code": "award_default",
+   "name": "award_default"
+  }
+ },
+ {
+  "patternCode": "award_default",
+  "name": "最佳人气奖",
+  "mode": "together",
+  "openingTagline": "现场投票最高人气",
+  "subtitle": "现场投票最高人气",
+  "description": "现场投票最高人气",
+  "awardDetailList": [
+   {
+    "name": "郑伟",
+    "photo": "/m/avatar-pool/avatar_7.jpg",
+    "position": "默认名单",
+    "sort": 1,
+    "guid": "d7c0858e6f33a8cf2c6d20cee3ba9c97"
+   },
+   {
+    "name": "王伟",
+    "photo": "/m/avatar-pool/avatar_8.jpg",
+    "position": "默认名单",
+    "sort": 2,
+    "guid": "a399323c4fcbcabc86f314ecfb4dce5a"
+   }
+  ],
+  "extraData": {
+   "duration": 3
+  },
+  "hudongJoinDisplay": {
+   "status": "0",
+   "row": "",
+   "column": "",
+   "pattern": "center",
+   "pages": "0"
+  },
+  "id": 129018
+ }
+]

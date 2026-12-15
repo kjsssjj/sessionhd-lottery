@@ -1,0 +1,18 @@
+{
+ "status": "w",
+ "patternCode": "launching_palm",
+ "title": "E2E0",
+ "countdownType": "scan",
+ "countdownVideo": "",
+ "partMode": "click",
+ "prepareDuration": 30,
+ "extraData": {
+  "startNum": 5,
+  "endNum": 1,
+  "duration": 10,
+  "bloom": "0",
+  "lightColor": "#FFFFFF"
+ },
+ "countdownNum": 1,
+ "pixelGraphId": 1
+}

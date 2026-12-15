@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>游戏与素材位清单</title>
+<style>
+:root{color-scheme:dark;--bg:#101522;--panel:#192235;--line:#30405b;--text:#e8eef5;--muted:#9aabc4;--accent:#70a5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:28px auto;padding:0 18px}h1{margin:0 0 6px}p{color:var(--muted)}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}.slots{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.slot{border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:#c8d6e8;font-size:13px}
+a{color:var(--accent);text-decoration:none}.id{color:var(--muted);font:12px monospace}
+</style>
+</head>
+<body><main>
+  <h1>游戏清单与素材位</h1>
+  <p>通用素材位每个游戏各自独立保存；专属位按玩法列出。舞台二维码、舞台背景与舞台音频不在此处。</p>
+  <div id="games">正在读取本地游戏注册表…</div>
+</main>
+<script>
+fetch('/game-assets/catalog',{cache:'no-store'}).then(async response=>{
+  const data=await response.json();if(!response.ok)throw new Error(data.error||response.statusText);
+  const root=document.getElementById('games');
+  root.replaceChildren();
+  for(const game of data.games){
+    const section=document.createElement('section');section.className='game';
+    const head=document.createElement('div');head.className='head';
+    const title=document.createElement('strong');title.textContent=game.name;
+    const link=document.createElement('a');link.href=`/game-assets/admin/${game.id}`;link.textContent='打开独立配置页';
+    head.append(title,link);
+    const id=document.createElement('div');id.className='id';id.textContent=game.id;
+    const slots=document.createElement('div');slots.className='slots';
+    for(const slot of game.slots){const item=document.createElement('span');item.className='slot';item.textContent=slot.label;slots.append(item);}
+    section.append(head,id,slots);root.append(section);
+  }
+}).catch(error=>{document.getElementById('games').textContent='读取失败：'+error.message;});
+</script>
+</body>
+</html>

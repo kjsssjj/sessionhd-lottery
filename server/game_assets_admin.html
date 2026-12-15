@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>游戏独立配置</title>
+<style>
+:root{color-scheme:dark;--bg:#101522;--panel:#192235;--line:#30405b;--text:#e8eef5;--muted:#9aabc4;--accent:#70a5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:28px auto;padding:0 18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+h1{font-size:24px;margin:0 0 4px}p{color:var(--muted);margin:4px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;color:var(--muted);font-size:13px;margin:8px 0}input,textarea{width:100%;margin-top:5px;border:1px solid var(--line);border-radius:8px;background:#0d1320;color:var(--text);padding:10px;font:inherit}
+textarea{min-height:84px;resize:vertical}.asset{border-top:1px solid var(--line);padding-top:10px}.asset-head{display:flex;justify-content:space-between;gap:8px}
+.asset input[type=file]{padding:6px}.preview{min-height:34px;margin-top:8px}.preview img,.preview video{max-width:100%;max-height:180px;object-fit:contain;background:#090c12}.preview audio{width:100%}
+button{border:0;border-radius:8px;padding:10px 14px;background:#315fae;color:white;font:inherit;cursor:pointer;margin:4px}
+.secondary{background:#263449}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#status{min-height:24px;color:#a8d7b6}
+@media(max-width:640px){.grid{grid-template-columns:1fr}main{margin:12px auto}}
+</style>
+</head>
+<body>
+<main>
+  <header class="panel">
+    <h1 id="heading">游戏素材设置</h1>
+    <p id="description">该配置与素材仅属于当前游戏。替换素材不会覆盖旧文件；恢复默认只清除此游戏的配置引用。</p>
+    <label>管理口令（SESSIONHD_ADMIN_TOKEN）
+      <input id="token" type="password" autocomplete="off" placeholder="仅保存在当前页面内存">
+    </label>
+    <div class="actions">
+      <a id="catalog" href="/game-assets/admin" style="color:#70a5ff">游戏目录 / 素材位</a>
+      <button id="reload" class="secondary">重新载入</button>
+    </div>
+  </header>
+  <section class="panel">
+    <h2>游戏参数</h2>
+    <div class="grid">
+      <label>标题<input id="title" maxlength="80"></label>
+      <label>主题色<input id="themeColor" type="color"></label>
+      <label>背景底色<input id="backgroundColor" type="color"></label>
+      <label>时长（秒）<input id="duration" type="number" min="0" max="3600"></label>
+    </div>
+    <label>规则<textarea id="rules" maxlength="2000"></textarea></label>
+    <label>角色图集（JSON，最多 20 项）<textarea id="characters"></textarea></label>
+    <label>道具图集（JSON，最多 20 项）<textarea id="items"></textarea></label>
+    <label>音效映射（JSON）<textarea id="soundEffects"></textarea></label>
+  </section>
+  <section class="panel"><h2>本游戏素材库</h2><div id="slots" class="grid"></div></section>
+  <div class="actions">
+    <button id="save">保存配置</button><button id="reset" class="secondary">恢复此游戏默认</button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </div>
+</main>
+<script>
+const game=location.pathname.split('/').filter(Boolean).pop();
+const $=id=>document.getElementById(id);
+let definition=null, settings={};
+function status(text,error=false){$('status').textContent=text;$('status').style.color=error?'#ff8b8b':'#a8d7b6';}
+function headers(){return {'X-Admin-Token':$('token').value};}
+function preview(slot,url){
+  const box=$('preview-'+slot);box.replaceChildren();
+  if(!/^\/game-assets\/[a-z][a-z0-9_]{0,47}\/assets\/[a-f0-9]{32}\.(png|jpe?g|webp|gif|mp3|wav|ogg|m4a|mp4|webm)$/.test(url||''))return;
+  const kind=definition.slots.find(item=>item.key===slot).kind;
+  const node=document.createElement(kind==='image'?'img':kind==='video'?'video':'audio');
+  if(kind==='image')node.alt='游戏素材预览';else node.controls=true;
+  node.src=url;box.append(node);
+}
+function renderSlots(){
+  $('slots').innerHTML=definition.slots.map(slot=>`<div class="asset">
+    <div class="asset-head"><strong>${slot.label}</strong><small>${slot.kind} · ${slot.live?'<b style="color:#3fb950">大屏生效</b>':'<span style="color:#d29922">仅存档，大屏暂未读取</span>'}</small></div>
+    <input id="value-${slot.key}" aria-label="${slot.label}本地地址" placeholder="上传后自动填入本游戏地址">
+    <input id="file-${slot.key}" type="file" accept="${slot.kind==='image'?'image/png,image/jpeg,image/webp,image/gif':slot.kind==='audio'?'audio/mpeg,audio/wav,audio/ogg,audio/mp4':'video/mp4,video/webm'}">
+    <div id="preview-${slot.key}" class="preview"></div></div>`).join('');
+  for(const slot of definition.slots){
+    $('value-'+slot.key).addEventListener('input',()=>preview(slot.key,$('value-'+slot.key).value));
+    $('file-'+slot.key).addEventListener('change',async event=>{
+      const file=event.target.files[0];if(!file)return;
+      const body=new FormData();body.append('slot',slot.key);body.append('file',file);
+      try{
+        const response=await fetch(`/game-assets/${game}/assets`,{method:'POST',headers:headers(),body});
+        const result=await response.json();if(!response.ok)throw new Error(result.error||response.statusText);
+        $('value-'+slot.key).value=result.url;preview(slot.key,result.url);status('已上传到当前游戏独立素材目录');
+      }catch(error){status(error.message,true);}
+      event.target.value='';
+    });
+  }
+}
+function fill(data){
+  definition=data.game;settings=data.settings;
+  $('heading').textContent=definition.name+' · 独立素材与参数';
+  $('description').textContent=`${definition.id} 的配置、上传文件和默认恢复均与其他游戏隔离。配置版本 ${data.version}。`;
+  for(const key of ['title','themeColor','backgroundColor','duration','rules']){
+    const node=$(key);node.value=settings[key]??'';
+  }
+  $('characters').value=JSON.stringify(settings.characters||[],null,2);
+  $('items').value=JSON.stringify(settings.items||[],null,2);
+  $('soundEffects').value=JSON.stringify(settings.soundEffects||{},null,2);
+  renderSlots();
+  for(const slot of definition.slots){
+    $('value-'+slot.key).value=settings[slot.key]||'';preview(slot.key,settings[slot.key]||'');
+  }
+}
+async function load(){
+  status('读取游戏配置中…');
+  try{
+    const response=await fetch(`/game-assets/${game}/config`,{cache:'no-store'});
+    const data=await response.json();if(!response.ok)throw new Error(data.error||response.statusText);
+    fill(data);status(`已载入 · 版本 ${data.version}`);
+  }catch(error){status(error.message,true);}
+}
+function form(){
+  const value={};
+  for(const key of ['title','themeColor','backgroundColor','rules'])value[key]=$(key).value;
+  value.duration=Number($('duration').value);
+  value.characters=JSON.parse($('characters').value||'[]');
+  value.items=JSON.parse($('items').value||'[]');
+  value.soundEffects=JSON.parse($('soundEffects').value||'{}');
+  for(const slot of definition.slots)value[slot.key]=$('value-'+slot.key).value;
+  return value;
+}
+$('reload').addEventListener('click',load);
+$('save').addEventListener('click',async()=>{
+  try{
+    const response=await fetch(`/game-assets/${game}/config`,{
+      method:'POST',headers:{...headers(),'Content-Type':'application/json'},
+      body:JSON.stringify({settings:form()})
+    });
+    const data=await response.json();if(!response.ok)throw new Error(data.error||response.statusText);
+    fill(data);status(`保存完成 · 版本 ${data.version}`);
+  }catch(error){status(error.message,true);}
+});
+$('reset').addEventListener('click',async()=>{
+  try{
+    const response=await fetch(`/game-assets/${game}/reset`,{
+      method:'POST',headers:{...headers(),'Content-Type':'application/json'},body:'{}'
+    });
+    const data=await response.json();if(!response.ok)throw new Error(data.error||response.statusText);
+    fill(data);status('此游戏已恢复默认；素材文件仍保留且未删除');
+  }catch(error){status(error.message,true);}
+});
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+*.cookies.txt
+data/state.db*
+data/uploads/
+data/decrypted/
+data/api/
+data/api2/
+data/shadow/
+data/tmp/
+data/e2e/
+data/backups/
+data/real/
+output/
+*.pyc
+__pycache__/
+.DS_Store
+*.log
+venv/
+.env
+
+# delivery artifacts
+*.tar.zst
+*.tar.gz
+sessionhd-lottery-20*/

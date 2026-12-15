@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>抽奖游戏管理总后台</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--fg:#1f2430;--mute:#6b7280;--line:#e5e7eb;--accent:#2f6fed;--ok:#16a34a;--warn:#d97706;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;background:#111827;color:#fff;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;font-weight:650}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav button{background:transparent;border:0;color:#cbd5e1;padding:7px 12px;border-radius:7px;cursor:pointer;font:inherit}
+header nav button[aria-selected=true]{background:#ffffff1f;color:#fff}
+header .links{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}
+header .links a{color:#93c5fd;text-decoration:none;font-size:13px}
+main{padding:18px 20px;max-width:1400px;margin:0 auto}
+section[hidden]{display:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card .k{color:var(--mute);font-size:12px}.card .v{font-size:24px;font-weight:650;margin-top:2px}
+.card .s{color:var(--mute);font-size:12px;margin-top:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:16px}
+.panel h2{font-size:15px;margin:0 0 10px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--mute);font-weight:500;background:#fafafa;position:sticky;top:0;z-index:2;white-space:nowrap}
+.tbl{max-height:68vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+button,select,input,textarea{font:inherit}
+.btn{display:inline-block;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 10px;cursor:pointer;color:var(--fg)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{border:1px solid var(--line);border-radius:7px;padding:5px 8px;background:#fff}
+.tag{display:inline-block;white-space:nowrap;padding:1px 7px;border-radius:99px;font-size:12px;background:#eef2ff;color:#3730a3}
+.tag.ok{background:#dcfce7;color:#166534}.tag.warn{background:#fef3c7;color:#92400e}.tag.bad{background:#fee2e2;color:#991b1b}.tag.mute{background:#f3f4f6;color:#4b5563}
+.switch{position:relative;width:36px;height:20px;display:inline-block}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:#d1d5db;border-radius:99px;transition:.15s;cursor:pointer}
+.switch span:before{content:"";position:absolute;width:16px;height:16px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.15s}
+.switch input:checked+span{background:var(--ok)}.switch input:checked+span:before{transform:translateX(16px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.form label{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px}
+.form input,.form select,.form textarea{width:100%}
+.mute{color:var(--mute)}.small{font-size:12px}
+#toast{position:fixed;right:18px;bottom:18px;background:#111827;color:#fff;padding:10px 14px;border-radius:8px;max-width:420px;display:none;z-index:9}
+#toast.err{background:var(--bad)}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;font-size:12px;color:#92400e;margin-bottom:10px}
+pre{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:8px;overflow:auto;max-height:260px;font-size:12px;margin:8px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>抽奖游戏管理总后台</h1>
+  <nav role="tablist">
+    <button role="tab" data-tab="overview" aria-selected="true">概览</button>
+    <button role="tab" data-tab="games">玩法</button>
+    <button role="tab" data-tab="records">中奖与发奖</button>
+    <button role="tab" data-tab="channels">通道配置</button>
+    <button role="tab" data-tab="logs">日志</button>
+  </nav>
+  <div class="links">
+    <a href="/screen/stage/" target="_blank">舞台</a>
+    <a href="/admin/" target="_blank">原站后台</a>
+    <a href="/game-assets/admin" target="_blank">素材库</a>
+    <a href="/admin/brand-settings.html" target="_blank">品牌</a>
+    <a href="/client/" target="_blank">手机端</a>
+  </div>
+</header>
+<main>
+  <section id="tab-overview">
+    <div class="cards" id="ovCards"></div>
+    <div class="panel"><h2>手机参与入口</h2><div id="ovShare" class="mute">—</div></div>
+  </section>
+
+  <section id="tab-games" hidden>
+    <div class="panel">
+      <div class="bar">
+        <select id="gKind"><option value="">全部类型</option></select>
+        <select id="gReady"><option value="">全部状态</option><option value="1">可测试</option><option value="0">需处理</option></select>
+        <input id="gSearch" placeholder="搜索玩法名 / ID">
+        <span class="mute small" id="gCount"></span>
+        <button class="btn" id="gEnableAll" style="margin-left:auto">全部开启</button>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>玩法</th><th>类型</th><th>开启</th><th>轮次</th><th>奖品余量</th><th>参与池</th><th>中奖</th><th>测试状态</th><th>操作</th></tr></thead>
+        <tbody id="gBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="tab-records" hidden>
+    <div class="grid2">
+      <div class="panel">
+        <h2>打款</h2>
+        <div class="mute small" id="payoutInfo">—</div>
+        <div class="bar" style="margin-top:8px">
+          <button class="btn" id="payDry">预演（不打款）</button>
+          <button class="btn primary" id="payRun">派发待打款</button>
+          <button class="btn" id="payRecon">查询中间态</button>
+        </div>
+        <pre id="payOut" hidden></pre>
+      </div>
+      <div class="panel">
+        <h2>短信测试</h2>
+        <div class="mute small" id="smsInfo">—</div>
+        <div class="bar" style="margin-top:8px">
+          <input id="smsPhone" placeholder="手机号" inputmode="numeric" style="width:140px">
+          <input id="smsText" placeholder="内容（模板通道可留空）" style="flex:1">
+          <button class="btn primary" id="smsSend">发送</button>
+        </div>
+        <pre id="smsOut" hidden></pre>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>中奖记录</h2>
+      <div class="bar">
+        <select id="rGame"><option value="">全部玩法</option></select>
+        <select id="rStatus"><option value="">全部</option><option value="0">未核销</option><option value="1">已核销</option></select>
+        <input id="rKey" placeholder="订单号">
+        <label class="small"><input type="checkbox" id="rVoided"> 含已作废</label>
+        <button class="btn" id="rQuery">查询</button>
+        <span class="mute small" id="rCount"></span>
+        <span style="margin-left:auto"></span>
+        <button class="btn" id="rPrev">上一页</button><span class="small" id="rPage"></span><button class="btn" id="rNext">下一页</button>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>时间</th><th>玩法</th><th>中奖人</th><th>奖品</th><th>金额</th><th>订单号</th><th>状态</th><th>发放</th><th>操作</th></tr></thead>
+        <tbody id="rBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="tab-channels" hidden>
+    <div class="note">通道默认是「本地模拟」：打款只记账、短信写到本地发件箱、物流返回模拟轨迹，不会产生真实费用。切到真实通道后，每一次打款 / 发短信都要二次确认。密钥只显示「已设置」，不会回显；留空保存 = 保留原值。</div>
+    <div class="grid2" id="chBox"></div>
+  </section>
+
+  <section id="tab-logs" hidden>
+    <div class="grid2">
+      <div class="panel"><h2>总后台操作</h2><div class="tbl" style="max-height:40vh"><table><thead><tr><th>时间</th><th>操作</th><th>对象</th><th>来源</th></tr></thead><tbody id="lConsole"></tbody></table></div></div>
+      <div class="panel"><h2>抽奖主持动作</h2><div class="tbl" style="max-height:40vh"><table><thead><tr><th>时间</th><th>玩法</th><th>动作</th><th>操作者</th></tr></thead><tbody id="lLottery"></tbody></table></div></div>
+      <div class="panel"><h2>打款流水</h2><div class="tbl" style="max-height:40vh"><table><thead><tr><th>时间</th><th>订单号</th><th>通道</th><th>结果</th></tr></thead><tbody id="lDispatch"></tbody></table></div></div>
+      <div class="panel"><h2>短信发件箱（模拟通道）</h2><div class="tbl" style="max-height:40vh"><table><thead><tr><th>时间</th><th>手机</th><th>内容</th><th>状态</th></tr></thead><tbody id="lSms"></tbody></table></div></div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id);
+const API='/admin/console/api';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state={games:[],kinds:{},channels:null,rec:{no:1,pages:1}};
+function toast(msg,err){const t=$('toast');t.textContent=msg;t.className=err?'err':'';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',err?6000:2800);}
+async function api(path,opt={}){
+  const o={credentials:'same-origin',headers:{}};
+  if(opt.body!==undefined){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(opt.body);}
+  const r=await fetch(API+path,o);let d={};try{d=await r.json();}catch(_){}
+  if(!r.ok){const e=new Error(d.error||('请求失败 '+r.status));e.status=r.status;throw e;}
+  return d;
+}
+// ---- tabs
+const loaders={overview:loadOverview,games:loadGames,records:loadRecordsTab,channels:loadChannels,logs:loadLogs};
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+function show(tab){
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='tab-'+tab);
+  history.replaceState(null,'','#'+tab);
+  loaders[tab]().catch(e=>toast(e.message,true));
+}
+// ---- overview
+const PN={mock:'本地模拟',wechat:'微信商家转账',alipay:'支付宝转账',kuaidi100:'快递100',kdniao:'快递鸟',aliyun:'阿里云短信',tencent:'腾讯云短信'};
+async function loadOverview(){
+  const d=await api('/overview');
+  const st=d.grants.byStatus||{};
+  const ch=k=>{const c=d.channels[k]||{};return `${esc(PN[c.provider]||c.provider||'—')} <span class="tag ${c.ready?'ok':'bad'}">${c.ready?'可用':'未配齐'}</span>`;};
+  $('ovCards').innerHTML=[
+    ['玩法',`${d.games.enabled} / ${d.games.total}`,`已开启；可直接测试 ${d.games.ready} 个`],
+    ['中奖记录',d.records.total,`已作废 ${d.records.voided}`],
+    ['发放流水',d.grants.total,`待打款 ${st.pending||0} · 已发放 ${st.sent||0} · 失败 ${st.failed||0}`],
+    ['人员名单',d.people.roster,`活动嘉宾 ${d.people.guests}`],
+    ['打款通道',ch('payout'),''],['物流通道',ch('logistics'),''],['短信通道',ch('sms'),''],
+    ['管理口令',d.tokenConfigured?'已开启':'未设置',d.tokenConfigured?'后台需输入口令':'仅本机可管理'],
+  ].map(([k,v,s])=>`<div class="card"><div class="k">${k}</div><div class="v">${typeof v==='number'?v:v}</div><div class="s">${esc(s)}</div></div>`).join('');
+  $('ovShare').innerHTML=d.shareUrl?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><img src="/stage/qr.svg" alt="手机参与二维码" width="120" height="120"><div><div><a href="${esc(d.shareUrl)}" target="_blank">${esc(d.shareUrl)}</a></div><div class="small ${d.lanReachable?'mute':''}" style="${d.lanReachable?'':'color:var(--bad)'}">${d.lanReachable?'同一局域网的手机扫码即可参与':'服务只监听本机，手机扫码打不开'}</div></div></div>`:'—';
+}
+// ---- games
+async function loadGames(){
+  const d=await api('/games');state.games=d.games;state.kinds=d.kinds;
+  const sel=$('gKind');if(sel.options.length===1)for(const[k,v]of Object.entries(d.kinds))sel.add(new Option(v,k));
+  const rg=$('rGame');if(rg.options.length===1)for(const g of d.games)rg.add(new Option(g.name+' ('+g.id+')',g.id));
+  renderGames();
+}
+function renderGames(){
+  const kind=$('gKind').value,ready=$('gReady').value,q=$('gSearch').value.trim().toLowerCase();
+  const rows=state.games.filter(g=>(!kind||g.kind===kind)&&(!ready||String(+g.ready)===ready)&&(!q||g.name.toLowerCase().includes(q)||g.id.includes(q)));
+  $('gCount').textContent=`${rows.length} 个`;
+  $('gBody').innerHTML=rows.map(g=>{
+    const stock=g.kind==='scene'?'<span class="mute">—</span>':`${g.left} / ${g.stock}`;
+    const rounds=g.kind==='scene'||g.kind==='single'?'<span class="mute">—</span>':`${g.rounds}${g.live?` <span class="tag ok">进行中</span>`:''}`;
+    const st=g.ready?'<span class="tag ok">可测试</span>':g.missing.map(m=>`<span class="tag warn">${esc(m)}</span>`).join(' ');
+    return `<tr data-id="${esc(g.id)}"><td><b>${esc(g.name)}</b> <span class="mute small">${esc(g.id)}</span>${g.shown?`<div class="small mute">大屏轮次：${esc(g.shown)}</div>`:''}</td>
+      <td><span class="tag mute">${esc(g.kindName)}</span></td>
+      <td><label class="switch" title="开启/关闭"><input type="checkbox" data-act="enable" ${g.enabled?'checked':''}><span></span></label></td>
+      <td>${rounds}</td><td>${stock}</td><td>${g.kind==='scene'?'<span class="mute">—</span>':g.pool}</td><td>${g.records||0}</td><td>${st}</td>
+      <td style="white-space:nowrap"><a class="btn" href="${esc(g.screen)}" target="_blank">大屏</a>
+        <button class="btn" data-act="stage">上舞台</button>
+        <a class="btn" href="${esc(g.assets)}" target="_blank">素材</a>
+        ${g.resettable?'<button class="btn danger" data-act="reset">重置测试</button>':''}</td></tr>`;}).join('');
+}
+['gKind','gReady'].forEach(id=>$(id).addEventListener('change',renderGames));$('gSearch').addEventListener('input',renderGames);
+$('gBody').addEventListener('change',async e=>{
+  if(e.target.dataset.act!=='enable')return;const id=e.target.closest('tr').dataset.id;
+  try{await api(`/games/${id}/enable`,{body:{enabled:e.target.checked}});toast(e.target.checked?'已开启':'已关闭');loadGames();}
+  catch(err){e.target.checked=!e.target.checked;toast(err.message,true);}
+});
+$('gBody').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;const id=b.closest('tr').dataset.id;const g=state.games.find(x=>x.id===id);
+  try{
+    if(b.dataset.act==='reset'){
+      if(!confirm(`重置「${g.name}」的测试数据？\n\n全部轮次回到未开始、奖品库存恢复，并清空该玩法 ${g.records||0} 条中奖记录。`))return;
+      await api(`/games/${id}/reset`,{body:{confirm:id}});toast('已重置');loadGames();
+    }else if(b.dataset.act==='stage'){
+      const r=await fetch('/stage/active',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({scene:id})});
+      if(!r.ok)throw new Error('切换舞台失败（'+r.status+'）');toast(`舞台已切到「${g.name}」`);
+    }
+  }catch(err){toast(err.message,true);}
+});
+$('gEnableAll').addEventListener('click',async()=>{try{const d=await api('/games/enable-all',{body:{}});toast(`已开启 ${d.count} 个玩法`);loadGames();}catch(e){toast(e.message,true);}});
+// ---- records & payouts
+async function loadRecordsTab(){
+  if(!state.games.length)await loadGames();
+  const c=await api('/channels');state.channels=c;
+  const info=k=>{const s=c[k];return `当前通道：<b>${esc(PN[s.provider]||s.provider)}</b> ${s.status.ready?'<span class="tag ok">可用</span>':`<span class="tag bad">未配齐：${esc(s.status.missing||'')}</span>`}${s.provider!=='mock'?' <span class="tag warn">真实通道</span>':''}`;};
+  $('payoutInfo').innerHTML=info('payout')+'<div>只派发「已核销、待打款」的现金类奖品；实物奖品在下表「发货」。</div>';
+  $('smsInfo').innerHTML=info('sms');
+  await loadRecords();
+}
+async function loadRecords(){
+  const p=new URLSearchParams({no:state.rec.no,size:20,hudongCode:$('rGame').value,status:$('rStatus').value,tradeNo:$('rKey').value.trim(),includeVoided:$('rVoided').checked?'1':''});
+  const d=await api('/records?'+p);state.rec.pages=Math.max(1,d.totalPages);
+  $('rCount').textContent=`共 ${d.totalElements} 条`;$('rPage').textContent=` ${d.no}/${state.rec.pages} `;
+  const name=id=>(state.games.find(g=>g.id===id)||{}).name||id;
+  $('rBody').innerHTML=d.dataList.map(r=>{
+    const g=r.grant;const lg=g&&g.logistics&&g.logistics.number?`<div class="small mute">${esc(g.logistics.company)} ${esc(g.logistics.number)}</div>`:'';
+    const gs=r.isVoided?'<span class="tag mute">已作废</span>':!g?'<span class="mute">—</span>':g.status==='sent'?'<span class="tag ok">已发放</span>':g.status==='pending'?'<span class="tag warn">待打款</span>':'<span class="tag bad">失败</span>';
+    const ops=r.isVoided?'':(!g?`<button class="btn" data-act="issue">核销发放</button> <button class="btn danger" data-act="void">作废</button>`
+      :`${g.status==='pending'?'<button class="btn" data-act="pay">打款</button> ':''}<button class="btn" data-act="ship">发货</button>${g.logistics&&g.logistics.number?' <button class="btn" data-act="track">物流</button>':''}`);
+    return `<tr data-trade="${esc(r.tradeNo)}"><td class="small">${esc(r.createTime)}</td><td>${esc(name(r.category))}</td><td>${esc(r.nickname||r.identify)}</td>
+      <td>${esc(r.prizeName)}</td><td>${r.amount?esc(r.amount):''}</td><td class="small">${esc(r.tradeNo)}</td>
+      <td>${r.isVoided?`<span class="tag mute" title="${esc(r.voidReason)}">已作废</span>`:r.status==='1'?'<span class="tag ok">已核销</span>':'<span class="tag">未核销</span>'}</td>
+      <td>${gs}${lg}</td><td style="white-space:nowrap">${ops}</td></tr>`;}).join('')||'<tr><td colspan="9" class="mute">暂无中奖记录</td></tr>';
+}
+$('rQuery').addEventListener('click',()=>{state.rec.no=1;loadRecords().catch(e=>toast(e.message,true));});
+$('rPrev').addEventListener('click',()=>{if(state.rec.no>1){state.rec.no--;loadRecords();}});
+$('rNext').addEventListener('click',()=>{if(state.rec.no<state.rec.pages){state.rec.no++;loadRecords();}});
+function realConfirm(section,what){
+  const p=state.channels&&state.channels[section]&&state.channels[section].provider;
+  if(!p||p==='mock')return 'mock';
+  const typed=prompt(`⚠️ 真实通道（${PN[p]||p}）\n${what}\n\n此操作会真实发生、可能产生费用且不可撤回。确认请输入通道代码：${p}`);
+  return typed===p?p:null;
+}
+$('rBody').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;const tn=b.closest('tr').dataset.trade;
+  try{
+    if(b.dataset.act==='issue'){if(!confirm(`核销并发放订单 ${tn}？`))return;const d=await api(`/records/${tn}/issue`,{body:{}});toast(d.grant.status==='pending'?'已核销，等待打款':'已核销发放');}
+    else if(b.dataset.act==='void'){const reason=prompt('作废原因（会恢复 1 份库存并重开该轮）');if(!reason)return;await api(`/records/${tn}/void`,{body:{reason}});toast('已作废');}
+    else if(b.dataset.act==='pay'){const c=realConfirm('payout',`给订单 ${tn} 打款`);if(!c)return;const d=await api('/payout/dispatch',{body:{tradeNo:tn,confirm:c}});toast(`打款：成功 ${d.data.sent} · 失败 ${d.data.failed}`,d.data.failed>0);}
+    else if(b.dataset.act==='ship'){const company=prompt('快递公司编码（如 shunfeng、yuantong、zhongtong）');if(!company)return;const number=prompt('快递单号');if(!number)return;const phone=prompt('收件人手机（顺丰查询需要，可留空）')||'';await api('/logistics/ship',{body:{tradeNo:tn,company,number,phone}});toast('已录入发货');}
+    else if(b.dataset.act==='track'){const d=await api('/logistics/track?tradeNo='+encodeURIComponent(tn));const t=d.data||{};alert(`${t.stateText||t.state||''}\n\n`+(t.traces||t.data||[]).slice(0,10).map(x=>`${x.time||x.ftime||''}  ${x.context||x.desc||''}`).join('\n'));}
+    loadRecords();
+  }catch(err){toast(err.message,true);}
+});
+async function payout(dry){
+  try{
+    let c='mock';if(!dry){c=realConfirm('payout','派发全部待打款');if(!c)return;}
+    const d=await api('/payout/dispatch',{body:{dryRun:dry,confirm:c}});const x=d.data;
+    $('payOut').hidden=false;$('payOut').textContent=dry?`预演：待打款 ${x.pendingTotal} 笔\n`+x.plan.map(p=>`${p.tradeNo}  ${p.prizeName}  ¥${p.amount}  ${p.identify}`).join('\n'):`已派发 ${x.attempted} 笔：成功 ${x.sent} · 失败 ${x.failed} · 待确认 ${x.deferred||0}\n`+x.results.map(r=>`${r.tradeNo}  ${r.ok?r.settled:'失败：'+r.error}`).join('\n');
+    if(!dry)loadRecords();
+  }catch(e){toast(e.message,true);}
+}
+$('payDry').addEventListener('click',()=>payout(true));$('payRun').addEventListener('click',()=>payout(false));
+$('payRecon').addEventListener('click',async()=>{try{const d=await api('/payout/reconcile',{body:{}});$('payOut').hidden=false;$('payOut').textContent=`查询 ${d.data.checked} 笔：成功 ${d.data.sent} · 失败 ${d.data.failed} · 仍处理中 ${d.data.kept}`;loadRecords();}catch(e){toast(e.message,true);}});
+$('smsSend').addEventListener('click',async()=>{
+  const phone=$('smsPhone').value.trim();if(!phone)return toast('请输入手机号',true);
+  const c=realConfirm('sms',`给 ${phone} 发短信`);if(!c)return;
+  try{const d=await api('/sms/send',{body:{phone,content:$('smsText').value,confirm:c}});$('smsOut').hidden=false;$('smsOut').textContent=`${d.data.status}  ${d.data.messageId||''}  （${PN[d.data.provider]||d.data.provider}）`;toast('已发送');}
+  catch(e){toast(e.message,true);}
+});
+// ---- channels
+async function loadChannels(){
+  const c=await api('/channels');state.channels=c;
+  $('chBox').innerHTML=['payout','logistics','sms'].map(sec=>{
+    const s=c[sec];
+    const fields=p=>p==='mock'?'<div class="mute small" style="margin-top:8px">本地模拟无需配置。</div>':(s.fields[p]||[]).map(f=>`<label>${esc(f.label)}${f.secret?` <span class="tag ${f.set?'ok':'mute'}">${f.set?'已设置':'未设置'}</span>`:''}${f.fromEnv?' <span class="tag">来自环境变量</span>':''}</label>
+      <input data-key="${esc(f.key)}" ${f.secret?'type="password" autocomplete="new-password" placeholder="留空 = 保持原值"':''} value="${esc(f.value)}">`).join('');
+    return `<form class="panel form" data-sec="${sec}"><h2>${esc(s.name)} ${s.status.ready?'<span class="tag ok">可用</span>':`<span class="tag bad">未配齐</span>`}</h2>
+      ${s.status.missing&&!s.status.ready?`<div class="small" style="color:var(--bad)">缺：${esc(s.status.missing)}</div>`:''}
+      <label>通道</label><select name="provider">${s.providers.map(p=>`<option value="${p}" ${p===s.provider?'selected':''}>${esc(c.providerNames[p]||p)}</option>`).join('')}</select>
+      <div class="fields">${fields(s.provider)}</div>
+      <div class="bar" style="margin-top:12px"><button class="btn primary" type="submit">保存</button></div></form>`;}).join('');
+  document.querySelectorAll('#chBox form').forEach(f=>{
+    const sec=f.dataset.sec;
+    f.provider.addEventListener('change',()=>{const p=f.provider.value;const s=state.channels[sec];
+      f.querySelector('.fields').innerHTML=p==='mock'?'<div class="mute small" style="margin-top:8px">本地模拟无需配置。</div>':(s.fields[p]||[]).map(x=>`<label>${esc(x.label)}${x.secret?` <span class="tag ${x.set?'ok':'mute'}">${x.set?'已设置':'未设置'}</span>`:''}</label><input data-key="${esc(x.key)}" ${x.secret?'type="password" autocomplete="new-password" placeholder="留空 = 保持原值"':''} value="${esc(x.value)}">`).join('');});
+    f.addEventListener('submit',async e=>{e.preventDefault();
+      const provider=f.provider.value;const values={};f.querySelectorAll('input[data-key]').forEach(i=>values[i.dataset.key]=i.value);
+      if(provider!=='mock'&&!confirm(`把「${state.channels[sec].name}」切到 ${PN[provider]||provider}？\n切换后的发送会真实发生。`))return;
+      try{await api('/channels/'+sec,{body:{provider,values}});toast('已保存');loadChannels();}catch(err){toast(err.message,true);}});
+  });
+}
+// ---- logs
+async function loadLogs(){
+  const d=await api('/logs');
+  const rows=(id,list,fn)=>{$(id).innerHTML=list.map(fn).join('')||'<tr><td colspan="4" class="mute">暂无</td></tr>';};
+  rows('lConsole',d.console,r=>`<tr><td class="small">${esc(r.time)}</td><td>${esc(r.action)}</td><td>${esc(r.target)}</td><td class="small mute">${esc(r.ip)}</td></tr>`);
+  rows('lLottery',d.lottery,r=>`<tr><td class="small">${esc(r.createTime)}</td><td>${esc(r.category)} #${esc(r.roundId)}</td><td>${esc(r.action)}</td><td>${esc(r.actor)}</td></tr>`);
+  rows('lDispatch',d.dispatch,r=>`<tr><td class="small">${esc(r.createTime)}</td><td class="small">${esc(r.tradeNo)}</td><td>${esc(r.provider)}</td><td>${r.ok?esc(r.settled):`<span style="color:var(--bad)">${esc(r.error)}</span>`}</td></tr>`);
+  rows('lSms',d.sms,r=>`<tr><td class="small">${esc(r.time)}</td><td>${esc(r.phone)}</td><td>${esc(r.content)}</td><td>${esc(r.status)}</td></tr>`);
+}
+show((location.hash||'#overview').slice(1) in loaders?(location.hash||'#overview').slice(1):'overview');
+</script>
+</body>
+</html>

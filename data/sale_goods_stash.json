@@ -1,0 +1,90 @@
+[
+ {
+  "id": 1,
+  "activityId": null,
+  "name": "E2E商品",
+  "description": "",
+  "imageList": [
+   "/m/material/asset/1024"
+  ],
+  "unit": "件",
+  "moq": 1,
+  "minIncrement": 1,
+  "saleGoodsSpecList": [
+   {
+    "guid": "spec-seed-1",
+    "name": "默认",
+    "price": 10,
+    "priceStrategy": "fixed",
+    "saleGoodsStepList": []
+   }
+  ],
+  "createTime": "2026-12-06 15:30:58"
+ },
+ {
+  "id": 2,
+  "activityId": null,
+  "name": "E2E商品",
+  "description": "E2E商品",
+  "imageList": [
+   "/m/material/asset/1049"
+  ],
+  "unit": "E2E商品",
+  "moq": 1,
+  "minIncrement": 1,
+  "saleGoodsSpecList": [
+   {
+    "guid": "d4755b5c-c967-4a26-1bfa-206453bd8ec7",
+    "name": "默认",
+    "price": 1,
+    "priceStrategy": "fixed",
+    "saleGoodsStepList": []
+   }
+  ],
+  "createTime": "2026-12-06 15:36:29"
+ },
+ {
+  "id": 3,
+  "activityId": null,
+  "name": "E2E商品",
+  "description": "E2E商品",
+  "imageList": [
+   "/m/material/asset/1049"
+  ],
+  "unit": "E2E商品",
+  "moq": 1,
+  "minIncrement": 1,
+  "saleGoodsSpecList": [
+   {
+    "guid": "d9eea1ad-cb31-d3e0-4ddf-2916a16d0421",
+    "name": "默认",
+    "price": 1,
+    "priceStrategy": "fixed",
+    "saleGoodsStepList": []
+   }
+  ],
+  "createTime": "2026-12-06 15:50:19"
+ },
+ {
+  "id": 4,
+  "activityId": null,
+  "name": "E2E商品",
+  "description": "E2E商品",
+  "imageList": [
+   "/m/material/asset/1049"
+  ],
+  "unit": "E2E商品",
+  "moq": 1,
+  "minIncrement": 1,
+  "saleGoodsSpecList": [
+   {
+    "guid": "8edf1f5a-9656-05e6-9b39-1f930d7d0a81",
+    "name": "默认",
+    "price": 1,
+    "priceStrategy": "fixed",
+    "saleGoodsStepList": []
+   }
+  ],
+  "createTime": "2026-12-06 16:24:28"
+ }
+]

@@ -1,0 +1,166 @@
+[
+ {
+  "patternCode": "sale_default",
+  "name": "E2E1",
+  "type": "personal",
+  "countType": "amount",
+  "status": "w",
+  "verify": "0",
+  "duration": 1,
+  "hudongJoinGroup": {
+   "groupType": "all",
+   "extraData": {
+    "hudongCode": ""
+   }
+  },
+  "saleGoodsList": [
+   {
+    "id": 1,
+    "activityId": null,
+    "name": "E2E商品",
+    "description": "",
+    "imageList": [
+     "/m/material/asset/1024"
+    ],
+    "unit": "件",
+    "moq": 1,
+    "minIncrement": 1,
+    "saleGoodsSpecList": [
+     {
+      "guid": "spec-seed-1",
+      "name": "默认",
+      "price": 10,
+      "priceStrategy": "fixed",
+      "saleGoodsStepList": []
+     }
+    ],
+    "createTime": "2026-12-06 15:30:58"
+   }
+  ],
+  "saleStageTargetList": [],
+  "id": 1
+ },
+ {
+  "patternCode": "sale_default",
+  "name": "E2E1",
+  "type": "personal",
+  "countType": "amount",
+  "status": "w",
+  "verify": "0",
+  "duration": 1,
+  "hudongJoinGroup": {
+   "groupType": "all",
+   "extraData": {
+    "hudongCode": ""
+   }
+  },
+  "saleGoodsList": [
+   {
+    "id": 1,
+    "activityId": null,
+    "name": "E2E商品",
+    "description": "",
+    "imageList": [
+     "/m/material/asset/1024"
+    ],
+    "unit": "件",
+    "moq": 1,
+    "minIncrement": 1,
+    "saleGoodsSpecList": [
+     {
+      "guid": "spec-seed-1",
+      "name": "默认",
+      "price": 10,
+      "priceStrategy": "fixed",
+      "saleGoodsStepList": []
+     }
+    ],
+    "createTime": "2026-12-06 15:30:58"
+   }
+  ],
+  "saleStageTargetList": [],
+  "id": 2
+ },
+ {
+  "patternCode": "sale_default",
+  "name": "D1",
+  "type": "personal",
+  "countType": "amount",
+  "status": "w",
+  "verify": "0",
+  "duration": 1,
+  "hudongJoinGroup": {
+   "groupType": "all",
+   "extraData": {
+    "hudongCode": ""
+   }
+  },
+  "saleGoodsList": [
+   {
+    "id": 1,
+    "activityId": null,
+    "name": "E2E商品",
+    "description": "",
+    "imageList": [
+     "/m/material/asset/1024"
+    ],
+    "unit": "件",
+    "moq": 1,
+    "minIncrement": 1,
+    "saleGoodsSpecList": [
+     {
+      "guid": "spec-seed-1",
+      "name": "默认",
+      "price": 10,
+      "priceStrategy": "fixed",
+      "saleGoodsStepList": []
+     }
+    ],
+    "createTime": "2026-12-06 15:30:58"
+   }
+  ],
+  "saleStageTargetList": [],
+  "id": 3
+ },
+ {
+  "patternCode": "sale_default",
+  "name": "E2E1",
+  "type": "personal",
+  "countType": "amount",
+  "status": "w",
+  "verify": "0",
+  "duration": 1,
+  "hudongJoinGroup": {
+   "groupType": "all",
+   "extraData": {
+    "hudongCode": ""
+   }
+  },
+  "saleGoodsList": [
+   {
+    "id": 1,
+    "activityId": null,
+    "name": "E2E商品",
+    "description": "",
+    "imageList": [
+     "/m/material/asset/1024"
+    ],
+    "unit": "件",
+    "moq": 1,
+    "minIncrement": 1,
+    "saleGoodsSpecList": [
+     {
+      "guid": "spec-seed-1",
+      "name": "默认",
+      "price": 10,
+      "priceStrategy": "fixed",
+      "saleGoodsStepList": []
+     }
+    ],
+    "createTime": "2026-12-06 15:30:58"
+   }
+  ],
+  "saleStageTargetList": [],
+  "id": 4
+ }
+]

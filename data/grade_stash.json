@@ -1,0 +1,28 @@
+{
+ "entries": [
+  {
+   "id": 62910011,
+   "name": "最佳导演",
+   "description": "年度评选",
+   "image": ""
+  },
+  {
+   "id": 62910012,
+   "name": "最佳影片",
+   "description": "年度评选",
+   "image": ""
+  }
+ ],
+ "judges": [
+  {
+   "id": 62910013,
+   "name": "评委甲",
+   "verifyCode": "6659"
+  },
+  {
+   "id": 62910014,
+   "name": "评委乙",
+   "verifyCode": "6660"
+  }
+ ]
+}

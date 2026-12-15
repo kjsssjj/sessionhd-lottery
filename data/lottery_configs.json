@@ -1,0 +1,252 @@
+{
+ "box": {
+  "activityId": 129015,
+  "id": 0,
+  "patternCode": "box_default",
+  "title": "开盲盒",
+  "status": "1",
+  "totalRow": 2,
+  "totalCol": 6,
+  "duration": 3,
+  "showNum": "1",
+  "chargeStatus": "0",
+  "stockStatus": "0",
+  "maxChoose": 1,
+  "boxPriceList": [],
+  "boxGridList": [],
+  "trialPrizeIdList": [],
+  "trialPrizeList": [],
+  "mode": "free",
+  "usageLimit": 1,
+  "trialPrice": 0.01,
+  "hudongJoinGroup": {
+   "groupType": "all",
+   "extraData": {
+    "hudongCode": ""
+   }
+  }
+ },
+ "pachinko": {
+  "activityId": 129015,
+  "id": 0,
+  "title": "弹珠机",
+  "patternCode": "pachinko_default",
+  "status": "1",
+  "mode": "free",
+  "usageLimit": 1,
+  "stockStatus": "0",
+  "trialPrice": 0.01,
+  "trialPrizeList": [],
+  "trialPrizeIdList": [],
+  "refreshJackpot": "0",
+  "refreshInterval": 10,
+  "refreshMethod": "random",
+  "keepLevel": 0,
+  "pachinkoPriceList": [],
+  "hudongJoinGroup": {
+   "groupType": "all",
+   "extraData": {
+    "hudongCode": ""
+   }
+  }
+ },
+ "lucky": {
+  "activityId": 129015,
+  "id": 0,
+  "patternCode": "lucky_default",
+  "title": "幸运100%",
+  "status": "1",
+  "mode": "free",
+  "runMode": "auto",
+  "duration": 10,
+  "dayMaxNum": 1,
+  "mobileShowType": "1",
+  "stockStatus": "0",
+  "saveBlank": "0",
+  "luckyPrizeList": [
+   {
+    "image": "/admin/cdn-res/yjhdv3/20210817/96f3b3f8a4d74397ad0f102d127a69bd.png",
+    "name": "特等奖",
+    "stock": 1,
+    "description": "华为Mate 30E Pro",
+    "type": "normal",
+    "weight": 5,
+    "sort": 10
+   },
+   {
+    "image": "/admin/cdn-res/yjhdv3/20210826/e4af2a1a79f74c6db0abe273daf42bc4.png",
+    "name": "谢谢参与",
+    "stock": 0,
+    "description": "",
+    "type": "blank",
+    "weight": 30,
+    "sort": 11
+   },
+   {
+    "image": "/admin/cdn-res/yjhdv3/20210817/8f010acae1ee409b8ac896aabc4b5d65.png",
+    "name": "一等奖",
+    "stock": 3,
+    "description": "华为手表GT 2 Sports",
+    "type": "normal",
+    "weight": 10,
+    "sort": 14
+   },
+   {
+    "image": "/admin/cdn-res/yjhdv3/20210826/a1b0ecc355af4c7eb3bc4786c6737e51.png",
+    "name": "谢谢参与",
+    "stock": 0,
+    "description": "",
+    "type": "blank",
+    "weight": 30,
+    "sort": 15
+   },
+   {
+    "image": "/admin/cdn-res/yjhdv3/20210826/014548aaa76f43ef8f88a76b77dfb3ba.png",
+    "name": "二等奖",
+    "stock": 10,
+    "description": "华为智选 iateey即热饮水机",
+    "type": "normal",
+    "weight": 10,
+    "sort": 18
+   },
+   {
+    "image": "/admin/cdn-res/yjhdv3/20210826/d3ac14d2ec834cfda5ff5ea44ff586cc.png",
+    "name": "谢谢参与",
+    "stock": 0,
+    "description": "",
+    "type": "blank",
+    "weight": 30,
+    "sort": 17
+   },
+   {
+    "image": "/admin/cdn-res/yjhdv3/20210817/5a97895ce6034a6faee99416cfc33044.png",
+    "name": "三等奖",
+    "stock": 5,
+    "description": "华为FreeBuds 4i 无线耳机",
+    "type": "normal",
+    "weight": 20,
+    "sort": 16
+   },
+   {
+    "image": "/admin/cdn-res/yjhdv3/20210813/9c146efb0c2a44c5acf55e8fcaff54fb.png",
+    "name": "纪念礼品",
+    "stock": 20,
+    "description": "时尚双肩包",
+    "type": "normal",
+    "weight": 30,
+    "sort": 12
+   },
+   {
+    "image": "/admin/cdn-static/files/docs/download/rebuild-prize.png",
+    "name": "幸运奖",
+    "stock": 5,
+    "description": "幸运奖",
+    "type": "normal",
+    "weight": 5,
+    "sort": 3
+   }
+  ],
+  "luckyConsumeRuleList": [],
+  "extraData": {
+   "title": "幸运100%",
+   "position": "1",
+   "brandImage": "",
+   "startButton": "开始"
+  },
+  "showRecord": "1"
+ },
+ "box_levels": [],
+ "box_prizes": [
+  {
+   "name": "特等奖",
+   "image": "/admin/cdn-static/files/docs/download/rebuild-prize.png",
+   "num": 1,
+   "weight": 1,
+   "type": "normal",
+   "description": "特等奖",
+   "sort": 0,
+   "levelId": 0,
+   "id": 27460913
+  },
+  {
+   "name": "二等奖",
+   "image": "/admin/cdn-static/files/docs/download/rebuild-prize.png",
+   "num": 2,
+   "weight": 1,
+   "type": "normal",
+   "description": "二等奖",
+   "sort": 1,
+   "levelId": 0,
+   "id": 27460917
+  },
+  {
+   "name": "三等奖",
+   "image": "/admin/cdn-static/files/docs/download/rebuild-prize.png",
+   "num": 3,
+   "weight": 1,
+   "type": "normal",
+   "description": "三等奖",
+   "sort": 2,
+   "levelId": 0,
+   "id": 27460920
+  },
+  {
+   "name": "幸运奖",
+   "image": "/admin/cdn-static/files/docs/download/rebuild-prize.png",
+   "num": 5,
+   "weight": 1,
+   "type": "normal",
+   "description": "幸运奖",
+   "sort": 3,
+   "levelId": 0,
+   "id": 27460922
+  }
+ ],
+ "pachinko_levels": [],
+ "pachinko_prizes": [
+  {
+   "name": "特等奖",
+   "image": "/admin/cdn-static/files/docs/download/rebuild-prize.png",
+   "num": 1,
+   "weight": 1,
+   "type": "normal",
+   "description": "特等奖",
+   "sort": 0,
+   "levelId": 0,
+   "id": 27460929
+  },
+  {
+   "name": "二等奖",
+   "image": "/admin/cdn-static/files/docs/download/rebuild-prize.png",
+   "num": 2,
+   "weight": 1,
+   "type": "normal",
+   "description": "二等奖",
+   "sort": 1,
+   "levelId": 0,
+   "id": 27460933
+  },
+  {
+   "name": "三等奖",
+   "image": "/admin/cdn-static/files/docs/download/rebuild-prize.png",
+   "num": 3,
+   "weight": 1,
+   "type": "normal",
+   "description": "三等奖",
+   "sort": 2,
+   "levelId": 0,
+   "id": 27460943
+  },
+  {
+   "name": "幸运奖",
+   "image": "/admin/cdn-static/files/docs/download/rebuild-prize.png",
+   "num": 5,
+   "weight": 1,
+   "type": "normal",
+   "description": "幸运奖",
+   "sort": 3,
+   "levelId": 0,
+   "id": 27460947
+  }
+ ]
+}

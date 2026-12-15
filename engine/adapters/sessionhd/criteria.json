@@ -1,0 +1,116 @@
+{
+ "schema": 1,
+ "site": "sessionhd",
+ "rules": [
+  {
+   "id": "A2",
+   "artifacts": [
+    {
+     "key": "manifests",
+     "glob": "data/*_manifest.json",
+     "wrap": "name"
+    }
+   ],
+   "check": {
+    "expr": "all((lambda d,lst,end: d.get('count')==len(lst) and all(p(join('output',end,str(x).lstrip('/'))) or (str(x).lstrip('/') == (d.get('entry','').split('//',1)[-1].split('/',1)[-1] if '//' in d.get('entry','') else '') and p(join('output',end,'index.html'))) for x in lst if isinstance(x,str)))(m['data'], next((v for v in m['data'].values() if isinstance(v,list) and v), []), (m['name'].split('_')[0] if m['name'].split('_')[0] in {'admin','client','clientapp','webapps','screen'} else 'admin')) for m in A['manifests'] if isinstance(m['data'],dict) and 'count' in m['data'] and any(isinstance(v,list) and v for v in m['data'].values()))"
+   },
+   "counterexample": {
+    "file_glob": "data/*_manifest.json",
+    "op": "inc",
+    "json_path": [
+     "count"
+    ],
+    "by": 1
+   }
+  },
+  {
+   "id": "A5",
+   "artifacts": [
+    {
+     "key": "decrypted",
+     "dir": "data/decrypted",
+     "pattern": "*.json"
+    }
+   ],
+   "check": {
+    "expr": "all(((isinstance(j,dict) and bool(j) and all(isinstance(v,dict) for v in j.values())) if f=='ws_frame_get.json' else (isinstance(j,dict) and str(j.get('status')) in {'ok','fail','error','warning'})) for f,j in A['decrypted'].items() if f!='_methods.json')"
+   },
+   "counterexample": {
+    "file_glob": "data/decrypted/*.json",
+    "op": "set",
+    "json_path": [
+     "status"
+    ],
+    "value": "bogus"
+   }
+  },
+  {
+   "id": "B3",
+   "artifacts": [
+    {
+     "key": "t",
+     "dir": "data/real",
+     "pattern": "transcript_*.json"
+    }
+   ],
+   "check": {
+    "expr": "all(f in A['t'] for f in ('transcript_admin.json','transcript_client.json','transcript_clientapp.json','transcript_webapps.json','transcript_screen.json')) and all((bool(x.get('http') or [])) and (not (x.get('ws') or []) or {'IN','OUT'} <= {y.get('dir') for y in (x.get('ws') or []) if isinstance(y,dict)}) for x in A['t'].values())"
+   },
+   "counterexample": {
+    "file_glob": "data/real/transcript_*.json",
+    "op": "set",
+    "json_path": [
+     "http"
+    ],
+    "value": []
+   }
+  },
+  {
+   "id": "B1",
+   "artifacts": [
+    {
+     "key": "codes",
+     "glob": "data/hudong_codes.json"
+    },
+    {
+     "key": "prod",
+     "text_tree": [
+      "output/admin",
+      "output/client",
+      "output/clientapp",
+      "output/webapps",
+      "output/screen"
+     ]
+    }
+   ],
+   "check": {
+    "expr": "isinstance(A['codes'][0], list) and all(str(c) in A['prod'] for c in A['codes'][0])"
+   },
+   "counterexample": {
+    "file_glob": "data/hudong_codes.json",
+    "op": "append",
+    "json_path": [],
+    "value": "zzz-nonexistent-code"
+   }
+  },
+  {
+   "id": "C1",
+   "artifacts": [],
+   "check": {
+    "http": [
+     "/",
+     "/admin/",
+     "/client/",
+     "/clientapp/",
+     "/webapps/",
+     "/screen/",
+     "/m/setup",
+     "/m/dictionaries"
+    ]
+   },
+   "counterexample": {
+    "kind": "closed_port"
+   }
+  }
+ ]
+}

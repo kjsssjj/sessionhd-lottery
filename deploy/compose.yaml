@@ -1,0 +1,31 @@
+# 一条命令起复刻站（代码进镜像；output/ 内容包与 data/ 状态卷外挂）
+#
+#   cd deploy && docker compose up -d --build
+#   curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:18437/
+#
+# 端口/绑定地址可用环境变量覆盖：REPLICA_PORT=8080 REPLICA_BIND=0.0.0.0
+name: sessionhd-replica
+
+services:
+  replica:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: sessionhd-replica:local
+    container_name: sessionhd-replica
+    ports:
+      - "${REPLICA_BIND:-127.0.0.1}:${REPLICA_PORT:-18437}:18437"
+    volumes:
+      # 内容包：五端静态产物 + 客服设计器。只读挂载，防容器写脏。
+      - ../output:/app/output:ro
+      # 状态卷：state.db + 运行时暂存 json（签到、抽奖、核销都写这里）。
+      - ../data:/app/data
+    environment:
+      TZ: Asia/Shanghai
+      SESSIONHD_ADMIN_TOKEN: ${SESSIONHD_ADMIN_TOKEN:?Set SESSIONHD_ADMIN_TOKEN before starting}
+    # 卷权限：macOS Docker Desktop 可直接写；Linux 宿主需把 data/ 交给 uid 10001，
+    # 或取消下面一行的注释以 root 运行（更省事，隔离性更弱）。
+    # user: "0:0"
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

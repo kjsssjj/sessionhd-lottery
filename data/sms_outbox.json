@@ -1,0 +1,142 @@
+[
+ {
+  "messageId": "MOCKSMS2D65D89BD305",
+  "phone": "13800000000",
+  "content": "验证码 123456",
+  "template": "",
+  "params": {},
+  "status": "sent",
+  "createTime": "2026-12-11 02:28:21"
+ },
+ {
+  "messageId": "MOCKSMS0A2A2F4F3B60",
+  "phone": "13700000001",
+  "content": "您的验证码是 196762，5 分钟内有效。",
+  "template": "",
+  "params": {
+   "code": "196762"
+  },
+  "status": "sent",
+  "createTime": "2026-12-11 02:28:21"
+ },
+ {
+  "messageId": "MOCKSMS2EC2972A120B",
+  "phone": "13800000000",
+  "content": "验证码 123456",
+  "template": "",
+  "params": {},
+  "status": "sent",
+  "createTime": "2026-12-11 02:28:25"
+ },
+ {
+  "messageId": "MOCKSMS52F71EA02946",
+  "phone": "13700000001",
+  "content": "您的验证码是 089344，5 分钟内有效。",
+  "template": "",
+  "params": {
+   "code": "089344"
+  },
+  "status": "sent",
+  "createTime": "2026-12-11 02:28:25"
+ },
+ {
+  "messageId": "MOCKSMS21AF127AAA47",
+  "phone": "13800000000",
+  "content": "验证码 123456",
+  "template": "",
+  "params": {},
+  "status": "sent",
+  "createTime": "2026-12-11 11:27:01"
+ },
+ {
+  "messageId": "MOCKSMSE558CF8FA31B",
+  "phone": "13700000001",
+  "content": "您的验证码是 424480，5 分钟内有效。",
+  "template": "",
+  "params": {
+   "code": "424480"
+  },
+  "status": "sent",
+  "createTime": "2026-12-11 11:27:01"
+ },
+ {
+  "messageId": "MOCKSMS56503A755229",
+  "phone": "13800000000",
+  "content": "验证码 123456",
+  "template": "",
+  "params": {},
+  "status": "sent",
+  "createTime": "2026-12-11 11:27:22"
+ },
+ {
+  "messageId": "MOCKSMSCE8CCDE016E8",
+  "phone": "13700000001",
+  "content": "您的验证码是 037433，5 分钟内有效。",
+  "template": "",
+  "params": {
+   "code": "037433"
+  },
+  "status": "sent",
+  "createTime": "2026-12-11 11:27:22"
+ },
+ {
+  "messageId": "MOCKSMS6E7E222A294E",
+  "phone": "13800000000",
+  "content": "验证码 123456",
+  "template": "",
+  "params": {},
+  "status": "sent",
+  "createTime": "2026-12-11 11:56:50"
+ },
+ {
+  "messageId": "MOCKSMS855C37FBEC7C",
+  "phone": "13700000001",
+  "content": "您的验证码是 185586，5 分钟内有效。",
+  "template": "",
+  "params": {
+   "code": "185586"
+  },
+  "status": "sent",
+  "createTime": "2026-12-11 11:56:50"
+ },
+ {
+  "messageId": "MOCKSMSED2A6D98AB02",
+  "phone": "13800000000",
+  "content": "验证码 123456",
+  "template": "",
+  "params": {},
+  "status": "sent",
+  "createTime": "2026-12-11 12:56:45"
+ },
+ {
+  "messageId": "MOCKSMSF05409F2A08D",
+  "phone": "13700000001",
+  "content": "您的验证码是 009635，5 分钟内有效。",
+  "template": "",
+  "params": {
+   "code": "009635"
+  },
+  "status": "sent",
+  "createTime": "2026-12-11 12:56:45"
+ },
+ {
+  "messageId": "MOCKSMS223C743F5FDC",
+  "phone": "13800000000",
+  "content": "验证码 123456",
+  "template": "",
+  "params": {},
+  "status": "sent",
+  "createTime": "2026-12-11 13:26:48"
+ },
+ {
+  "messageId": "MOCKSMSCE7C96B4A14D",
+  "phone": "13700000001",
+  "content": "您的验证码是 865598，5 分钟内有效。",
+  "template": "",
+  "params": {
+   "code": "865598"
+  },
+  "status": "sent",
+  "createTime": "2026-12-11 13:26:48"
+ }
+]

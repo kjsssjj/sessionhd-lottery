@@ -1,0 +1,22 @@
+[
+ {
+  "txt": "选项A",
+  "subName": "",
+  "optionType": "none",
+  "content": "",
+  "description": "E2E",
+  "id": 1,
+  "activityId": 129015,
+  "createTime": "2026-12-06 15:55:41"
+ },
+ {
+  "txt": "选项B",
+  "subName": "",
+  "optionType": "none",
+  "content": "",
+  "description": "E2E",
+  "id": 2,
+  "activityId": 129015,
+  "createTime": "2026-12-06 15:55:41"
+ }
+]

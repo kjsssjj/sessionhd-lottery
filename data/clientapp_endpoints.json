@@ -1,0 +1,925 @@
+{
+ "count": 115,
+ "endpoints": [
+  {
+   "method": "GET",
+   "path": "/auth/passed/avatar/cartoon/list",
+   "files": [
+    "chunk-c7f1679e.29926659.js"
+   ],
+   "full": "/auth/passed/avatar/cartoon/list"
+  },
+  {
+   "method": "GET",
+   "path": "/auth/passed/avatar/frame/list",
+   "files": [
+    "chunk-c7f1679e.29926659.js"
+   ],
+   "full": "/auth/passed/avatar/frame/list"
+  },
+  {
+   "method": "GET",
+   "path": "/auth/passed/keep",
+   "files": [
+    "index.29926659.js"
+   ],
+   "full": "/auth/passed/keep"
+  },
+  {
+   "method": "GET",
+   "path": "/auth/passed/location/config",
+   "files": [
+    "index.29926659.js"
+   ],
+   "full": "/auth/passed/location/config"
+  },
+  {
+   "method": "GET",
+   "path": "/auth/passed/setup",
+   "files": [
+    "index.29926659.js"
+   ],
+   "full": "/auth/passed/setup"
+  },
+  {
+   "method": "POST",
+   "path": "/verifier/become",
+   "files": [
+    "chunk-2bf502c6.29926659.js"
+   ],
+   "full": "/verifier/become"
+  },
+  {
+   "method": "GET",
+   "path": "/verifier/data",
+   "files": [
+    "chunk-2bf502c6.29926659.js"
+   ],
+   "full": "/verifier/data"
+  },
+  {
+   "method": "POST",
+   "path": "/verifier/verify/do",
+   "files": [
+    "chunk-5a750f86.29926659.js"
+   ],
+   "full": "/verifier/verify/do"
+  },
+  {
+   "method": "GET",
+   "path": "/verifier/verify/record",
+   "files": [
+    "chunk-5a750f86.29926659.js"
+   ],
+   "full": "/verifier/verify/record"
+  },
+  {
+   "method": "POST",
+   "path": "/verifier/verify/self",
+   "files": [
+    "chunk-7ae4488d.29926659.js"
+   ],
+   "full": "/verifier/verify/self"
+  },
+  {
+   "method": "GET",
+   "path": "/activity/quick/inputs",
+   "files": [
+    "chunk-359871e3.29926659.js"
+   ],
+   "full": "/weixin/activity/quick/inputs"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/barrage",
+   "files": [
+    "chunk-cc3abcf4.29926659.js"
+   ],
+   "full": "/weixin/chat/barrage"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/grab_packet",
+   "files": [
+    "chunk-cc3abcf4.29926659.js"
+   ],
+   "full": "/weixin/chat/grab_packet"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/grab_packet/grab",
+   "files": [
+    "chunk-81f860b3.29926659.js"
+   ],
+   "full": "/weixin/chat/grab_packet/grab"
+  },
+  {
+   "method": "POST",
+   "path": "/chat/grab_packet/grab",
+   "files": [
+    "chunk-cc3abcf4.29926659.js"
+   ],
+   "full": "/weixin/chat/grab_packet/grab"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/grab_packet/last",
+   "files": [
+    "chunk-cc3abcf4.29926659.js"
+   ],
+   "full": "/weixin/chat/grab_packet/last"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/message",
+   "files": [
+    "chunk-cc3abcf4.29926659.js"
+   ],
+   "full": "/weixin/chat/message"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/pa",
+   "files": [
+    "chunk-cc3abcf4.29926659.js"
+   ],
+   "full": "/weixin/chat/pa"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/packageInfo",
+   "files": [
+    "index.29926659.js"
+   ],
+   "full": "/weixin/chat/packageInfo"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/reward",
+   "files": [
+    "chunk-35281ac0.29926659.js"
+   ],
+   "full": "/weixin/chat/reward"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/reward/gifts",
+   "files": [
+    "chunk-35281ac0.29926659.js"
+   ],
+   "full": "/weixin/chat/reward/gifts"
+  },
+  {
+   "method": "POST",
+   "path": "/chat/reward/voucher",
+   "files": [
+    "chunk-35281ac0.29926659.js"
+   ],
+   "full": "/weixin/chat/reward/voucher"
+  },
+  {
+   "method": "POST",
+   "path": "/chat/reward/zan",
+   "files": [
+    "chunk-35281ac0.29926659.js"
+   ],
+   "full": "/weixin/chat/reward/zan"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/reward/zans",
+   "files": [
+    "chunk-35281ac0.29926659.js"
+   ],
+   "full": "/weixin/chat/reward/zans"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/super_barrage",
+   "files": [
+    "chunk-cc3abcf4.29926659.js"
+   ],
+   "full": "/weixin/chat/super_barrage"
+  },
+  {
+   "method": "POST",
+   "path": "/chat/super_barrage/free",
+   "files": [
+    "chunk-cc3abcf4.29926659.js"
+   ],
+   "full": "/weixin/chat/super_barrage/free"
+  },
+  {
+   "method": "GET",
+   "path": "/chat/zan",
+   "files": [
+    "chunk-cc3abcf4.29926659.js"
+   ],
+   "full": "/weixin/chat/zan"
+  },
+  {
+   "method": "GET",
+   "path": "/content-length",
+   "files": [
+    "chunk-38c37879.29926659.js"
+   ],
+   "full": "/weixin/content-length"
+  },
+  {
+   "method": "GET",
+   "path": "/content-type",
+   "files": [
+    "chunk-38c37879.29926659.js"
+   ],
+   "full": "/weixin/content-type"
+  },
+  {
+   "method": "GET",
+   "path": "/dictionaries",
+   "files": [
+    "chunk-cc3abcf4.29926659.js"
+   ],
+   "full": "/weixin/dictionaries"
+  },
+  {
+   "method": "GET",
+   "path": "/game",
+   "files": [
+    "chunk-60d1178e.29926659.js"
+   ],
+   "full": "/weixin/game"
+  },
+  {
+   "method": "GET",
+   "path": "/game/points",
+   "files": [
+    "chunk-68f8118a.29926659.js"
+   ],
+   "full": "/weixin/game/points"
+  },
+  {
+   "method": "POST",
+   "path": "/game/points/permission",
+   "files": [
+    "chunk-75dd5f11.29926659.js"
+   ],
+   "full": "/weixin/game/points/permission"
+  },
+  {
+   "method": "GET",
+   "path": "/game/points/pointsGameList",
+   "files": [
+    "chunk-68f8118a.29926659.js"
+   ],
+   "full": "/weixin/game/points/pointsGameList"
+  },
+  {
+   "method": "GET",
+   "path": "/game/pointsGameDetail",
+   "files": [
+    "chunk-75dd5f11.29926659.js"
+   ],
+   "full": "/weixin/game/pointsGameDetail"
+  },
+  {
+   "method": "GET",
+   "path": "/game/pointsGameDetail/personalRankings",
+   "files": [
+    "chunk-75dd5f11.29926659.js"
+   ],
+   "full": "/weixin/game/pointsGameDetail/personalRankings"
+  },
+  {
+   "method": "GET",
+   "path": "/game/pointsGameDetail/rank",
+   "files": [
+    "chunk-85b92681.29926659.js"
+   ],
+   "full": "/weixin/game/pointsGameDetail/rank"
+  },
+  {
+   "method": "GET",
+   "path": "/game/pointsGameDetail/team",
+   "files": [
+    "chunk-75dd5f11.29926659.js"
+   ],
+   "full": "/weixin/game/pointsGameDetail/team"
+  },
+  {
+   "method": "POST",
+   "path": "/game/pointsGameDetail/team",
+   "files": [
+    "chunk-75dd5f11.29926659.js"
+   ],
+   "full": "/weixin/game/pointsGameDetail/team"
+  },
+  {
+   "method": "GET",
+   "path": "/game/pointsGameDetail/teamRankings",
+   "files": [
+    "chunk-75dd5f11.29926659.js"
+   ],
+   "full": "/weixin/game/pointsGameDetail/teamRankings"
+  },
+  {
+   "method": "GET",
+   "path": "/game/ranking/self",
+   "files": [
+    "chunk-37ae66f0.29926659.js"
+   ],
+   "full": "/weixin/game/ranking/self"
+  },
+  {
+   "method": "GET",
+   "path": "/guest/address",
+   "files": [
+    "chunk-b599aaea.29926659.js"
+   ],
+   "full": "/weixin/guest/address"
+  },
+  {
+   "method": "DELETE",
+   "path": "/guest/avatar/effect",
+   "files": [
+    "chunk-c7f1679e.29926659.js"
+   ],
+   "full": "/weixin/guest/avatar/effect"
+  },
+  {
+   "method": "POST",
+   "path": "/guest/avatar/effect",
+   "files": [
+    "chunk-c7f1679e.29926659.js"
+   ],
+   "full": "/weixin/guest/avatar/effect"
+  },
+  {
+   "method": "GET",
+   "path": "/guest/signin/live",
+   "files": [
+    "index.29926659.js"
+   ],
+   "full": "/weixin/guest/signin/live"
+  },
+  {
+   "method": "POST",
+   "path": "/guest/signin/vcode",
+   "files": [
+    "chunk-a579c680.29926659.js"
+   ],
+   "full": "/weixin/guest/signin/vcode"
+  },
+  {
+   "method": "GET",
+   "path": "/guest/signin/vcode/surplus",
+   "files": [
+    "chunk-a579c680.29926659.js"
+   ],
+   "full": "/weixin/guest/signin/vcode/surplus"
+  },
+  {
+   "method": "GET",
+   "path": "/guest/signin/welcome",
+   "files": [
+    "chunk-7ae4488d.29926659.js"
+   ],
+   "full": "/weixin/guest/signin/welcome"
+  },
+  {
+   "method": "GET",
+   "path": "/guest/winning/record",
+   "files": [
+    "chunk-7ae4488d.29926659.js"
+   ],
+   "full": "/weixin/guest/winning/record"
+  },
+  {
+   "method": "GET",
+   "path": "/guest/winning/record/packageInfo",
+   "files": [
+    "chunk-1c3a41ec.29926659.js"
+   ],
+   "full": "/weixin/guest/winning/record/packageInfo"
+  },
+  {
+   "method": "GET",
+   "path": "/guest/winning/record/verifyurl",
+   "files": [
+    "chunk-cf9bb2f0.29926659.js"
+   ],
+   "full": "/weixin/guest/winning/record/verifyurl"
+  },
+  {
+   "method": "GET",
+   "path": "/lottery/${E.value===",
+   "files": [
+    "chunk-40fd2bc1.29926659.js"
+   ],
+   "full": "/weixin/lottery/${E.value==="
+  },
+  {
+   "method": "GET",
+   "path": "/lottery/${E.value}/get",
+   "files": [
+    "chunk-ed3a6409.29926659.js"
+   ],
+   "full": "/weixin/lottery/${E.value}/get"
+  },
+  {
+   "method": "GET",
+   "path": "/lottery/${P.value}/get",
+   "files": [
+    "chunk-e9573b09.29926659.js"
+   ],
+   "full": "/weixin/lottery/${P.value}/get"
+  },
+  {
+   "method": "GET",
+   "path": "/lottery/${R.hudongCode}/list",
+   "files": [
+    "chunk-d90db201.29926659.js"
+   ],
+   "full": "/weixin/lottery/${R.hudongCode}/list"
+  },
+  {
+   "method": "GET",
+   "path": "/lottery/box/permission",
+   "files": [
+    "chunk-3cfce651.29926659.js"
+   ],
+   "full": "/weixin/lottery/box/permission"
+  },
+  {
+   "method": "GET",
+   "path": "/lottery/listdraw/list",
+   "files": [
+    "chunk-5bbb6513.29926659.js"
+   ],
+   "full": "/weixin/lottery/listdraw/list"
+  },
+  {
+   "method": "GET",
+   "path": "/lottery/pachinko/permission",
+   "files": [
+    "chunk-cf9bb2f0.29926659.js"
+   ],
+   "full": "/weixin/lottery/pachinko/permission"
+  },
+  {
+   "method": "GET",
+   "path": "/lottery/photodraw/detail",
+   "files": [
+    "chunk-28f6bd50.29926659.js"
+   ],
+   "full": "/weixin/lottery/photodraw/detail"
+  },
+  {
+   "method": "POST",
+   "path": "/lottery/photodraw/join",
+   "files": [
+    "chunk-28f6bd50.29926659.js"
+   ],
+   "full": "/weixin/lottery/photodraw/join"
+  },
+  {
+   "method": "GET",
+   "path": "/lottery/photodraw/list",
+   "files": [
+    "chunk-28f6bd50.29926659.js"
+   ],
+   "full": "/weixin/lottery/photodraw/list"
+  },
+  {
+   "method": "POST",
+   "path": "/lottery/ticketdraw/join",
+   "files": [
+    "chunk-374fe752.29926659.js"
+   ],
+   "full": "/weixin/lottery/ticketdraw/join"
+  },
+  {
+   "method": "GET",
+   "path": "/lottery/ticketdraw/ticket",
+   "files": [
+    "chunk-374fe752.29926659.js"
+   ],
+   "full": "/weixin/lottery/ticketdraw/ticket"
+  },
+  {
+   "method": "GET",
+   "path": "/other",
+   "files": [
+    "chunk-9db0ad15.29926659.js"
+   ],
+   "full": "/weixin/other"
+  },
+  {
+   "method": "GET",
+   "path": "/other/auction/list",
+   "files": [
+    "chunk-e7a4b9ba.29926659.js"
+   ],
+   "full": "/weixin/other/auction/list"
+  },
+  {
+   "method": "GET",
+   "path": "/other/dedicate/details",
+   "files": [
+    "chunk-c1ecc51f.29926659.js"
+   ],
+   "full": "/weixin/other/dedicate/details"
+  },
+  {
+   "method": "GET",
+   "path": "/other/dedicate/get",
+   "files": [
+    "chunk-c1ecc51f.29926659.js"
+   ],
+   "full": "/weixin/other/dedicate/get"
+  },
+  {
+   "method": "POST",
+   "path": "/other/dedicate/join",
+   "files": [
+    "chunk-c1ecc51f.29926659.js"
+   ],
+   "full": "/weixin/other/dedicate/join"
+  },
+  {
+   "method": "GET",
+   "path": "/other/escape/config",
+   "files": [
+    "chunk-013ec032.29926659.js"
+   ],
+   "full": "/weixin/other/escape/config"
+  },
+  {
+   "method": "GET",
+   "path": "/other/escape/get",
+   "files": [
+    "chunk-013ec032.29926659.js"
+   ],
+   "full": "/weixin/other/escape/get"
+  },
+  {
+   "method": "POST",
+   "path": "/other/escape/join",
+   "files": [
+    "chunk-013ec032.29926659.js"
+   ],
+   "full": "/weixin/other/escape/join"
+  },
+  {
+   "method": "GET",
+   "path": "/other/escape/list",
+   "files": [
+    "chunk-013ec032.29926659.js"
+   ],
+   "full": "/weixin/other/escape/list"
+  },
+  {
+   "method": "POST",
+   "path": "/other/escape/next",
+   "files": [
+    "chunk-013ec032.29926659.js"
+   ],
+   "full": "/weixin/other/escape/next"
+  },
+  {
+   "method": "GET",
+   "path": "/other/escape/progress",
+   "files": [
+    "chunk-013ec032.29926659.js"
+   ],
+   "full": "/weixin/other/escape/progress"
+  },
+  {
+   "method": "POST",
+   "path": "/other/escape/start",
+   "files": [
+    "chunk-013ec032.29926659.js"
+   ],
+   "full": "/weixin/other/escape/start"
+  },
+  {
+   "method": "GET",
+   "path": "/other/faq/asks/me",
+   "files": [
+    "chunk-58674eb2.29926659.js"
+   ],
+   "full": "/weixin/other/faq/asks/me"
+  },
+  {
+   "method": "GET",
+   "path": "/other/faq/get",
+   "files": [
+    "chunk-58674eb2.29926659.js"
+   ],
+   "full": "/weixin/other/faq/get"
+  },
+  {
+   "method": "POST",
+   "path": "/other/faq/zan",
+   "files": [
+    "chunk-58674eb2.29926659.js"
+   ],
+   "full": "/weixin/other/faq/zan"
+  },
+  {
+   "method": "GET",
+   "path": "/other/faq/zans",
+   "files": [
+    "chunk-58674eb2.29926659.js"
+   ],
+   "full": "/weixin/other/faq/zans"
+  },
+  {
+   "method": "GET",
+   "path": "/other/flow/get",
+   "files": [
+    "chunk-f1a76f66.29926659.js"
+   ],
+   "full": "/weixin/other/flow/get"
+  },
+  {
+   "method": "GET",
+   "path": "/other/honored/get",
+   "files": [
+    "chunk-8b1f618d.29926659.js"
+   ],
+   "full": "/weixin/other/honored/get"
+  },
+  {
+   "method": "GET",
+   "path": "/other/honored/guests",
+   "files": [
+    "chunk-1cbb2a4a.29926659.js"
+   ],
+   "full": "/weixin/other/honored/guests"
+  },
+  {
+   "method": "GET",
+   "path": "/other/leave/get",
+   "files": [
+    "chunk-a52945db.29926659.js"
+   ],
+   "full": "/weixin/other/leave/get"
+  },
+  {
+   "method": "POST",
+   "path": "/other/leave/join",
+   "files": [
+    "chunk-a52945db.29926659.js"
+   ],
+   "full": "/weixin/other/leave/join"
+  },
+  {
+   "method": "GET",
+   "path": "/other/match/list",
+   "files": [
+    "chunk-6da89265.29926659.js"
+   ],
+   "full": "/weixin/other/match/list"
+  },
+  {
+   "method": "POST",
+   "path": "/other/picture/create",
+   "files": [
+    "chunk-8ae5811b.29926659.js"
+   ],
+   "full": "/weixin/other/picture/create"
+  },
+  {
+   "method": "GET",
+   "path": "/other/picture/get",
+   "files": [
+    "chunk-8ae5811b.29926659.js"
+   ],
+   "full": "/weixin/other/picture/get"
+  },
+  {
+   "method": "DELETE",
+   "path": "/other/richtext/${e.id}",
+   "files": [
+    "chunk-d7b17945.29926659.js"
+   ],
+   "full": "/weixin/other/richtext/${e.id}"
+  },
+  {
+   "method": "POST",
+   "path": "/other/richtext/cancelUpvote",
+   "files": [
+    "chunk-d7b17945.29926659.js"
+   ],
+   "full": "/weixin/other/richtext/cancelUpvote"
+  },
+  {
+   "method": "GET",
+   "path": "/other/richtext/get",
+   "files": [
+    "chunk-d7b17945.29926659.js"
+   ],
+   "full": "/weixin/other/richtext/get"
+  },
+  {
+   "method": "POST",
+   "path": "/other/richtext/join",
+   "files": [
+    "chunk-d7b17945.29926659.js"
+   ],
+   "full": "/weixin/other/richtext/join"
+  },
+  {
+   "method": "GET",
+   "path": "/other/richtext/list",
+   "files": [
+    "chunk-d7b17945.29926659.js"
+   ],
+   "full": "/weixin/other/richtext/list"
+  },
+  {
+   "method": "GET",
+   "path": "/other/richtext/list/me",
+   "files": [
+    "chunk-d7b17945.29926659.js"
+   ],
+   "full": "/weixin/other/richtext/list/me"
+  },
+  {
+   "method": "POST",
+   "path": "/other/richtext/upvote",
+   "files": [
+    "chunk-d7b17945.29926659.js"
+   ],
+   "full": "/weixin/other/richtext/upvote"
+  },
+  {
+   "method": "GET",
+   "path": "/other/sale/get",
+   "files": [
+    "chunk-30e7f0d4.29926659.js"
+   ],
+   "full": "/weixin/other/sale/get"
+  },
+  {
+   "method": "GET",
+   "path": "/other/sale/list",
+   "files": [
+    "chunk-f2cd171b.29926659.js"
+   ],
+   "full": "/weixin/other/sale/list"
+  },
+  {
+   "method": "GET",
+   "path": "/other/sale/order",
+   "files": [
+    "chunk-30e7f0d4.29926659.js"
+   ],
+   "full": "/weixin/other/sale/order"
+  },
+  {
+   "method": "POST",
+   "path": "/other/sale/order",
+   "files": [
+    "chunk-a5b1b18c.29926659.js"
+   ],
+   "full": "/weixin/other/sale/order"
+  },
+  {
+   "method": "GET",
+   "path": "/other/wish/detail",
+   "files": [
+    "chunk-359871e3.29926659.js"
+   ],
+   "full": "/weixin/other/wish/detail"
+  },
+  {
+   "method": "GET",
+   "path": "/other/wish/get",
+   "files": [
+    "chunk-359871e3.29926659.js"
+   ],
+   "full": "/weixin/other/wish/get"
+  },
+  {
+   "method": "POST",
+   "path": "/other/wish/join",
+   "files": [
+    "chunk-359871e3.29926659.js"
+   ],
+   "full": "/weixin/other/wish/join"
+  },
+  {
+   "method": "GET",
+   "path": "/score/ballot/count",
+   "files": [
+    "chunk-f4ad2698.29926659.js"
+   ],
+   "full": "/weixin/score/ballot/count"
+  },
+  {
+   "method": "GET",
+   "path": "/score/target/detail",
+   "files": [
+    "chunk-d242879c.29926659.js"
+   ],
+   "full": "/weixin/score/target/detail"
+  },
+  {
+   "method": "GET",
+   "path": "/score/target/get",
+   "files": [
+    "chunk-d242879c.29926659.js"
+   ],
+   "full": "/weixin/score/target/get"
+  },
+  {
+   "method": "GET",
+   "path": "/score/target/list",
+   "files": [
+    "chunk-c41a3189.29926659.js"
+   ],
+   "full": "/weixin/score/target/list"
+  },
+  {
+   "method": "GET",
+   "path": "/score/vote/count",
+   "files": [
+    "chunk-7f319b8c.29926659.js"
+   ],
+   "full": "/weixin/score/vote/count"
+  },
+  {
+   "method": "GET",
+   "path": "/set-cookie",
+   "files": [
+    "chunk-38c37879.29926659.js"
+   ],
+   "full": "/weixin/set-cookie"
+  },
+  {
+   "method": "GET",
+   "path": "/starter/myprize",
+   "files": [
+    "chunk-7ae4488d.29926659.js"
+   ],
+   "full": "/weixin/starter/myprize"
+  },
+  {
+   "method": "GET",
+   "path": "/starter/present/check",
+   "files": [
+    "chunk-dd058df8.29926659.js"
+   ],
+   "full": "/weixin/starter/present/check"
+  },
+  {
+   "method": "GET",
+   "path": "/starter/present/get",
+   "files": [
+    "chunk-dd058df8.29926659.js"
+   ],
+   "full": "/weixin/starter/present/get"
+  },
+  {
+   "method": "GET",
+   "path": "/starter/present/join",
+   "files": [
+    "chunk-dd058df8.29926659.js"
+   ],
+   "full": "/weixin/starter/present/join"
+  },
+  {
+   "method": "GET",
+   "path": "/upload/policy",
+   "files": [
+    "index.29926659.js"
+   ],
+   "full": "/weixin/upload/policy"
+  },
+  {
+   "method": "GET",
+   "path": "/user/get",
+   "files": [
+    "chunk-a579c680.29926659.js"
+   ],
+   "full": "/weixin/user/get"
+  },
+  {
+   "method": "GET",
+   "path": "/winning/scan/get",
+   "files": [
+    "chunk-22efdbe1.29926659.js"
+   ],
+   "full": "/weixin/winning/scan/get"
+  },
+  {
+   "method": "POST",
+   "path": "/winning/scan/join",
+   "files": [
+    "chunk-22efdbe1.29926659.js"
+   ],
+   "full": "/weixin/winning/scan/join"
+  }
+ ]
+}

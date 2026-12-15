@@ -1,0 +1,19 @@
+{
+ "eliminate": [
+  {
+   "patternCode": "eliminate_default",
+   "repeatDraw": "0",
+   "continueJoin": "0",
+   "eliminatePrizeList": [],
+   "hudongJoinGroup": {
+    "groupType": "all",
+    "extraData": {
+     "hudongCode": ""
+    }
+   },
+   "id": 13375180,
+   "category": "eliminate",
+   "gameTeamList": []
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+[
+ {
+  "id": 62910021,
+  "activityId": 129015,
+  "name": "一等奖",
+  "subName": "签名奖品",
+  "num": 3,
+  "image": "https://static.newstartjx.com/files/docs/download/ab933733-2a66-4514-bb32-48460afff0fd",
+  "status": "w",
+  "repeatDraw": "2",
+  "sort": 1,
+  "signinWritingDrawAppointList": [],
+  "createTime": "2026-11-01 10:00:00"
+ },
+ {
+  "id": 72809909,
+  "status": "w",
+  "repeatDraw": "0",
+  "sort": 1
+ },
+ {
+  "id": 72860801,
+  "status": "w",
+  "repeatDraw": "0",
+  "sort": 2
+ }
+]

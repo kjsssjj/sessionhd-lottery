@@ -1,0 +1,126 @@
+{
+ "activityId": 129015,
+ "id": 128964,
+ "type": "0",
+ "cmd": "8qe0",
+ "groupVisible": "1",
+ "animation": "1",
+ "animationInterval": 3,
+ "defaultImg": "/admin/cdn-static/yjhdv3/core/20200731/deb9b6765f6a458b913b58ee7c9e6924.png",
+ "showReal": "1",
+ "blessWords": "0",
+ "accountStatus": "0",
+ "verifyStatus": "none",
+ "signature": "0",
+ "signinAdvancedList": [
+  {
+   "activityId": 129015,
+   "id": 675586,
+   "type": "select",
+   "showOnScreen": "0",
+   "code": "area",
+   "fieldName": "区域",
+   "sort": 0,
+   "required": "1",
+   "extra": "2"
+  },
+  {
+   "activityId": 129015,
+   "id": 675587,
+   "type": "text",
+   "showOnScreen": "1",
+   "code": "name",
+   "fieldName": "姓名",
+   "sort": 1,
+   "required": "1",
+   "extra": "2",
+   "displaySort": 0
+  },
+  {
+   "activityId": 129015,
+   "id": 675588,
+   "type": "radio",
+   "showOnScreen": "0",
+   "code": "sex",
+   "fieldName": "性别",
+   "sort": 2,
+   "required": "1",
+   "extra": "2",
+   "signinAdvancedConstraintList": [
+    {
+     "value": "bao3mi4",
+     "text": "保密"
+    },
+    {
+     "value": "nv3",
+     "text": "女"
+    },
+    {
+     "value": "nan2",
+     "text": "男"
+    }
+   ]
+  }
+ ],
+ "signinExtraAdvancedList": [
+  {
+   "activityId": 129015,
+   "id": 675589,
+   "type": "number",
+   "showOnScreen": "0",
+   "code": "mobile",
+   "fieldName": "手机号码",
+   "sort": 3,
+   "required": "2",
+   "extra": "1"
+  }
+ ],
+ "signinImportAdvancedList": [
+  {
+   "activityId": 129015,
+   "id": 675590,
+   "type": "text",
+   "showOnScreen": "1",
+   "code": "name",
+   "fieldName": "姓名",
+   "sort": 4,
+   "required": "0",
+   "extra": "0"
+  }
+ ],
+ "pageStyle": "default",
+ "signinBg": "/admin/cdn-static/yjhdv3/core/20200908/32ff22078cea48aa886fd454d5357e94.jpg",
+ "concurrentShowNum": 1,
+ "homeButtonStatus": "0",
+ "signinBgType": "v",
+ "deadline": "",
+ "blessWordsLabel": "",
+ "showCount": "0",
+ "buttonLabel": "签到",
+ "homeButtonText": "",
+ "colorList": [
+  "#f6f6f6",
+  "#ffff00",
+  "#00ff00",
+  "#00ffff",
+  "#ff00ff",
+  "#00ffb4",
+  "#00b4ff",
+  "#ff0000"
+ ],
+ "sizeList": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "styleList": [
+  "stroke",
+  "brush",
+  "normal"
+ ],
+ "signinFillImageList": [],
+ "collectPurpose": "",
+ "uniqueLabel": "手机号码"
+}

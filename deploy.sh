@@ -1,0 +1,160 @@
+#!/usr/bin/env bash
+# =============================================================================
+# sessionhd-lottery 一键部署（代码 + 素材库 + 数据 全在一个包）
+#
+# 用法（目标机 root）：
+#   bash deploy.sh
+# 可选：
+#   WORK=/root/sessionhd-deploy  PORT=18437  bash deploy.sh
+#   LOCAL=1 bash deploy.sh        # 分卷已在本目录时跳过下载
+#
+# 做 5 件事：下载分卷 → SHA256 校验 → 解包 /opt → venv+依赖 → systemd(+nginx) → 自检
+# 前提：python3 (>=3.10) + python3-venv；有 nginx/systemd 更好（没有则只起服务）
+# =============================================================================
+set -euo pipefail
+
+REPO="kjsssjj/sessionhd-lottery"
+TAG="backup-20261215"
+BASE="https://github.com/${REPO}/releases/download/${TAG}"
+NAME="sessionhd-all-20261215.tar.gz"
+SRC="/opt/sessionhd-lottery"
+PORT="${PORT:-18437}"
+WORK="${WORK:-/root/sessionhd-deploy}"
+
+mkdir -p "$WORK"; cd "$WORK"
+
+echo "[1/6] 取分卷（约 4.4G；断点续传，本地已有则跳过）"
+if ! compgen -G "${NAME}.part-*" > /dev/null; then
+  curl -fL --retry 5 --retry-delay 3 -O "$BASE/SHA256SUMS"
+  for p in $(awk '{print $2}' SHA256SUMS | grep "^${NAME}\.part-"); do
+    if [ ! -s "$p" ]; then
+      echo "     下载 $p ..."
+      curl -fL --retry 5 --retry-delay 3 -C - -o "$p" "$BASE/$p"
+    fi
+  done
+else
+  echo "     已有分卷，跳过下载"
+  [ -f SHA256SUMS ] || curl -fsSL -o SHA256SUMS "$BASE/SHA256SUMS" || true
+fi
+
+echo "[2/6] 校验 SHA256"
+grep "^.*  ${NAME}\.part-" SHA256SUMS | sha256sum -c -
+
+echo "[3/6] 解包到 /opt"
+if [ -d "$SRC" ]; then
+  mv "$SRC" "${SRC}.old-$(date +%s)"
+  echo "     旧目录已改名保留"
+fi
+cat ${NAME}.part-* | tar -xzf - -C /opt
+[ -d "$SRC" ] || { echo "解包后没找到 $SRC" >&2; exit 1; }
+
+echo "[4/6] Python 环境"
+cd "$SRC"
+if [ ! -x .venv/bin/python ]; then
+  python3 -m venv .venv
+fi
+./.venv/bin/pip install -q --upgrade pip
+./.venv/bin/pip install -q -r requirements.txt
+
+echo "[5/6] 管理口令 + 服务"
+TOKEN_FILE=/root/.sessionhd-admin-token
+if [ ! -s "$TOKEN_FILE" ]; then
+  head -c 10 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$TOKEN_FILE"
+  chmod 600 "$TOKEN_FILE"
+  echo "     已生成口令 → $TOKEN_FILE"
+fi
+TOKEN="$(cat "$TOKEN_FILE")"
+
+if command -v systemctl >/dev/null 2>&1; then
+  cat > /etc/systemd/system/sessionhd.service <<EOF
+[Unit]
+Description=sessionhd lottery replica (lott.zb-j.com)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=$SRC
+Environment=REPLICA_ENGINE=$SRC/engine
+Environment=HOST=127.0.0.1
+Environment=SESSIONHD_PORT=$PORT
+Environment=SESSIONHD_ADMIN_TOKEN=$TOKEN
+Environment=PYTHONUNBUFFERED=1
+ExecStart=$SRC/.venv/bin/python -u server/run.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/sessionhd.log
+StandardError=append:/var/log/sessionhd.log
+
+[Install]
+WantedBy=multi-user.target
+EOF
+  systemctl daemon-reload
+  systemctl enable --now sessionhd
+  systemctl restart sessionhd || true
+  sleep 3
+  systemctl is-active --quiet sessionhd || {
+    echo "服务没起来，看日志：journalctl -u sessionhd -n 50 --no-pager" >&2; exit 1; }
+else
+  echo "     没 systemd，直接后台起：nohup $SRC/.venv/bin/python server/run.py &"
+  (cd "$SRC" && SESSIONHD_PORT="$PORT" SESSIONHD_ADMIN_TOKEN="$TOKEN" REPLICA_ENGINE="$SRC/engine" \
+     nohup ./.venv/bin/python -u server/run.py >>/var/log/sessionhd.log 2>&1 &)
+  sleep 3
+fi
+
+if command -v nginx >/dev/null 2>&1; then
+  if [ ! -f /etc/nginx/sites-enabled/lott-zbj ]; then
+    if [ -f /etc/nginx/ssl/zbj-wild/fullchain.pem ] && [ -f "$SRC/conf/nginx-lott-https.conf" ]; then
+      cp "$SRC/conf/nginx-lott-https.conf" /etc/nginx/sites-enabled/lott-zbj
+    else
+      cat > /etc/nginx/sites-enabled/lott-zbj <<EOF
+server {
+    listen 80;
+    server_name _;
+    client_max_body_size 200m;
+    location / {
+        proxy_pass http://127.0.0.1:$PORT;
+        proxy_http_version 1.1;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_set_header Upgrade \$http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 300s;
+    }
+}
+EOF
+    fi
+    nginx -t && (systemctl reload nginx || nginx -s reload) || true
+  fi
+fi
+
+echo "[6/6] 自检"
+ok=0; bad=0
+for p in / /admin/ /admin/signin.html /screen/ /client/ /clientapp/ /webapps/ /m/setup /m/dictionaries /m/activity/game/beats; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 "http://127.0.0.1:${PORT}${p}" || echo 000)
+  if [ "$code" = "200" ] || [ "$code" = "302" ]; then
+    ok=$((ok+1)); printf '  ✅ %-24s %s\n' "$p" "$code"
+  else
+    bad=$((bad+1)); printf '  ❌ %-24s %s\n' "$p" "$code"
+  fi
+done
+
+python3 - "$SRC/data/state.db" <<'PY'
+import sqlite3, sys
+cats = ['answer','beat','boomy','circletouch','cornucopia','energybar','hecombine','horizontal',
+        'jumping','lightup','lrclick','lrslide','money','rhythm','shake3d','shoot','slice',
+        'sport','tugofwar','vertical','lotdraw','welfare']
+c = sqlite3.connect(sys.argv[1])
+rows = dict(c.execute("select category, count(*) from winning_round group by category"))
+miss = [k for k in cats if rows.get(k, 0) < 1]
+print(f"  互动列表数据: {len(cats)-len(miss)}/{len(cats)} 有记录" + ("" if not miss else f" 缺: {miss}"))
+sys.exit(1 if miss else 0)
+PY
+
+echo
+echo "完成：$ok 条正常，$bad 条异常"
+echo "后台   http://<本机IP>:$PORT/admin/   （账号 13385075162 / Dxy112233）"
+echo "大屏   http://<本机IP>:$PORT/screen/"
+echo "口令   $TOKEN  （/root/.sessionhd-admin-token）"
+[ "$bad" = "0" ] || exit 2

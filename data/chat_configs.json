@@ -1,0 +1,277 @@
+{
+ "grab_packet": {
+  "minAmount": 10,
+  "blessWords": "恭喜发财，大吉大利"
+ },
+ "barrage": {
+  "patternCode": "barrage_default",
+  "patternName": "气泡",
+  "cycle": "1",
+  "showHeadimg": "1",
+  "showNickname": "1",
+  "position": "a",
+  "speed": 3,
+  "size": [
+   "4"
+  ],
+  "opacity": 1,
+  "selectMode": "free",
+  "bubbleList": [
+   "default",
+   "py_orange",
+   "ml_red",
+   "hl_blue",
+   "qc_green",
+   "cw_gray",
+   "sj_purple"
+  ],
+  "groupBubbleMap": {},
+  "countLimit": 0
+ },
+ "super_barrage": {
+  "mode": "free",
+  "freeCount": 10,
+  "bubbleList": [
+   "super_horse",
+   "super_purple",
+   "super_golden",
+   "super_blue",
+   "super_cloud"
+  ],
+  "direction": "r2l",
+  "speed": 3,
+  "price": 1,
+  "quickList": [],
+  "rosterList": []
+ },
+ "zan": {
+  "emoji": [
+   "/admin/cdn-static/static/image/skins/icon/1.png",
+   "/admin/cdn-static/static/image/skins/icon/2.png",
+   "/admin/cdn-static/static/image/skins/icon/3.png",
+   "/admin/cdn-static/static/image/skins/icon/4.png"
+  ],
+  "iconSrc": "/admin/cdn-static/static/image/skins/icon/zan.png",
+  "activityId": 129015,
+  "zanCount": 0
+ },
+ "wall": {
+  "patternCode": "wall_default",
+  "skinCode": "default",
+  "style": "center",
+  "cycle": "1",
+  "autoScroll": "1",
+  "showNickname": "1",
+  "showHeadimg": "1",
+  "countLimit": 0,
+  "activityId": 129015
+ },
+ "rows_messages": [],
+ "rows_virtual_messages": [],
+ "reward": {
+  "patternCode": "reward_default",
+  "mode": "free",
+  "freeVoucher": 10,
+  "title": "E2E0",
+  "zanStatus": "1",
+  "zanLimit": 1
+ },
+ "rows_grab_packet_details": [
+  {
+   "id": 72859674,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72859672,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72806935,
+   "createTime": "2026-12-05 20:13:26"
+  },
+  {
+   "id": 72806932,
+   "createTime": "2026-12-05 20:13:26"
+  }
+ ],
+ "rows_grab_packet_lucks": [
+  {
+   "id": 72859680,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72859678,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72806941,
+   "createTime": "2026-12-05 20:13:26"
+  },
+  {
+   "id": 72806939,
+   "createTime": "2026-12-05 20:13:26"
+  }
+ ],
+ "message_setting": {
+  "messageVerify": "0",
+  "paVerify": "0",
+  "grabPacketVerify": "0",
+  "rewardVerify": "0",
+  "countLimit": 0,
+  "superBarrageVerify": "0"
+ },
+ "pa": {
+  "mode": "free",
+  "freeDuration": 10,
+  "paQuickList": [],
+  "paSpecList": [
+   {
+    "guid": "235b5d7b-c5a2-a9d3-1da5-cf2bb439b0bf",
+    "type": "default",
+    "duration": 10,
+    "price": 10
+   },
+   {
+    "guid": "0d444b8e-bb17-a774-614b-09c727f3a02a",
+    "type": "default",
+    "duration": 20,
+    "price": 20
+   },
+   {
+    "guid": "2bbd800d-1112-1262-73b6-d5621664cca5",
+    "type": "default",
+    "duration": 30,
+    "price": 30
+   },
+   {
+    "guid": "353469af-5ee1-e480-b868-67a4954f2cf6",
+    "type": "default",
+    "duration": 45,
+    "price": 45
+   },
+   {
+    "guid": "b662fce9-a354-17e7-4a5e-3cb46694d7f7",
+    "type": "default",
+    "duration": 60,
+    "price": 60
+   },
+   {
+    "guid": "14f66ec6-faf9-a425-309c-700e0cb7d2a1",
+    "price": 5,
+    "duration": 5
+   }
+  ],
+  "paRosterList": [],
+  "paPatternCodeList": [
+   "money_default",
+   "birthday_default",
+   "friend_default"
+  ]
+ },
+ "rows_pa_details": [
+  {
+   "id": 72859706,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72859703,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72806969,
+   "createTime": "2026-12-05 20:13:26"
+  },
+  {
+   "id": 72806967,
+   "createTime": "2026-12-05 20:13:26"
+  }
+ ],
+ "rows_reward_details": [
+  {
+   "id": 72859733,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72859725,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72807072,
+   "createTime": "2026-12-05 20:13:27"
+  },
+  {
+   "id": 72807066,
+   "createTime": "2026-12-05 20:13:27"
+  }
+ ],
+ "rows_reward_rosters": [
+  {
+   "name": "测试员甲",
+   "mobile": "13911110000",
+   "weight": 1,
+   "groupCode": "default",
+   "id": 27479346,
+   "createTime": "2026-12-09 22:44:39"
+  },
+  {
+   "id": 72859743,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72859739,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72807119,
+   "createTime": "2026-12-05 20:13:27"
+  },
+  {
+   "id": 72807105,
+   "createTime": "2026-12-05 20:13:27"
+  },
+  {
+   "id": 72807091,
+   "createTime": "2026-12-05 20:13:27"
+  }
+ ],
+ "rows_reward_zans": [
+  {
+   "id": 72859750,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72859747,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72807133,
+   "createTime": "2026-12-05 20:13:27"
+  },
+  {
+   "id": 72807127,
+   "createTime": "2026-12-05 20:13:27"
+  }
+ ],
+ "rows_virtual_guests": [
+  {
+   "id": 1,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72859764,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72859761,
+   "createTime": "2026-12-05 20:14:19"
+  },
+  {
+   "id": 72807160,
+   "createTime": "2026-12-05 20:13:27"
+  },
+  {
+   "id": 72807156,
+   "createTime": "2026-12-05 20:13:27"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "_about": "W4 接口对账：线上 102 项互动功能 ↔ 后端接口。由子智能体 sa-1-692edf56 产出，助手已复核核心论断。",
+  "_verified_by_helper": {
+    "generic_endpoint": "★ 复核通过。output/admin/assets/hudong_setting-BmkDHeYR.js（282B）真身：get(`m/activity/hudong/setting?hudongCode=${t}`) / post(同路径, body) —— 读=GET 写=POST，按 hudongCode 参数化",
+    "import_count": "独立复算 = 41 个 admin 组件直接 import（子智能体报 41，正确）",
+    "samples_exist": "data/api/admin/m_activity_setup_activity_hudong.json(92KB) / m_hudong_categories.json(88KB) / m_activity_setup_signin.json(1.9KB) 均存在"
+  },
+  "total": 102,
+  "counts": { "has_api": 100, "name_only": 2, "none": 0 },
+  "name_only": ["年会抽奖", "3D摇一摇"],
+  "key_finding_generic_api": {
+    "endpoint": "/m/activity/hudong/setting?hudongCode=<code>",
+    "read": "GET",
+    "write": "POST",
+    "declared_in": "output/admin/assets/hudong_setting-BmkDHeYR.js",
+    "consumed_by": "41 个 admin 互动组件",
+    "coverage": "8 分类全部 100 个有 code 的互动项",
+    "companion": [
+      "GET /m/activity/setup/activity/hudong —— 列出本活动全部 100 项（含 hudongCode+name+状态）",
+      "GET /m/hudong/categories —— 8 分类含 108 项 name→code",
+      "GET+PUT /m/activity/setup/signin —— 签到族 8 项共享"
+    ],
+    "conclusion": "★ 互动功能的「取配置/存配置」不是 100 对接口，而是【1 对通用接口 + hudongCode 参数】。"
+  },
+  "only_generic_no_dedicated_route": {
+    "count": 27,
+    "items": ["签到树(tree)", "摇大奖(shake)", "刮刮乐(scratch)", "语音夺宝(voice)", "欢乐淘宝(hunter)", "恭喜发财(firework)", "排座抽奖(seatdraw)", "摇一摇(energybar)", "横版摇一摇(horizontal)", "竖版摇一摇(vertical)", "数钱(money)", "左右点击(lrclick)", "左右滑屏(lrslide)", "滑屏转圈(circletouch)", "眼疾手快(hecombine)", "拔河(tugofwar)", "好运狂犇(boomy)", "点亮Logo(lightup)", "射击游戏(shoot)", "切切乐(slice)", "敲敲乐(beat)", "跳跳乐(jumping)", "拼图(puzzle)", "节奏大师(rhythm)", "对抗竞技(sport)", "聚宝盆(cornucopia)", "活动微站(h5site)"],
+    "note": "另 73 项有专属分类路由（/m/activity/{brand,chat,lottery,game,score,other}/*）"
+  },
+  "method": "102 中文名 → hudongCode（三处 name→code 表对齐，100 命中 / 2 无 code）→ 与三处后端证据求交：① 落盘响应样本 data/api/{admin,client,screen}/*.json；② 路由表 caiji/server/routes.py 367 条 + caiji/output/analysis/admin.json 269 apis + output/knowledge/admin.json 274 节点；③ 脚本路由字符串 grep 411 条唯一路径。R=仅GET / W=仅写 / RW=routes.py 显式声明成对。",
+  "_full_path_list_note": "子智能体产出 338 条去重接口路径（R/W/RW 标注）。完整清单见 live transcript: ~/.hermes/cache/delegation/live/deleg_4708cb07/task-1.log"
+}

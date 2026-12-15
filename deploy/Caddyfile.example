@@ -1,0 +1,40 @@
+# 公网入口示例（Caddy 自动 HTTPS + WebSocket 透传 + 两道闸）
+#
+#   caddy run --config deploy/Caddyfile.example
+#
+# 把 replica.example.com 换成你的域名；A/AAAA 先解析到本机。
+# Caddy 对 /ws/ 的 Upgrade 头是透传的，不需要额外配置。
+#
+# ★ 安全边界（先读再上线）：
+#   ① 应用层闸（推荐必开）：启动服务时设 SESSIONHD_ADMIN_TOKEN。
+#      server/admin_guard.py 会保护 /admin* 与 **非 GET 的 /m/***（后台写接口），
+#      无凭据一律 401；手机端(/weixin /auth)、大屏(/ws)、核销(/verifier)
+#      完全不受影响。未设 token 时闸关闭 = 本地开发零回归。
+#      判据：scripts/verify_admin_guard.py（矩阵 F4，ADMIN-GUARD 4/4）。
+#   ② 反代层闸（第一道，可选双闸）：下面的 basic_auth 段。
+#      口令哈希用 `caddy hash-password --plaintext '<口令>'` 生成。
+#      与应用层用**同一口令**时浏览器只弹一次框；不同口令会弹两次。
+#   ③ 只开放 80/443，18437 不要直接映射到公网；
+#   ④ 定期备份 data/（state.db + 暂存 json），见 docs/DEPLOY.md §6。
+
+replica.example.com {
+	encode zstd gzip
+
+	# 后台 UI：内网/VPN 白名单 或 反代层 basic_auth（双闸模式）二选一或叠加。
+	# 注意：后台**接口**也在 /m/ 下与手机端共用前缀 —— 接口级保护由应用层
+	# admin_guard（SESSIONHD_ADMIN_TOKEN）负责，这里只先挡 UI/静态资源。
+	@admin_ui path /admin/* /admin
+	handle @admin_ui {
+		# 双闸模式：取消下面注释并换成真实哈希
+		# basic_auth {
+		# 	admin $2a$14$REPLACE_WITH_CADDY_HASH_PASSWORD_OUTPUT
+		# }
+		@from_lan remote_ip 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 127.0.0.1
+		handle @from_lan {
+			reverse_proxy 127.0.0.1:18437
+		}
+		respond 403
+	}
+
+	reverse_proxy 127.0.0.1:18437
+}

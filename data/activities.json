@@ -1,0 +1,56 @@
+{
+ "list": [
+  {
+   "salesman": "ningmeng",
+   "customerId": 80562,
+   "id": 129015,
+   "uid": "57b4b7df448e4493bc80e31c58d45bad",
+   "createTime": "2026-09-28 08:46:27",
+   "name": "用户K0tstA的活动",
+   "qrcodeTips": "",
+   "qrcodeTipsColor": "",
+   "pixels": "1920_1080",
+   "remark": "",
+   "status": "i",
+   "startTime": "2026-12-12 00:00:00",
+   "endTime": "2026-12-14 23:59:59",
+   "compSveIcon": "",
+   "version": "t",
+   "guestLimit": 100000,
+   "guestSigninCount": 0,
+   "appoint": "0",
+   "batchUpload": "0",
+   "infiniteReset": "0",
+   "listdrawImportLimit": 100000,
+   "joinType": "pn",
+   "type": "common",
+   "screenEdition": "official",
+   "clientEdition": "official",
+   "aloneEdition": "official",
+   "doubleQrcode": "0",
+   "packetMinLimit": 1,
+   "joinPrizeLimit": 50000,
+   "mediaUpload": "0",
+   "pageVersion": "v2",
+   "expiryTime": "2100-12-31 00:00:00",
+   "mixAuthH5": "0",
+   "allowClone": true,
+   "completeCorp": false,
+   "scrollMessageList": [],
+   "activityQrcodeList": [
+    {
+     "activityId": 129015,
+     "type": "remoter",
+     "code": "default",
+     "image": "/admin/cdn-static/yjhdv3/core/20260928/be94dd82d91748cebb548f4fb0f8834e.png"
+    }
+   ],
+   "expiryDays": 15,
+   "officeApps": []
+  }
+ ],
+ "deleted": [
+  "b8096cec80bd59c1cd7d2212da6e947f",
+  "ffc63d7ea4bf555e4fd276854c8a2576"
+ ]
+}
