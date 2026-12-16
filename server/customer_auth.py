@@ -840,3 +840,7 @@ def register(app):
             if _name not in app.view_functions:
                 app.add_url_rule(_ap + _suffix, _name,
                                  _view, methods=_methods)
+    # 后台 SPA 的「退出」调用根路径 /logout（实测 404）；补一条根别名
+    if 'customer_alias_root_logout' not in app.view_functions:
+        app.add_url_rule('/logout', 'customer_alias_root_logout',
+                         customer_logoff, methods=['GET', 'POST'])

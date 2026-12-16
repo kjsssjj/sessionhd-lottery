@@ -23,19 +23,16 @@ WORK="${WORK:-/root/sessionhd-deploy}"
 
 mkdir -p "$WORK"; cd "$WORK"
 
-echo "[1/6] 取分卷（约 4.4G；断点续传，本地已有则跳过）"
-if ! compgen -G "${NAME}.part-*" > /dev/null; then
-  curl -fL --retry 5 --retry-delay 3 -O "$BASE/SHA256SUMS"
-  for p in $(awk '{print $2}' SHA256SUMS | grep "^${NAME}\.part-"); do
-    if [ ! -s "$p" ]; then
-      echo "     下载 $p ..."
-      curl -fL --retry 5 --retry-delay 3 -C - -o "$p" "$BASE/$p"
-    fi
-  done
-else
-  echo "     已有分卷，跳过下载"
-  [ -f SHA256SUMS ] || curl -fsSL -o SHA256SUMS "$BASE/SHA256SUMS" || true
-fi
+echo "[1/6] 取分卷（约 4.4G；断点续传，逐个校验，缺/不完整才下载）"
+curl -fsSL --retry 5 --retry-delay 3 -o SHA256SUMS "$BASE/SHA256SUMS"
+for p in $(awk '{print $2}' SHA256SUMS | grep "part-"); do
+  if [ -s "$p" ] && grep -F "  $p" SHA256SUMS | sha256sum -c - >/dev/null 2>&1; then
+    echo "     $p 已完整，跳过"
+    continue
+  fi
+  echo "     下载/续传 $p ..."
+  curl -fL --retry 5 --retry-delay 3 -C - -o "$p" "$BASE/$p"
+done
 
 echo "[2/6] 校验 SHA256"
 grep "^.*  ${NAME}\.part-" SHA256SUMS | sha256sum -c -
@@ -50,11 +47,31 @@ cat ${NAME}.part-* | tar -xzf - -C /opt
 
 echo "[4/6] Python 环境"
 cd "$SRC"
+if ! python3 -c "import venv" 2>/dev/null; then
+  echo "     缺 python3-venv，自动安装 ..."
+  (apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3-venv) >/dev/null 2>&1 || true
+fi
 if [ ! -x .venv/bin/python ]; then
   python3 -m venv .venv
 fi
 ./.venv/bin/pip install -q --upgrade pip
 ./.venv/bin/pip install -q -r requirements.txt
+
+# 后台默认口令统一为 12345678（用户约定；首次部署/重装都一致）
+python3 - <<'PY'
+import json,hashlib
+p='/opt/sessionhd-lottery/data/customers.json'
+try:
+    d=json.load(open(p))
+    for c in d:
+        if c.get('mobile')=='13385075162':
+            c['pwdHash']=hashlib.pbkdf2_hmac('sha256',b'12345678',c['salt'].encode(),120000).hex()
+            c['failCount']='0'
+    json.dump(d,open(p,'w'),ensure_ascii=False)
+    print('     后台默认口令已设为 12345678')
+except Exception as e:
+    print('     口令预置跳过:', e)
+PY
 
 echo "[5/6] 管理口令 + 服务"
 TOKEN_FILE=/root/.sessionhd-admin-token
@@ -154,7 +171,7 @@ PY
 
 echo
 echo "完成：$ok 条正常，$bad 条异常"
-echo "后台   http://<本机IP>:$PORT/admin/   （账号 13385075162 / Dxy112233）"
+echo "后台   http://<本机IP>:$PORT/admin/   （账号 13385075162 / 12345678）"
 echo "大屏   http://<本机IP>:$PORT/screen/"
 echo "口令   $TOKEN  （/root/.sessionhd-admin-token）"
 [ "$bad" = "0" ] || exit 2

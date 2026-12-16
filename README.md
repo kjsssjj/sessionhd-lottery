@@ -14,7 +14,7 @@ curl -fsSLO https://github.com/kjsssjj/sessionhd-lottery/releases/download/backu
 bash deploy.sh
 
 # 3. 打开
-#   后台  http://<IP>/admin/      账号 13385075162 / Dxy112233
+#   后台  http://<IP>/admin/      账号 13385075162 / 12345678
 #   大屏  http://<IP>/screen/
 ```
 
