@@ -45,6 +45,19 @@ fi
 cat ${NAME}.part-* | tar -xzf - -C /opt
 [ -d "$SRC" ] || { echo "解包后没找到 $SRC" >&2; exit 1; }
 
+echo "[3b/6] 覆盖最新代码（GitHub main：/logout 修复、importcj 导入抽奖等）"
+mkdir -p "$WORK/code-main"
+curl -fsSL --retry 3 "https://github.com/${REPO}/archive/refs/heads/main.tar.gz" -o "$WORK/code-main.tar.gz"
+rm -rf "$WORK/code-main"; mkdir -p "$WORK/code-main"
+tar -xzf "$WORK/code-main.tar.gz" --strip-components=1 -C "$WORK/code-main"
+for d in server engine scripts capability sxhd deploy docs; do
+  if [ -d "$WORK/code-main/$d" ]; then mkdir -p "$SRC/$d"; cp -a "$WORK/code-main/$d/." "$SRC/$d/"; fi
+done
+mkdir -p "$SRC/output/screen/importcj"
+if [ -f "$WORK/code-main/output/screen/importcj/index.html" ]; then cp -a "$WORK/code-main/output/screen/importcj/." "$SRC/output/screen/importcj/"; fi
+if [ -f "$WORK/code-main/data/importcj_go_initdata.json" ]; then cp -a "$WORK/code-main/data/importcj_go_initdata.json" "$SRC/data/"; fi
+echo "     代码/脚本/importcj 页面已覆盖为 main 最新"
+
 echo "[4/6] Python 环境"
 cd "$SRC"
 if ! python3 -c "import venv" 2>/dev/null; then

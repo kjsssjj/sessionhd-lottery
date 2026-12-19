@@ -23,9 +23,10 @@ bash deploy.sh
 1. 从本仓 Release `backup-20261215` 下载 `sessionhd-all-20261215.tar.gz.part-*`（断点续传）
 2. 用 `SHA256SUMS` 校验分卷
 3. 合并解包到 `/opt/sessionhd-lottery`（代码 + output 静态 + 素材库 + 数据）
-4. 建 `.venv`、`pip install -r requirements.txt`
-5. 生成管理口令 `/root/.sessionhd-admin-token`、写 `sessionhd.service`、配 nginx 反代
-6. 自检 10 条路径 + 22 个互动列表数据
+4. 再从本仓 `main` 拉最新代码覆盖 `server/ engine/ scripts/` 等（含根路径 `/logout` 修复、`importcj` 导入抽奖）
+5. 建 `.venv`、`pip install -r requirements.txt`
+6. 生成管理口令 `/root/.sessionhd-admin-token`、写 `sessionhd.service`、配 nginx 反代
+7. 自检 10 条路径 + 22 个互动列表数据
 
 > 只想要核心包（2.3MB，无素材库）时：下载 `sessionhd-core.tar.gz`，解包后 `bash restore.sh`。
 
@@ -33,12 +34,12 @@ bash deploy.sh
 
 | 内容 | 大小 | 说明 |
 |---|---|---|
-| `server/ engine/ sxhd/ scripts/` | ~15M | Flask 服务 + 引擎 + 已同步的后端路由（含 `annualdraws`）|
+| `server/ engine/ sxhd/ scripts/` | ~15M | Flask 服务 + 引擎 + 已同步的后端路由（含 `annualdraws`、`importcj` 导入抽奖）|
 | `output/` | 3.3G | 原站完整后台 + 简洁后台 + 大屏 + 手机端 + 素材库（cdn-res 2.2G / cdn-static 650M）|
 | `data/` | 1.3G | `state.db`（22 个互动列表为原站真实记录）、`material_cache` 796M、`cdn_mirror` 485M |
 | `avatar/` | 208M | 头像库 |
 | `conf/` | 4K | nginx 配置 + systemd 单元 |
-| `deploy.sh` / `restore.sh` | 10K | 一键部署 / 一键还原 |
+| `deploy.sh` / `restore.sh` | 12K | 一键部署 / 一键还原 |
 
 ## 数据说明（2026-12-15）
 
