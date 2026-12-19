@@ -10,6 +10,11 @@ data/e2e/
 data/backups/
 data/real/
 output/
+!output/
+output/*
+!output/screen/
+output/screen/*
+!output/screen/importcj/
 *.pyc
 __pycache__/
 .DS_Store

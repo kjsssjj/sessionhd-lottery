@@ -40,7 +40,7 @@ def _static_bp(name, local_dir):
 
 
 def create_app():
-    app = Flask(__name__)
+    app = Flask(__name__, static_folder=None)
 
     @app.errorhandler(Exception)
     def _unhandled(err):
@@ -87,6 +87,12 @@ def create_app():
         extra_routes.register(app)
     except Exception as _e:                          # pragma: no cover
         print(f'  ! extra_routes 挂载失败: {_e}')
+    # 导入抽奖（importcj）原生模块 —— 手写，不进生成器
+    try:
+        import importcj
+        importcj.register(app)
+    except Exception as _e:                          # pragma: no cover
+        print(f'  ! importcj 挂载失败: {_e}')
     # 证据档案（opt-in）：EVIDENCE=1 时把每个请求/响应归档到 output/evidence/。
     # ★ 原来 evidence.py 只有「读」的调用方（UI），**没有任何写入口** -> 档案永远是空的。
     if os.environ.get('EVIDENCE') == '1':

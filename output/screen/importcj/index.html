@@ -1,0 +1,3002 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="renderer" content="webkit">
+    <title>大屏导入抽奖</title>
+	<link rel="shortcut icon" href="/attachment/web/images/0/2022/01/lOyWhhHecWwhguG45gYPgx8nnNG005w8.ico" />
+
+	<link rel="stylesheet" href="/static/css/zam-icon.css" media="all">
+	<link rel="stylesheet" href="/static/css/mxc-icon.css?t=6" media="all">
+	<link rel="stylesheet" href="/static/css/screen/style.css?t=20250207" media="all">
+	<link rel="stylesheet" href="/static/css/animate.css?t=0913"/>
+	<!-- 奖品圆环背景：列表解除 hidden 后才会被 CSS 发现，先预载避免首屏空环 -->
+	<link rel="preload" as="image" href="/static/images/screen/importcj/guangquan.png?v=20261018" fetchpriority="high" />
+	<script src="/static/js/jquery.2.2.4.js"></script>
+	<script src="/static/js/jquery.extend.js"></script>
+	<script type="text/javascript" src="/static/js/require.js"></script>
+	<script type="text/javascript">
+		var XCV3Config = {
+		  staticurl:"/static/",
+		  cookie : {'pre': 'zam'},
+		  hdid:"K1Pfub016BFf5zxF1f1xDffu1dfzRfo6",
+		  rhdid:"97",
+		  wsAddress:location.protocol==='https:'?"wss://"+location.hostname+(location.port?":"+location.port:""):"ws://"+location.hostname+":8791","offline":true,
+		  loadtype:"1",
+		  screenfollow:"1",
+		  gametype:"importcj",
+		  isiframe:window.top!=window.self,
+		  bgmusic:"/static/images/screen/importcj/bg.mp3",
+		  openbgmusic:"1",
+		  adv:{"open":"2","loadopen":"1","loadimg":"","loadtxt":"\u5927\u5c4f\u4e92\u52a8\u6b63\u5728\u4e3a\u60a8\u52a0\u8f7d...","loadsize":"24","loadcolor":"#000","loadmt":"15","loadtime":"3","advopen":"1","advtitle":"\u5e7f\u544a","advimg":"","advtime":"10","advurl":"","advclose":"1"},
+		};
+		// 首屏数据与 require 依赖并行拉取：initdata 不再等十几个 JS 模块串行加载完才发请求。
+		// screenimportcj.initdata 会优先复用这里的响应；失败/超时自动回落到原 ajaxSubmit。
+		(function () {
+			var st = window.__importcjInitdata = { done: false, json: null, error: false };
+			try {
+				var x = new XMLHttpRequest();
+				x.open('POST', '/screen/importcj/initdata', true);
+				x.timeout = 15000;
+				x.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+				x.onreadystatechange = function () {
+					if (x.readyState !== 4) return;
+					if (x.status >= 200 && x.status < 300) {
+						try { st.json = JSON.parse(x.responseText); } catch (e) { st.error = true; }
+					} else {
+						st.error = true;
+					}
+					st.done = true;
+				};
+				x.onerror = x.ontimeout = function () { st.error = true; st.done = true; };
+				x.send('');
+			} catch (e) {
+				st.error = true;
+				st.done = true;
+			}
+		})();
+		require.config({
+			waitSeconds:20,
+			baseUrl: XCV3Config.staticurl + "js",
+			urlArgs:'v=3.5.86-freezefix',//+(new Date()).getTime(),
+			paths: {
+				 css: "css.min",
+				 'async': "async",
+				 jquery: "jquery.2.1.4",
+				 'jquery.ui': 'jquery.ui',
+				 'jquery.ui2': 'jquery-ui-1.14.1/jquery-ui.min',
+				 jquerytrans:'screenjs/jquery.transit.min',
+				 velocity:'screenjs/velocity',
+				 zamnotice: 'zamnotice/zamnotice',
+				 jbox:'jbox/jBox',
+				 jboxnotice:'jbox/plugins/Notice/jBox.Notice.min',
+				 template:"template/template",
+				 swiper:'swiper/swiper.min',
+				 marqueen:"wechatjs/marqueen",
+				 screencore:'screenjs/screencore',
+				 layer:'layer/layer',
+				 layerBox:'layer/layerBox',
+				 layerExt:'layer/layer.ext',
+				 screensocket:'screenjs/screensocket',
+				 keyboard:'keyboard/keyboard.min',
+				 msgs:'screenjs/msgs',
+				 screenbp:'screenjs/screenbp',
+				 screenbpdata:'screenjs/screenbpdata',
+				 bgscreen:'screenjs/bgscreen',
+				 colorPicker:'jqcolorpicker',
+				 colors:'colors',
+				 hls:'videojs/TcPlayer-2.4.1/hls.min',
+				 ionrangeslider:'ionrangeslider/ionrangeslider',
+				 onoffswitch:'onoffswitch/on-off-switch',
+				 onoffswitchauto:'onoffswitch/on-off-switch-onload',
+				 videocontrol:'screenjs/videocontrol',
+				 slideranimate:'screenjs/slideranimate',
+				 rightboxslider:'screenjs/rightboxslider',
+				 signs:'screenjs/signs',
+				 screenvote:'screenjs/screenvote',
+				 screengame:'screenjs/screengame',
+				 screenredpack:'screenjs/screenredpack',
+				 screenydj:'screenjs/screenydj',
+				 screenshuqian:'screenjs/screenshuqian',
+				 screenmonkey:'screenjs/screenmonkey',
+				 screencar:'screenjs/screencar',
+				 screenhorse:'screenjs/screenhorse',
+				 screenmls:'screenjs/screenmls',
+				 screenbike:'screenjs/screenbike',
+				 screenswim:'screenjs/screenswim',
+				 screenthreed:'screenjs/screenthreed',
+				 screentug:'screenjs/screentug',
+				 screenanswerbs:'screenjs/screenanswerbs',
+				 screendzqy:'screenjs/screendzqy',
+				 screenliuyancj:'screenjs/screenliuyancj',
+				 screenliuyancj2:'screenjs/screenliuyancj2',
+				 screenliuyancjdm:'screenjs/screenliuyancjdm',
+				 screenbigcj:'screenjs/screenbigcj',
+				 screenlivemark:'screenjs/screenlivemark',
+				 screendgshake:'screenjs/screendgshake',
+				 screendgshake2:'screenjs/screendgshake2',
+				 screenjjb:'screenjs/screenjjb',
+				 screenjumprace:'screenjs/screenjumprace',
+				 screenclickrace:'screenjs/screenclickrace',
+				 screenpuzzle:'screenjs/screenpuzzle',
+				 screencutfruit:'screenjs/screencutfruit',
+				 screenmouse:'screenjs/screenmouse',
+				 screennormalcj:'screenjs/screennormalcj',
+				 screencubecj:'screenjs/screencubecj',
+				 screencjx:'screenjs/screencjx',
+				 screenzjd:'screenjs/screenzjd',
+				 screenshakestart:'screenjs/screenshakestart',
+				 screenshakestart2:'screenjs/screenshakestart2',
+				 screenphotocj:'screenjs/screenphotocj',
+				 screenimportcj:'screenjs/screenimportcj',
+				 screendzp:'screenjs/screendzp',
+				 screenyuyuedj:'screenjs/screenyuyuedj',
+				 screenhbwall:'screenjs/screenhbwall',
+				 screendhh:'screenjs/screendhh',
+				 screenddp:'screenjs/screenddp',
+				 screenqdbook:'screenjs/screenqdbook',
+				 screenphotowall:'screenjs/screenphotowall',
+				 screenlantern: 'screenjs/screenlantern',
+				 screenswingsnake:'screenjs/screenswingsnake',
+				 screenlightfire:'screenjs/screenlightfire',
+				 screenairplane:'screenjs/screenairplane',
+				 dragqr:'screenjs/dragqr',
+				 fulldm:'screenjs/fulldm',
+				 danmuku:'screenjs/danmuku',
+				 autoscroll:'screenjs/autoscroll',
+				 snabbt:'screenjs/snabbt',
+				 screenlottery:'screenjs/screenlottery',
+				 videojs:'videojs/video',
+				 domtoimage:'domtoimg/domtoimage',
+				 html2canvas:"wechatjs/html2canvas",
+				 filesaver:'domtoimg/filesaver',
+				 threejs:'threejs/three.min',
+				 threejs2:'threejs/three2.min',
+				 tweenjs:'threejs/tween.min',
+				 css3drenderer:'threejs/css3drenderer',
+				 AMapLoader:'https://webapi.amap.com/loader',
+				 TagCloud:'screenjs/TagCloud',
+				 jqcloud:'jqcloud/jqcloud.min',
+				 luckycanvas:'wechatjs/luckycanvas',
+				 pxloader:'pxloader/PxLoader',
+				 pxLoaderImage:'pxloader/PxLoaderImage',
+				 pxLoaderAudio:'pxloader/PxLoaderAudio',
+				 pxLoaderVideo:'pxloader/PxLoaderVideo',
+				 pxPreload:'pxloader/pxPreload',
+				 svga:'svga/svga.min',
+				 anime:'screenjs/anime',
+				 colresizable:'colresizable/colResizable',
+				 phaser:'wechatjs/phaser.min',
+				 flipdown: 'flipdown/flipdown.min',
+			},
+			shim:{
+				'pxLoaderImage':{
+					deps: ['pxloader']
+				},
+				'pxLoaderAudio':{
+					deps: ['pxloader']
+				},
+				'pxLoaderVideo':{
+					deps: ['pxloader']
+				},
+				'zamnotice':{
+					deps: ['css!../js/zamnotice/zamnotice.css']
+				},
+				'jbox':{
+					deps: ['css!../js/jbox/jBox.css',]
+				},
+				'jboxnotice':{
+					deps: ['jbox','css!../js/jbox/plugins/Notice/jBox.Notice.css']
+				},
+				'template':{
+					exports: 'template',
+				},
+				'swiper':{
+					exports:'Swiper',
+					deps: ['css!../js/swiper/swiper.min.css']
+				},
+				'marqueen':{
+					exports:'marqueen',
+				},
+				'screencore':{
+					exports:'screencore'
+				},
+				'layer':{
+					exports: 'layer',
+					deps: ['css!../js/layer/theme/default/layer.css']
+				},
+				'jquery.ui2':{
+					deps: ['css!../js/jquery-ui-1.14.1/jquery-ui.min.css']
+				},
+				'layerBox':{
+					exports: 'layerBox',
+					deps: ['layer']
+				},
+				'layerExt':{
+					deps: ['layer']
+				},
+				'screensocket':{
+					exports:'screensocket',
+				},
+				'keyboard':{
+					exports:'keyboardJS',
+				},
+				'signs':{
+					exports:'signs',
+				},
+				'screenbp':{
+					exports:'screenbp',
+				},
+				'screenbpdata':{
+					exports:'screenbpdata',
+				},
+				'bgscreen':{
+					exports:'bgscreen',
+				},
+				'colorPicker': {
+					deps: [ 'jquery' ],
+					exports: 'jQuery.fn.colorPicker'
+				},
+				'colors':{
+					exports:'Colors'
+				},
+				'slideranimate':{
+					exports:'slideranimate',
+				},
+				'videocontrol':{
+					exports:'videocontrol',
+				},
+				'rightboxslider':{
+					exports:'rightboxslider',
+				},
+				'ionrangeslider':{
+					deps:['css!../js/ionrangeslider/ionrangeslider.css'],
+				},
+				'onoffswitchauto':{
+					deps: ['onoffswitch','css!../js/onoffswitch/on-off-switch.css']
+				},
+				'screenshuqian':{
+					exports:'screenshuqian',
+				},
+				'screenmonkey':{
+					exports:'screenmonkey',
+				},
+				'screencar':{
+					exports:'screencar',
+				},
+				'screenhorse':{
+					exports:'screenhorse',
+				},
+				'screenmls':{
+					exports:'screenmls',
+				},
+				'screenbike':{
+					exports:'screenbike',
+				},
+				'screenswim':{
+					exports:'screenswim',
+				},
+				'screenthreed':{
+					exports:'screenthreed',
+				},
+				'screentug':{
+					exports:'screentug',
+				},
+				'screenanswerbs':{
+					exports:'screenanswerbs',
+				},
+				'screendzqy':{
+					exports:'screendzqy'
+				},
+				'screenliuyancj':{
+					exports:'screenliuyancj',
+				},
+				'screenbigcj':{
+					exports:'screenbigcj',
+				},
+				'screenlivemark':{
+					exports:'screenlivemark',
+				},
+				'screendgshake':{
+					exports:'screendgshake',
+				},
+				'screenmouse':{
+					exports:'screenmouse',
+				},
+				'screencubecj':{
+					exports:'screencubecj',
+				},
+				'dragqr':{
+					exports:'dragqr',
+				},
+				'videojs':{
+					exports:'videojs',
+					deps:['css!../js/videojs/video.css'],
+				},
+				'domtoimage':{
+					exports:'domtoimage'
+				},
+				'threejs':{
+					exports:'THREE'
+				},
+				'threejs2':{
+					exports:'THREE'
+				},
+				'tweenjs':{
+					exports:'TWEEN'
+				},
+				'jqcloud':{
+					deps:['css!../js/jqcloud/jqcloud.min.css'],
+				},
+				'flipdown':{
+					exports:'FlipDown',
+					deps:['css!../js/flipdown/flipdown.min.css'],
+				},
+			}
+		});
+		define("jquery", [], function () {
+			return jQuery
+		});
+		var modulepage=1,moduleallpage = 1;
+		!function(t, i, e) {
+				var s = function() {
+					var zoom = (i.innerHeight / 800).toFixed(4),fullwidth = (i.innerWidth / zoom).toFixed(4);
+					$(".full-main").css({"width":fullwidth+"px","zoom":zoom});
+					setTimeout(function(){
+						var autowidth = fullwidth -  $(".control-normal-list").outerWidth(true);
+						if(XCV3Config.gametype==='msg'){
+							autowidth -= $(".control-msg-list").outerWidth(true);
+						}
+						$(".control-module-list").css({"width":autowidth+'px'});
+						modulepage = 1;
+						var activeobj = $(".control-module-list .icon-box.active");
+						if(activeobj.length > 0){
+							modulepage = (activeobj[0].offsetTop - 5) / 65 + 1;
+							modulepage = parseInt(modulepage);
+						}
+						$(".control-module-list .wrap").css({"transform":"translate3d(0px, "+(-modulepage * 65 + 65)+"px, 0px)"});
+						moduleallpage = parseInt($(".control-module-list-items .wrapbox").height()/65);
+					},80);
+				};
+				t.addEventListener !== e && (i.addEventListener('resize', s, !1), t.addEventListener("DOMContentLoaded", s, !1))
+		}(document, window);
+	</script>
+<style id="mirror-clean-mode"> .headerTitle{display:none!important}/* 镜像默认：隐藏顶部滚动公告；弹幕浮层已启用（2026-10-08） */ .hdQrbox{display:none!important}</style>
+</head>
+<input type="hidden" class="inputrotateid" value="0" />
+<input type="hidden" class="inputfulldm" value="2" />
+<body class="screenbody">
+
+
+<div class="pc-box">
+		<div class="full-main">
+		  <div class="main-box">
+			  <header class="header importcj-header zam-app-flex">
+			  				    <div class="headerLogo zam-app-flex-ajCenter2">
+										<img src="/oss/attachment/web/images/0/2022/01/O0zj85VJeg5ajxZGjSA5OxGUja580yze.png" />
+									</div>
+				<ul class="headerTitle">
+											<li class="title-item" style="font-size:40px;color: #FFFFFF">蜀乐互动平台对外测试演示专用，同时测试人比较多</li>
+												<li class="title-item" style="font-size:40px;color: #FFFFFF">同时操作可能无法正常体验</li>
+												<li class="title-item" style="font-size:40px;color: #FFFFFF">完整测试请注册登录后台测试</li>
+											</ul>
+									</ul>
+				<div class="headerTips zam-app-flex-ajCenter2">
+					<div class="joinPeople"></div>
+				</div>
+							  </header>	
+<style>
+::-webkit-scrollbar {
+    width: 10px;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+    background-color: #fff;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    outline-offset: -2px;
+    background-color: #feca00;
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: #feca00;
+}
+.hidden{display: none}
+.header{pointer-events: none;}
+.header ul{visibility: hidden}
+.importcj-mainbox {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+}
+
+.importcj-wall{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform: translate3d(0,0,0);
+    pointer-events: none;
+}
+.importcj-wall .importcj-luckerbox-item {
+    font-weight: bold;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    transform-style: preserve-3d;
+    will-change: transform;
+    color:#feca00;
+}
+.importcj-wall .importcj-luckerbox-item .lucker-one-item {
+    width: 100%;
+    box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    /* background-color: green; */
+}
+.importcj-wall .lucker-one-item .data-box{
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+.importcj-wall .lucker-one-item .data-box .data-one{
+    text-align: center;
+            font-size:50px;
+    }
+    .importcj-wall .lucker-one-item .data-box .datafield1{
+        color:#ffff00;
+    }
+        .importcj-wall .lucker-one-item .data-box .datafield2{
+        color:#ffff00;
+    }
+        .importcj-wall .lucker-one-item .data-box .datafield3{
+        color:#ffff00;
+    }
+        .importcj-wall .lucker-one-item .data-box .datafield4{
+        color:#ffff00;
+    }
+    .importcj-wall .deldata{display: none}
+
+
+.firevideo1 {display:none;transform: translate(-50%, -50%) scale(1); object-fit: cover; mix-blend-mode: screen; width: 100%; height: 100%; left: 50%; top: 50%; position: absolute;}
+.firevideo2 { display: none; transform: translate(-50%, -50%) scale(2); object-fit: cover; mix-blend-mode: screen; width: 100%; height: 100%; left: 50%; top: 50%; position: absolute; }
+
+.importcj-lists {width: 100%; height: 100%; position: absolute;left: 0;right: 0;}
+
+.importcj-lists .importcj-header{
+    position: relative;
+    top: 18px;
+}
+.importcj-lists .importcj-header .importcj-headerbg {width: 1034px;height: 76px;text-align: center;margin: 0 auto; background: url(/static/images/screen/importcj/top.png) no-repeat; background-size: cover;}
+.importcj-lists .importcj-header .awardname {font-weight: bold; font-size: 30px;color: #feca00;line-height:1}
+.importcj-lists .importcj-header .prizename {display:none !important;height:30px;text-align: center;font-size: 25px;font-weight: bold;color:#feca00;line-height: 1;}
+.importcj-lists .importcj-header .awardname.nametick {animation: nameTick .5s ease-out both;}
+@keyframes nameTick {0% {opacity:0; transform: translateY(12px);} 100% {opacity:1; transform: translateY(0);}}
+.isroundcj .importcj-header .prizename{display: none;}
+.headerani { animation: headerani 0.6s ease-out 0s both; }
+@keyframes headerani { 
+    0% {
+        opacity:0;
+        transform: translateY(-100px)
+    }
+    50% {
+        opacity:1
+    }
+}
+
+.importcj-lists .importcj-footer {position:relative;width: 1056px; height: 116px;}
+.footerani { animation: footerani 0.6s ease-out 0s both; }
+@keyframes footerani { 
+    0% {
+        opacity:0;
+        transform: translateY(100px)
+    }
+    50% {
+        opacity:1
+    }
+}
+.importcj-lists .importcj-footer-box {width: 100%; height: 100%; background: url(/static/images/screen/importcj/bottom.png) no-repeat center center; background-size: 100% 100%; box-sizing: border-box;color: #feca00; font-size: 18px;}
+.importcj-lists .importcj-footer-box .select-prize{height: 45px; line-height: 45px; position: absolute; top:16px;left: 120px;}
+.importcj-lists .importcj-footer-box .select-prize .active-prize{padding:0 10px;width: 100px;text-align: center;}
+.importcj-lists .importcj-footer-box .select-prize span{font-size: 20px;font-weight: bold;cursor: pointer;}
+.importcj-lists .importcj-footer-box .select-box {position: absolute; top:-10px;left: 50%;transform: translate(-50%, 0%); width: 220px; height: 45px; line-height: 45px;display: flex; flex-wrap: nowrap; justify-content: center; font-size: 14px;}
+.importcj-lists .importcj-footer-box input{width:45px;line-height: 45px; font-size: 18px; height: 25px; margin: 10px 4px; border-radius: 6px; border: 0; text-align: center; color: #feca00; background-color: rgba(255,235,59,0.15);}
+.importcj-lists .importcj-footer-box input:focus{outline: 0;border: 0;}
+.importcj-lists .importcj-footer-box .btn-start,.importcj-lists .importcj-footer-box .btn-close {width: 153px; height: 45px; line-height: 45px; position: absolute; top:50px;left: calc(50% - 153px/2);text-align: center; border-radius: 45px;cursor: pointer; color: #fff; font-size: 18px;font-weight:bold;letter-spacing: 3px;background-image: url(/static/images/screen/importcj/cjbtn.png);backgroud-repeat: no-repeat; background-size: cover;}
+.importcj-lists .importcj-footer-box .btn-showalllucker {width: 200px; height: 45px; line-height: 45px; position: absolute; top:16px;right: 140px; text-align: center; cursor: pointer;}
+/* 开奖请求进行中：按钮明确显示为不可点击，避免“看似可点但无响应” */
+.importcj-lists .importcj-footer-box .btn-start.isbusy {opacity: .55; cursor: not-allowed; pointer-events: none;}
+.importcj-lists .importcj-footer-box .btn-showalllucker .lucker-numbox{display: inline-block;margin-left: 10px;}
+.importcj-lists .importcj-footer-box .btn-showalllucker .lucker-numbox .lucker-num{display: inline-block;margin-right: 10px;}
+.importcj-lists .importcj-footer-box .btn-showalllucker .lucker-numbox .prize-num{display: inline-block;margin-left: 10px;}
+/* ===== 投影可读性修复：底部操作条加深色蒙版 + 白色文字 + 深色描边（原金/白字压在亮橙 #fa6847 上仅 1.9~2.9:1）=====
+   蒙版取 .55 而不是 .42：实测背景视频在「一次抽取 N 人」处有一条常驻亮白带，
+   .42 时该区域白字仅 3.8:1（20/20 帧、约 78% 像素 <4.5）；.55 时升到 5.3:1，
+   纯白最坏情况 4.7:1，满足 ≥4.5:1 目标。 */
+.importcj-lists .importcj-footer-box {position: relative;color: #fff;text-shadow: 0 1px 2px rgba(0,0,0,.6);}
+.importcj-lists .importcj-footer-box::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.55);border-radius:10px;pointer-events:none;}
+.importcj-lists .importcj-footer-box>*{position:relative;z-index:1;}
+.importcj-lists .importcj-footer-box .select-prize span{text-shadow: 0 1px 2px rgba(0,0,0,.7);}
+.importcj-lists .importcj-footer-box .btn-start,
+.importcj-lists .importcj-footer-box .btn-close {text-shadow: 0 1px 2px rgba(0,0,0,.75);box-shadow: inset 0 0 0 100px rgba(0,0,0,.42);}
+.importcj-lists .importcj-footer-box input{color:#fff;background-color:rgba(0,0,0,.38);text-shadow:none;border:1px solid rgba(255,255,255,.35);}
+.importcj-lists .importcj-footer-box input::placeholder{color:rgba(255,255,255,.75);}
+/* 开奖后（isdrawed）底图被移除，此时不要再叠一层黑块 */
+.isdrawed .importcj-footer-box::before{display:none;}
+
+.importcj-lists .importcj-tip { position: absolute; bottom: 12px; color:#fff;width: 300px; text-align: center; left: 50%; margin-left: -150px; font-size: 20px;display: none}
+.isdrawing .importcj-awardbox { animation: awardboxshine 1s ease-out 0s both;}
+@keyframes awardboxshine { 
+    0% {
+        opacity:1
+        transform:scale(1);
+    }
+    100% {
+        opacity:0;
+        transform:scale(0);
+    }
+}
+.isdrawing2 .importcj-header {animation: headerhideani 0.5s ease-out 0s both; }
+@keyframes headerhideani { 
+    0% {
+        opacity:1;
+    }
+    100% {
+        opacity:0;
+        transform: translateY(-100px)
+    }
+}
+.isdrawing .importcj-footer{
+    height: 58px;
+    animation: footerhideani 0.5s ease-out 0s both;
+}
+@keyframes footerhideani { 
+    0% {
+        opacity:1;
+        transform: translateY(0px)
+    }
+    100% {
+        opacity:0;
+        transform: translateY(100px);
+    }
+}
+.isdrawing .importcj-tip {
+    animation: opacityani 2s ease-in-out infinite backwards; display: block
+}
+@-webkit-keyframes opacityani{0%{opacity:.2}50%{opacity:0.6}to{opacity:.2}}
+
+.importcj-lists .importcj-body{
+    margin-top: 15px;
+    position:relative;
+    width: 100%;
+    flex: 1;
+    -webkit-flex: 1;
+    overflow: hidden auto;
+}
+.isdrawing .importcj-lists .importcj-body,.isdrawing .importcj-lists .importcj-body .importcj-luckerbox .importcj-luckerbox-content{
+    overflow: hidden;
+}
+.importcj-lists .importcj-body .importcj-awardlist{
+    width: 100%;
+    min-height: 100%;
+    color: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+}
+.importcj-lists .importcj-body .importcj-awardbox { 
+}
+.awardboxani {animation: awardboxani 1s ease-out 0s both;}
+@keyframes awardboxani { 
+    0% {
+        opacity:0;
+        transform: scale(0);
+    }
+    100% {
+        opacity:1;
+        transform: scale(1);
+    }
+}
+.importcj-lists .importcj-body .importcj-awardbox .importcj-prizeimg {
+    position: relative;
+    width: 500px;
+    height: 500px;
+}
+.importcj-lists .importcj-body .importcj-awardbox .importcj-prizeimg::after {
+    content: "";
+    position: absolute; 
+    left:0;
+    top:0;
+    width: 100%; 
+    height: 100%; 
+    background: url(/static/images/screen/importcj/guangquan.png?v=20261018) no-repeat; 
+    background-size: cover;
+}
+.importcj-lists .importcj-body .importcj-awardbox .importcj-prizeimg img{
+    width:250px; 
+    height: 250px;
+}
+/*切奖项加载缩略图期间：保留旧图/占位圆环并做呼吸提示，避免空环与半截图*/
+.importcj-lists .importcj-body .importcj-awardbox.is-loading .importcj-prizeimg::after{
+    animation: prizeimgloading .9s ease-in-out infinite;
+}
+@keyframes prizeimgloading{0%,100%{opacity:1}50%{opacity:.35}}
+.importcj-lists .importcj-body .importcj-awardbox .importcj-prizeinfo{
+    text-align: center;
+    color: #fff;
+    font-size:20px;
+    font-weight: bold;
+}
+.importcj-lists .importcj-body .importcj-awardbox .importcj-prizeinfo .importcj-prizenum{
+    margin-top: 0;
+}
+/*中奖用户*/
+.importcj-lists .importcj-body .importcj-luckerbox {position:absolute;top:0;left:0;width: 100%;height: 100%; display: none;}
+.importcj-lists .importcj-body .importcj-luckerbox .importcj-luckerbox-content {
+    width: calc(100% - 10px); 
+    height: 100%;
+    margin:0 5px; 
+    overflow: hidden auto;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+/*抽奖结束时刻隐藏中间的奖品，切换奖品 以及 抽奖人数 以及中奖名单*/
+.isdrawed .importcj-lists .importcj-footer{height: 58px;}
+.isdrawed .importcj-lists .importcj-footer .btn-start,.isdrawed .importcj-lists .importcj-footer .btn-close{top: 10px;}
+.isdrawed .importcj-lists .importcj-body .importcj-luckerbox{display: block!important}
+.isdrawed .importcj-lists .importcj-footer-box{background:none;}
+.isdrawed .importcj-awardbox,.isdrawed .importcj-footer-box .select-box,.isdrawed .importcj-footer-box .select-prize,.isdrawed .importcj-footer-box .btn-showalllucker{display: none}
+.importcj-luckerbox-lists {transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;text-align: center; min-height: 100%;box-sizing: border-box; display: flex; align-items: center; align-content: center; flex-wrap: wrap; justify-content: space-evenly}
+/*中奖图片大小*/
+.importcj-luckerbox-lists li.importcj-luckerbox-item {
+    width: calc(100% / 5);
+    margin:0px 0;
+    font-weight: bold;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    color:#feca00;
+}
+.importcj-luckerbox-lists li.importcj-luckerbox-item .lucker-one-item {
+    padding: 7px;
+    box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+}
+.importcj-luckerbox-lists .lucker-one-item .data-box{position: relative;}
+.importcj-luckerbox-lists .lucker-one-item .data-box .data-one{
+    font-size:25px;
+    /* margin-bottom: 5px; */
+}
+.flybox2.isdrawing .dataxuhao{display:none}
+.importcj-luckerbox-lists .lucker-one-item .data-box .dataxuhao span{
+    margin-left: 5px;
+}
+    .importcj-luckerbox-lists .lucker-one-item .data-box .datafield1{
+        color:#ffff00;
+    }
+        .importcj-luckerbox-lists .lucker-one-item .data-box .datafield2{
+        color:#ffff00;
+    }
+        .importcj-luckerbox-lists .lucker-one-item .data-box .datafield3{
+        color:#ffff00;
+    }
+        .importcj-luckerbox-lists .lucker-one-item .data-box .datafield4{
+        color:#ffff00;
+    }
+    .importcj-luckerbox-lists.bigdata1 .importcj-luckerbox-item{
+    width: auto;
+}
+.importcj-luckerbox-lists.bigdata1 .lucker-one-item .data-box .data-one{
+    font-size:50px;
+}
+.importcj-luckerbox-lists.bigdata2 .importcj-luckerbox-item{
+    width: 50%;
+}
+.importcj-luckerbox-lists.bigdata2 .lucker-one-item .data-box .data-one{
+    font-size:45px;
+}
+.importcj-luckerbox-lists.bigdata3 .importcj-luckerbox-item{
+    width: 33%;
+}
+.importcj-luckerbox-lists.bigdata3 .lucker-one-item .data-box .data-one{
+    font-size:35px;
+}
+.importcj-luckerbox-lists.bigdata4 .importcj-luckerbox-item{
+    width: 25%;
+}
+.importcj-luckerbox-lists.bigdata4 .lucker-one-item .data-box .data-one{
+    font-size:30px;
+}
+.importcj-luckerbox-lists li .deldata{position:absolute;top:0;left:0;width:100%;height:100%;color:#fff;font-size: 24px;font-weight:bold;display: none}
+.importcj-luckerbox-lists li .deldata i{cursor:pointer}
+.importcj-luckerbox-lists li .data-box:hover .deldata{
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+.userani { 
+    animation: userani 1s ease-out 0s both;
+}
+@keyframes userani {
+    0% {
+        opacity:0;
+        transform: translateZ(-1000px) scale(0);
+    }
+    60% {
+        opacity:1;
+        transform:translateZ(0) scale(1)
+    }
+}
+.isdrawing .importcj-luckerbox-lists li .data-box:hover .deldata{display: none}
+
+.importcj-luckerbox-lists .roundlucker-item{
+    width: 100%;
+    /* margin-bottom: 10px; */
+    color: #fff;
+}
+.importcj-luckerbox-lists .roundlucker-item .prizename{
+    line-height: 50px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+}
+.importcj-luckerbox-lists .roundlucker-item ul{
+    width: 100%;
+}
+
+.importcj-luckerbox-lists .roundlucker-item li .data-box:hover .deldata{display: none}
+
+.importcj-btip{
+    position: absolute;
+    left: 0;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    font-size:25px;
+}
+.importcj-wall.type5{
+    perspective: 1500px;
+    -webkit-perspective: 1500px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+.importcj-wall.type5 .circle3DBox {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-transform: translateZ(0); 
+    transform: translateZ(0);
+}
+.importcj-wall.type5 .circle3DBox ul {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width:100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    -webkit-transform: translateZ(0); 
+    transform: translateZ(0);
+}
+.importcj-wall.type5 .circle3DBox li {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    justify-content: center;
+    background-image: url("/static/images/screen/importcj/databg.jpg");
+    background-size: cover;
+    width: 140px;
+    height: 140px;
+    margin-top:calc(-140px / 2);
+    margin-left:calc(-140px / 2);
+}
+
+
+.importcj-wall.type6 .wallbox{
+	width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.wallone{
+	flex: 1;
+    height: 100%;
+    display: flex;
+	justify-content: center;
+    flex-direction: column;
+	will-change: transform;
+}
+.wallone .lucker-one-item{
+    width: 120px;
+    flex-shrink: 0;
+    background-image: url("/static/images/screen/importcj/databg.jpg");
+    background-size: cover;
+	will-change: transform;
+    transform: translateZ(0);
+	-webkit-transform: translateZ(0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.avatar_shadow{
+	animation: avatar_shadow 0.5s ease-in-out 0s alternate infinite;
+}
+@keyframes avatar_shadow {
+	from{
+		transform:scale(1);
+		-webkit-transform: scale(1);
+	}
+	to{
+		transform:scale(.8);
+		-webkit-transform: scale(.8);
+	}
+}
+.avatar_rotate{
+	animation: avatar_rotate 0.2s linear 0s infinite;
+}
+@keyframes avatar_rotate {
+        from{
+        transform: rotateX(0);
+    }to{
+        transform: rotateX(360deg);
+    }
+    }
+.avatar_scale{
+	animation: avatar_scale 0.2s linear 2 alternate;            
+}
+@keyframes avatar_scale {
+	from{
+		transform: scale(1);
+	}
+	to{
+		transform: scale(0);
+	}
+}
+</style>
+<audio id="cjingmusic" src="/static/images/screen/importcj/cjing.mp3" loop preload="none" style="display:none"></audio>
+<audio id="cjendmusic" src="/static/images/screen/importcj/cjend.mp3" preload="none" style="display:none"></audio>
+<div class="importcj-mainbox normalbox flybox3">
+    <div class="emptybox zam-app-flex-ajCenter hidden">
+        <img src="/static/images/screen/common/empty.png">
+        <p style="padding:20px;">请到后台添加奖品</p>
+    </div>
+    <div class="importcj-lists zam-app-flex-ajCenter hidden">
+        <div class="importcj-header zam-app-flex-ajCenter headerani">
+            <div class="importcj-headerbg"><span class="awardname">xxx</span></div>
+            <div class="prizename">xxx奖品</div>
+        </div>
+        <div class="importcj-body zam-app-flex-ajCenter">
+            <div class="importcj-awardlist"></div>
+            <div class="importcj-luckerbox">
+                <div class="importcj-luckerbox-content">
+                    <ul class="importcj-luckerbox-lists"></ul>
+                    <div class="importcj-btip hidden">尽显公平与公正</div>
+                </div>
+            </div>
+        </div>
+        <div class="importcj-footer footerani">
+            <div class="importcj-footer-box">
+                <div class="select-prize zam-app-flex">
+                    <div class="prev-prize"><span class="mxc-back"></span></div>
+                    <div class="active-prize limitbox">一等奖</div>
+                    <div class="next-prize"><span class="mxc-right"></span></div>
+                </div>
+                <div class="select-box">
+                    <div class="select-txt">一次抽取</div>
+                    <input class="onceout" type="text" value="1" placeholder="请输入抽取数量" onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}" onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}" />
+                    <div class="txt">人</div>
+                </div>
+                <div class="btn-start">开始</div>
+                <div class="btn-close hidden">关闭</div>
+                <div class="btn-showalllucker">中奖列表<span class="lucker-numbox"><span class="lucker-num">0</span>/<span class="prize-num">0</span></span></div>
+            </div>
+        </div>
+        <div class="importcj-tip">按空格键停止</div>
+    </div>
+    </div>
+<script type="text/javascript">
+var isroundcj = "2",maxrollnum = parseInt("20"),isautoscroll = "1",showyanhua = "2",autoscrollspeed = parseInt(50);
+require(['screenimportcj'],function(screenimportcj){
+    var html = '';
+            html += '<video src="/static/images/screen/importcj/awardhide.mp4" class="firevideo1" preload="none" muted="muted"></video>';
+            html += '<video src="/static/images/screen/importcj/baozha.mp4" class="firevideo2" preload="none" muted="muted"></video>';
+        $("body").append(html);
+    screenimportcj.init({"flytype":"3","flyonesize":"50","flyonespeed":"100","flygridsize":"50","flygridspeed":"60","flysphereballw":"600","flyspherecell":"100","flyspheresize":"40","flyspheretype":"1","flyspherespeed":"20","color":"#feca00","awardsize":"30","prizesize":"25","rolltxt1":"50","rolltxt2":"45","rolltxt3":"35","rolltxt4":"30","rolltxt5":"25","margin":"0","padding":"7","maxrollnum":"20","over8linenum":"5","autoscrollspeed":"50","topbg":"static\/images\/screen\/importcj\/top.png","prizebg":"static\/images\/screen\/importcj\/guangquan.png","bottombg":"static\/images\/screen\/importcj\/bottom.png","btn":"static\/images\/screen\/importcj\/cjbtn.png","showstopbtn":"2","hidevideo":"static\/images\/screen\/importcj\/awardhide.mp4","baozhavideo":"static\/images\/screen\/importcj\/baozha.mp4","listname":"\u4e2d\u5956\u5217\u8868"});
+})
+</script>
+<script id="prize-tpl" type="html/javascript">
+<div class="importcj-awardbox zam-app-flex-ajCenter awardboxani">
+    <div class="importcj-prizeimg zam-app-flex-ajCenter"><img src="{{ prizeimg }}"></div>
+    {{ if isroundcj == '1' }}
+    <div class="importcj-prizeinfo">
+        <div class="importcj-prizename">{{ prizename }}</div>
+        <div class="importcj-prizenum">{{ num }}个</div>
+    </div>
+    {{ /if }}
+</div>
+</script>
+<script id="lucker-tpl" type="html/javascript">
+<li class="importcj-luckerbox-item{{ if isdrawed == '1' }} userani{{ /if }}">
+    <div class="lucker-one-item">
+        <div class="data-box">
+            <div class="data-one dataxuhao hidden">{{# xuhao || '' }}</div>
+            <div class="data-one datafield1">{{ datafield1 }}</div>
+            <div class="data-one datafield2">{{ datafield2 }}</div>
+            <div class="data-one datafield3">{{ datafield3 }}</div>
+            <div class="data-one datafield4">{{ datafield4 }}</div>
+            <div class="deldata"><i class="mxc-close" data-id="{{ luckerid }}"></i></div>
+        </div>
+    </div>
+</li>
+</script>
+<script id="roundlucker-item" type="html/javascript" >
+<div class="roundlucker-item">
+	<div class="prizename"><span class="rawardname">{{ prize.awardname }}</span><span class="rprizename"> - {{ prize.prizename }}</span></div>
+	<div class="prizelucklist zam-app-flex-ajCenter">
+		<ul class="zam-app-flex-ajCenter2 zam-app-flex-wrap">
+			{{ if luckers.length }}
+			{{ each luckers as lucker lkey }}
+			<li class="importcj-luckerbox-item{{ if lucker.isdrawed=='1' }} userani{{ /if }}">
+                <div class="lucker-one-item">
+                    <div class="data-box">
+                        <div class="data-one datafield1">{{ lucker.datafield1 }}</div>
+                        <div class="data-one datafield2">{{ lucker.datafield2 }}</div>
+                        <div class="data-one datafield3">{{ lucker.datafield3 }}</div>
+                        <div class="data-one datafield4">{{ lucker.datafield4 }}</div>
+                        <div class="deldata"><i class="mxc-close" data-id="{{ lucker.luckerid }}"></i></div>
+                    </div>
+                </div>
+            </li>
+			{{ /each }}
+			{{ else }}
+			<div class="nodata">暂无中奖记录</div>
+			{{ /if }}
+		</ul>
+	</div>
+</div>
+</script>
+			<footer class="footer"></footer>
+		</div><!--main-box-->
+						<script>
+	var gamestyles = {"shake":[{"styleid":2,"stylename":"\u6447\u4e00\u6447","styleimg":"/oss/attachment\/web\/images\/0\/2022\/01\/A991n97r7Rb1D8rjn1W5KX81N88X98z2.jpg","stylemodule":"shake","issel":"1"}],"monkey":[{"styleid":1,"stylename":"\u7334\u5b50\u722c\u6811","styleimg":"\/static\/images\/sys\/preview\/monkey.jpg","stylemodule":"monkey","issel":"1"}],"horse":[{"styleid":10,"stylename":"\u51fb\u9f13\u7eb3\u798f","styleimg":"/oss/attachment\/web\/images\/0\/2025\/12\/wn6Zu6JOuBTTVe8UwjqIin5pXblOEcPk.png","stylemodule":"horse","issel":"1"}],"car":[{"styleid":21,"stylename":"\u8349\u539f\u8d5b\u9a6c","styleimg":"/oss/attachment\/web\/images\/0\/2024\/12\/Z9Yn5Uv3j9Pz5wj5IjUfWBFslfkSSejQ.png","stylemodule":"car","issel":"2"},{"styleid":20,"stylename":"\u90fd\u5e02\u8d5b\u9a6c","styleimg":"\/static\/images\/sys\/preview\/horse.jpg","stylemodule":"car","issel":"1"}],"bike":[{"styleid":10,"stylename":"\u8d22\u6e90\u6eda\u6eda","styleimg":"/oss/attachment\/web\/images\/0\/2025\/12\/wpIg8SCvbFTrBYrHCldWQK2Wg55MfN7q.png","stylemodule":"bike","issel":"1"}],"mls":[{"styleid":10,"stylename":"\u6708\u6ee1\u4e2d\u79cb","styleimg":"/oss/attachment\/web\/images\/0\/2022\/08\/O8FRMSQSze3UuVfcUROZ2ZqhfTr88IA5.jpg","stylemodule":"mls","issel":"1"}],"swim":[{"styleid":4,"stylename":"\u5ae6\u5a25\u5954\u6708","styleimg":"/oss/attachment\/web\/images\/0\/2023\/9\/jihJi7UwbboBL6QH4uRUfHP91iZlDRZl.png","stylemodule":"swim","issel":"1"}],"dzp":[{"styleid":"1","stylename":"\u5927\u8f6c\u76d8","styleimg":"\/static\/images\/sys\/preview\/dzp.jpg","stylemodule":"dzp","issel":1},{"styleid":"2","stylename":"\u4e5d\u5bab\u683c","styleimg":"\/static\/images\/sys\/preview\/jgg.jpg","stylemodule":"dzp","issel":"2"}],"swingsnake":[{"styleid":1,"stylename":"\u6447\u6446\u86c7","styleimg":"\/static\/images\/screen\/swingsnake\/welcome.png","stylemodule":"swingsnake","issel":"1"}],"lightfire":[{"styleid":1,"stylename":"\u653e\u97ad\u70ae","styleimg":"\/static\/images\/screen\/lightfire\/styleimg.jpg","stylemodule":"lightfire","issel":"1"}],"airplane":[{"styleid":1,"stylename":"\u98de\u673a\u5927\u6218","styleimg":"\/static\/images\/screen\/airplane\/styleimg.jpg","stylemodule":"airplane","issel":"1"}]};
+</script>
+<style>
+.footer-controlBox{
+	position: absolute;
+    z-index: 10;
+    bottom:0px;
+    width: 100%;
+    -webkit-transition: .5s;
+    transition: .5s;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+.footer-controlBox.hidden{
+	pointer-events: none;
+}
+.footer-controlBox.down{
+	bottom:-65px;
+}
+.footer-controlBox.up{
+	bottom:0px
+}
+.footer-controlBox-main{
+	width:100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+.footer-controlBox-main .icon-box{
+    position: relative;
+	height: 65px;
+	margin: 0 10px;
+    cursor: pointer;
+    -webkit-flex-shrink: 0;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+}
+.footer-controlBox-main .icon-box .icon{
+    width: -webkit-max-content;
+    width: -moz-max-content;
+    width: max-content;
+    height: 100%;
+	text-align: center;
+}
+.footer-controlBox-main .icon-box .icon .icon-wrap{
+	width:32px;
+	height:32px;
+	border-radius:100%;
+}
+.footer-controlBox-main .icon-box .icon .icon-wrap i{
+	color:#fff;font-size:18px;
+}
+.footer-controlBox-main .icon-box .icon .name{
+	white-space: nowrap;
+    margin: 0;
+    font-size: 13px;
+    margin-top:2px;
+    color: #e9d5ab;
+}
+.footer-controlBox-main .control-module-list .wrap .icon-box.active .name{
+	color: #f9ab07;
+	font-weight: 500;
+}
+.mouseOn{
+    position: relative;
+    width: 100%;
+    height: 25px;
+}
+.mouseOn span{
+	position: absolute;
+    right: 0;
+    bottom: 0;
+    cursor: pointer;
+	height: 31px;
+    line-height: 31px;
+    width: 40px;
+    text-align: center;
+    float: right;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-bottom: 0;
+    border-radius: 40px 40px 0 0;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0.3;
+}
+.mouseOn span i{
+	display: inline-block;
+	font-size:20px;
+	color:#fff;
+}
+.menuArrowbox-icon-up{
+	margin-left:4px;
+	transform:rotate(90deg);
+	-webkit-transform:rotate(90deg);
+}
+.menuArrowbox-icon-down{
+	margin-right:4px;
+	transform:rotate(-90deg);
+	-webkit-transform:rotate(-90deg);
+}
+.control-module-list{
+    width: -webkit-max-content;
+    width: -moz-max-content;
+    width: max-content;
+    height:65px;
+    position: relative;
+}
+.control-module-list-items{
+	width: 100%;
+    overflow: hidden;
+}
+.control-module-list-items .wrapbox{
+	position: relative;
+	width:100%;
+	height: auto;
+}
+.control-module-list .wrap{
+	position: relative;
+    top: 0;
+    left: 0;
+    width:100%;
+	height:100%;
+    -webkit-transition: transform .3s;
+    transition: transform .3s;
+}
+
+.control-module-list .wrap .icon-box{
+	margin:5px 15px;
+}
+.footer-controlBox-main .control-module-list .wrap .icon-box{
+	height: 55px;
+}
+.control-module-list .wrap .icon-box .icon .icon-wrap{
+}
+.control-module-list .wrap .icon-wrap img{
+	width:100%;
+	height:100%;
+}
+
+.switch-next{
+    width:30px;
+    height:65px;
+	cursor: pointer;
+	color:#fff;
+	background-color: #141415;
+	opacity:0.5;
+}
+.switch-prev{
+    width:30px;
+    height:65px;
+	cursor: pointer;
+	background-color: #141415;
+    color: #fff;
+    opacity: 0.5;
+}
+.control-msg-list{
+    width: -webkit-max-content;
+    width: -moz-max-content;
+    width: max-content;
+    height: 100%;
+}
+.control-msg-list.hidden{display: none;}
+.control-msg-list .icon-box .icon .icon-wrap{
+	background-color: #141415;
+    opacity: .5;
+}
+.control-msg-list .icon-box .icon .icon-wrap i{
+	font-size:18px;
+}
+.control-normal-list{
+	width: -webkit-max-content;
+    width: -moz-max-content;
+    width: max-content;
+    height: 100%;
+    position: relative;
+	padding:0 10px;
+}
+.control-normal-list-items{
+	position: relative;
+	width: 100%;
+}
+.control-normal-list .icon-box .icon .icon-wrap{
+	position:relative;
+	background-color: #141415;
+    opacity: .5;
+}
+.control-normal-list .isstop{
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	pointer-events:none;
+}
+.control-normal-list .isstop i{
+	font-size:20px!important;
+	color:red!important;
+}
+/*多种风格显示*/
+.menutooltip{
+	position:fixed;
+	bottom:65px;
+	color:#333;
+	width:100%;
+	height:auto;
+	text-align:center;
+	z-index:5
+}
+.menutooltip li{
+	position: relative;
+    width: 100%;
+    height: 42px;
+	line-height: 42px;
+    padding: 0 12px;
+	box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+    background-color: #191818b8;
+    color: #e9d5ab;
+    text-align: center;
+    margin-bottom: 6px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size:14px;
+	overflow: hidden;
+}
+.menutooltip li span{
+	display:none;
+}
+.menutooltip li:hover{
+	color:#4886ff;
+}
+.menutooltip li.active{
+	color: #e9d5ab;
+}
+.menutooltip li.active span{
+	color:#e9d5ab;
+	display:block;
+	font-size:14px;
+	position:absolute;
+	right:5px;
+	top:0;
+}
+.help-popimg{display: none}
+.help-shadow{
+	position: absolute;
+	height: 55px;
+	margin: 5px 0;
+	width: 100%;
+	top: 0;
+	left: 0;
+	border-radius: 5px;
+	box-shadow: 0 0 10px #03a9f4;
+	pointer-events: none;
+	z-index: 1;
+	display: none
+}
+</style>
+<div  class="footer-controlBox">
+	<div  class="mouseOn"><span><i class="zam-icon-openTab menuArrowbox-icon-down"></i></span></div>
+	<div  class="footer-controlBox-main zam-app-flex zam-app-justifyspacebetween">
+		<div  class="control-module-list">
+			<div class="control-module-list-items zam-app-flex">
+				<div  class="switch-prev zam-app-flex-ajCenter">
+					<span><i class="zam-icon-arrow-l"></i></span>
+				</div>
+				<div class="wrapbox">
+					<div  class="wrap zam-app-flex-ajCenter2 zam-app-flex-wrap">
+														<div data-href="/screen/shouye/index" data-module="shouye" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/IZ1TnRvMktNVz3qq9aAcdXqRX5peS6ra.png"></div>
+										<p class="name">首页(q)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/msg/index" data-module="msg" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/t3vO1hlUldh4TtKnBbs7BqE3PlHqVRCl.png"></div>
+										<p class="name">上墙(e)</p>
+									</div>
+								</div>
+																											<div data-href="/screen/vote/index" data-module="vote" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/wWXc1Gp6vAwchcxq9LYV0Gu2TJg9EM5G.png"></div>
+										<p class="name">投票(z)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/sign/index" data-module="sign" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/pld11ceap3ZFxJIWwGoTNGFJ4S4o1dyj.png"></div>
+										<p class="name">签到(w)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/shake/index" data-module="shake" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/4tGcdtpPRsFwgkWJu4fA8XVPcbRexyVC.png"></div>
+										<p class="name">摇一摇(r)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/redpack/index" data-module="redpack" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/WgwnV0cmYEUP2vldcpBc8N4b3E59mO90.png"></div>
+										<p class="name">红包雨(t)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/lottery/index" data-module="lottery" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/xheu7OERRoh54BPGUMaboYxLQlfYyA42.png"></div>
+										<p class="name">3D抽奖(y)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/shuqian/index" data-module="shuqian" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/N3wTr0ZLro5R6slMNhAgiEfOvylvVBcp.png"></div>
+										<p class="name">疯狂数钱(u)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/answerbs/index" data-module="answerbs" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/rYF9DuXojK5ye5cHt4PB6tADkFQpKneT.png"></div>
+										<p class="name">答题(i)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/dgshake/index" data-module="dgshake" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/BgmbiYwTfVOcpvFnTYVIVDk22KqpyCI9.png"></div>
+										<p class="name">动感摇一摇(o)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/jjb/index" data-module="jjb" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/PAf5MAbhjpR4hQMxn4I1fkav7IaqPvTs.png"></div>
+										<p class="name">接月饼(p)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/cutfruit/index" data-module="cutfruit" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/0HJb7zbi3GudB1gz48wXheGuviQ3Vvgv.png"></div>
+										<p class="name">切水果(alt+b)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/liuyancj/index" data-module="liuyancj" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/6swvHLlMNr16ib41IjItTEzQyX6X6y3X.png"></div>
+										<p class="name">弹幕抽奖(alt+n)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/bigcj/index" data-module="bigcj" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/lBXMi8tcAUN93M9Xt5AwW0FYSBnJFuCX.png"></div>
+										<p class="name">巨幕抽奖(d)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/tug/index" data-module="tug" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/EdqKdYUPQaBt9nV6E2tVPzmAzU4oEDh9.png"></div>
+										<p class="name">拔河(f)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/threed/index" data-module="threed" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/qx2ene3MugY6BkSK2N3HzAnlLTwrNwpw.png"></div>
+										<p class="name">3D签到(g)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/dzqy/index" data-module="dzqy" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/6DtCZlkA3dxOQy8TQID2dd715d2dyKnE.png"></div>
+										<p class="name">电子签约(h)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/livemark/index" data-module="livemark" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/bx1RoG2r4h4O1CBSgw0zv41s1uDiwFFD.png"></div>
+										<p class="name">现场评分(j)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/yaohao/index" data-module="yaohao" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/d1EyjWxHe9EJZrmxuWbkUi2KDmLxKqt1.png"></div>
+										<p class="name">摇号抽奖(k)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/ppqd/index" data-module="ppqd" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/ATSOqqKO4EvQ3Dgt1EJDzLc8YkIsBvRW.png"></div>
+										<p class="name">泡泡签到(l)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/ydj/index" data-module="ydj" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/hNAOt4fV48R8b1ijivK6JQxDRDpdYtHF.png"></div>
+										<p class="name">摇红包(x)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/monkey/index" data-module="monkey" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/tWDjLanPBkvEizmrlB1JYipmVWycunfG.png"></div>
+										<p class="name">猴子爬树(c)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/horse/index" data-module="horse" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2024/12/KIcFbeOa1Q3z9AGpc815fRy5bl3oiFfv.png"></div>
+										<p class="name">击鼓纳福(v)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/car/index" data-module="car" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/cgpuMurGsUAW8pvfEXNnB8uHG8U7E1gJ.png"></div>
+										<p class="name">都市赛马(b)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/bike/index" data-module="bike" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/D2lZowo2eEpeEaVzJsfBPTkVFQNl2Yjm.png"></div>
+										<p class="name">财源滚滚(n)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/mls/index" data-module="mls" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2026/8/3LHTUfqgwI7qJHJiaEr3u7seBNbesAGM.png"></div>
+										<p class="name">月满中秋(m)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/swim/index" data-module="swim" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2026/8/4k63oFrB4WpPVjLFIAeIi1mezsKCm9BS.png"></div>
+										<p class="name">嫦娥奔月(m)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/mouse/index" data-module="mouse" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/4UoiAgqSVnTMKG4RFcoSm7s2oWRTPtyC.png"></div>
+										<p class="name">快马出击(c)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/normalcj/index" data-module="normalcj" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/JgPY9XjoXfdGwUruwi8qFGVgyEtshTF9.png"></div>
+										<p class="name">普通抽奖(c+1)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/cjx/index" data-module="cjx" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/MPClNio9DY7ILBManfeEeGbjYHw3ZYWF.png"></div>
+										<p class="name">抽奖箱(mm)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/zjd/index" data-module="zjd" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/jLSb81sP2aFuhEvHIWSZRIijbIVcLTSK.png"></div>
+										<p class="name">砸金蛋(nn)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/baping/index" data-module="baping" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/EZ8KH2nE0Hr1KW9zf5jROcOaetYXxtSk.png"></div>
+										<p class="name">霸屏上墙</p>
+									</div>
+								</div>
+																					<div data-href="/screen/shakestart/index" data-module="shakestart" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/RFskJFOyVvf2APDM1Lku2oksxY4BuDNE.png"></div>
+										<p class="name">摇一摇启动(9)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/photocj/index" data-module="photocj" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/e77jXY8fDSFN9i9FBWzS1AxOU5pKabet.png"></div>
+										<p class="name">照片抽奖(ctrl+p)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/importcj/index" data-module="importcj" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2 active">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/4GeychMDrIpkTFiN05Mv0Loj7VlvO4IT.png"></div>
+										<p class="name">导入抽奖(8)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/dzp/index" data-module="dzp" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/QxeyxEPwSaG6HhEd72yQGqgVxyxGv1v9.png"></div>
+										<p class="name">大转盘抽奖(ctrl+a)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/hbwall/index" data-module="hbwall" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/BKjhJsAAxcj2s0L7iknMF2OigSW95C5k.png"></div>
+										<p class="name">翻牌抽奖(alt+h)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/dhh/index" data-module="dhh" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/jfDIIHcKM1RkKQZKLyaIBmlIQVoBxgjk.png"></div>
+										<p class="name">订货会(alt+d)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/mapqd/index" data-module="mapqd" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/nrzfXt5haXr2aprT3yPaa0VAXk2ti9OC.png"></div>
+										<p class="name">地图签到(alt+m)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/ddp/index" data-module="ddp" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/EWlKpgK51bV04srW9ivwoqKcdap3kFnz.png"></div>
+										<p class="name">对对碰(alt+p)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/jumprace/index" data-module="jumprace" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/HSwBPIUaKfYmvTGTPrpXmGeBAHMDLch8.png"></div>
+										<p class="name">一跃千里(shift+q)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/clickrace/index" data-module="clickrace" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/10/a0WfluamYnqDvkQLxzNUFCmIFZeYFJtY.png"></div>
+										<p class="name">马力全开(alt+j)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/puzzle/index" data-module="puzzle" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2023/11/XZOJRkSu8hzhepvXog9ZoxVMPnSC6zi5.png"></div>
+										<p class="name">趣味拼秋(alt+l)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/qdbook/index" data-module="qdbook" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2024/1/dgZnuRPKtBKzikSuWXFmLrRfjkYDYUef.png"></div>
+										<p class="name">祝福语签到(alt+2)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/mosaicqd/index" data-module="mosaicqd" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2024/1/uIJOzjSVnrAlXCWJaxr9CnW3UKGKFIgs.png"></div>
+										<p class="name">马赛克照片墙(alt+3)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/photowall/index" data-module="photowall" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2024/1/H4NHwREMeD1CXct9pWF4kwiLfbB191oB.png"></div>
+										<p class="name">照片墙(alt+4)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/lantern/index" data-module="lantern" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2024/9/2AYk6VDcuPiZxXw2O3sUIYyRm8eLl18V.png"></div>
+										<p class="name">孔明灯(alt+6)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/rankreport/index" data-module="rankreport" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2024/12/liizAsrTH8j2pIG5WHysh4Fpdp3QMBoC.png"></div>
+										<p class="name">业绩报单(alt+7)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/swingsnake/index" data-module="swingsnake" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2024/12/urSWpAkm81tAmcc3UfuMrPofvs8Th9Dg.png"></div>
+										<p class="name">摇摆蛇(alt+8)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/bigmenu/index" data-module="bigmenu" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2025/9/GkAeyfmoPDpbhmLuV1WfJD1bo6QsDwGd.png"></div>
+										<p class="name">大屏菜单(alt+9)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/lightfire/index" data-module="lightfire" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2026/1/fQ9hCmeI03nVBE5RKuhqh2jiAdXN6dOw.png"></div>
+										<p class="name">放鞭炮(shift+w)</p>
+									</div>
+								</div>
+																					<div data-href="/screen/airplane/index" data-module="airplane" data-ishandadd="2" class="icon-box zam-app-flex-ajCenter2">
+									<div class="icon zam-app-flex-ajCenter">
+										<div class="icon-wrap zam-app-flex-ajCenter"><img src="/oss/attachment/web/images/0/2026/8/Xdc7tu9swEWLCFA93QMCmd5yW2qDpq3s.png"></div>
+										<p class="name">飞机大战(shift+e)</p>
+									</div>
+								</div>
+																		</div>
+					<div class="help-shadow"></div>
+				</div>
+				<div  class="switch-next zam-app-flex-ajCenter">
+					<span><i class="zam-icon-arrow-r"></i></span>
+				</div>
+			</div>
+			<div class="help-popimg help-shouye"></div>
+			<div class="help-popimg help-moduleall"></div>
+		</div>
+		<div  class="control-msg-list zam-app-flex-ajCenter2 hidden">
+			<div class="icon-box zam-app-flex-ajCenter2">
+				<div  class="icon zam-app-flex-ajCenter">
+					<div class="icon-wrap zam-app-flex-ajCenter2 to-firstpage"><i class="mxc-untitled109"></i></div>
+					<p class="name">首 页</p>
+				</div>
+			</div>
+			<div class="icon-box zam-app-flex-ajCenter2">
+				<div  class="icon zam-app-flex-ajCenter">
+					<div class="icon-wrap zam-app-flex-ajCenter2 to-prevpage"><i class="mxc-unie605"></i></div>
+					<p class="name">上一页</p>
+				</div>
+			</div>
+			<div class="icon-box zam-app-flex-ajCenter2">
+				<div  class="icon zam-app-flex-ajCenter">
+					<div class="icon-wrap zam-app-flex-ajCenter2 pause-start-page"><i class="mxc-stop"></i></div>
+					<p class="name">开始/暂停</p>
+				</div>
+			</div>
+			<div class="icon-box zam-app-flex-ajCenter2">
+				<div  class="icon zam-app-flex-ajCenter">
+					<div class="icon-wrap zam-app-flex-ajCenter2 to-nextpage"><i class="mxc-unie607"></i></div>
+					<p class="name">下一页</p>
+				</div>
+			</div>
+			<div class="icon-box zam-app-flex-ajCenter2">
+				<div  class="icon zam-app-flex-ajCenter">
+					<div class="icon-wrap zam-app-flex-ajCenter2 to-lastpage"><i class="mxc-untitled108"></i></div>
+					<p class="name">尾 页</p>
+				</div>
+			</div>
+		</div>
+		<div  class="control-normal-list">
+			<div class="control-normal-list-items zam-app-flex">
+				<div class="icon-box bgmusic-icon-box zam-app-flex-ajCenter2">
+					<div  class="icon zam-app-flex-ajCenter">
+						<div class="icon-wrap zam-app-flex-ajCenter2 openmusic" data-open="2"><i class="mxc-unie66b"></i><div class="isstop zam-app-flex-ajCenter2"><i class="mxc-untitled56"></i></div></div>
+						<p class="name">音效 (1)</p>
+					</div>
+				</div>
+									<div class="icon-box fulldm-icon-box zam-app-flex-ajCenter2" >
+						<div  class="icon zam-app-flex-ajCenter">
+							<div class="icon-wrap zam-app-flex-ajCenter2 opendm"><i class="mxc-subtitle_block_light"></i><div class="isstop zam-app-flex-ajCenter2"><i class="mxc-untitled56"></i></div></div>
+							<p class="name">弹幕 (2)</p>
+						</div>
+					</div>
+								<div class="icon-box zam-app-flex-ajCenter2" >
+					<div class="icon zam-app-flex-ajCenter">
+						<div class="icon-wrap zam-app-flex-ajCenter2 openqr"><i class="mxc-unie6b0"></i><div class="isstop zam-app-flex-ajCenter2"><i class="mxc-untitled56"></i></div></div>
+						<p class="name">二维码 (3)</p>
+					</div>
+				</div>
+									<div class="icon-box zam-app-flex-ajCenter2" >
+						<div class="icon zam-app-flex-ajCenter">
+							<div class="icon-wrap zam-app-flex-ajCenter2 openhelp"><i class="mxc-question"></i></div>
+							<p class="name">帮助</p>
+						</div>
+					</div>
+								<div class="icon-box zam-app-flex-ajCenter2" >
+					<div class="icon zam-app-flex-ajCenter">
+						<div class="icon-wrap zam-app-flex-ajCenter2 openfull" data-open="2"><i class="mxc-full"></i></div>
+						<p class="name">全屏 (4)</p>
+					</div>
+				</div>
+				<div class="help-shadow"></div>
+			</div>
+			<div class="help-popimg help-normalall"></div>
+			<div class="help-popimg help-fullscreen"></div>
+		</div>
+	</div>
+</div>
+<script type="text/html" id="gamestyle-tpl">
+<ul class='menutooltip' style="width:{{ css.width }}px;left:{{ css.left }}px">
+	{{each styles as v}}
+	<li class="limitbox {{ (v.issel=='1'?'active':'') }}" title="{{ v.stylename }}" data-styleid="{{ v.styleid }}" data-module="{{ v.stylemodule }}">{{ v.stylename }}<span class='mxc-unie657'></span></li>
+	{{/each}}
+</ul>
+</script>
+<style type="text/css">
+.help-shadow{
+	box-shadow: 0 0 10px #03a9f4;
+}
+.help-shouye{
+	position: absolute;
+	width: 286px;
+	height: 256px;
+	bottom:56px;
+	left: 7.5%;
+	background-size: 100% 100%;
+			background-image: url(/oss/attachment/web/images/0/2023/4/F9JpzdJSdtSiH6nsqCUGHGKMZ8QgCcPT.png);
+	}
+.help-moduleall{
+	position: absolute;
+	width: 286px;
+	height: 256px;
+	bottom:56px;
+	left: 50%;
+	background-size: 100% 100%;
+			background-image: url(/oss/attachment/web/images/0/2023/12/K7JrGcE3PfKFWpKvmBzwqWwPCdDP8cFT.png);
+	}
+.help-normalall{
+	position: absolute;
+	width: 286px;
+	height: 256px;
+	bottom:56px;
+	right: 80%;
+	background-size: 100% 100%;
+			background-image: url(/static/images/screen/common/help/4.png);
+	}
+.help-fullscreen{
+	position: absolute;
+	width: 230px;
+	height: 256px;
+	bottom:56px;
+	right: 0;
+	background-size: 100% 100%;
+			background-image: url(/static/images/screen/common/help/5.png);
+	}
+.showhelp .help-popimg{display: block}
+.showhelp .help-shadow{display: block}
+.showkeyboard .help-popimg{display: none;}
+.showkeyboard .help-shadow{display: none;}
+.showkeyboard .help-keyboard{display: block}
+</style>
+<style type="text/css">
+.help-shadow{
+	box-shadow: 0 0 10px #03a9f4;
+}
+.help-popimg{display: none}
+.hdQrbox .help-qr{
+			background-image: url(/oss/attachment/web/images/0/2023/12/XOdFUUigMaqJjg6jJJgn1ooYhmGndh4c.png);
+	}
+.help-newer {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,.8);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 6;
+    display: none;
+}
+.showhelp .help-newer{display: block;}
+.help-newer .help-items {
+    width: 280px;
+    height: 82px;
+    background-color: #0d0d0d;
+    border-radius: 10px;
+    position: absolute;
+    left: calc(50% - 145px);
+    top: 30px;
+    padding: 0 15px;
+}
+.help-newer .help-close i{font-size: 50px;}
+.help-newer .help-items .help-item {
+    width: 120px;
+    height: 54px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 20px;
+    color: #fff;
+    background: #515354;
+}
+.help-newer .help-items .active, .help-newer .help-items .help-item:hover {
+    background: linear-gradient(180deg,#2ab4ff,#237eaf);
+    text-shadow: 0 0 10px #00bcd4;
+}
+.help-newer .help-close {
+    position: absolute;
+    right: 50px;
+    top: 30px;
+    color: #fff;
+    cursor: pointer;
+}
+.help-newer .help-close img{
+	-moz-user-select: -moz-none;
+	-khtml-user-select: none;
+	-webkit-user-select: none;
+	-o-user-select: none;
+	user-select: none;
+}
+.help-keyboard{
+	width: 860px;
+	height: 800px;
+	margin: 0 auto;
+	display: none;
+}
+.help-newer .help-keyboard div{
+	width: 100%;
+	height: 100%;
+}
+.help-newer .help-keyboard div img{
+	width: 100%;
+}
+</style>
+<div class="help-newer">
+	<div class="help-items zam-app-flex zam-app-alignCenter zam-app-justifyspacebetween">
+		<div class="help-item zam-app-flex-ajCenter2 active">新手引导</div>
+		<div class="help-item zam-app-flex-ajCenter2">通用快捷键</div>
+	</div>
+	<div class="help-close zam-app-flex-ajCenter2">
+		<img src="/static/images/screen/common/help/close.png" draggable="false" oncontextmenu="return false;" />
+	</div>
+	<div class="help-keyboard">
+		<div class="zam-app-flex-ajCenter2">
+							<img src="/oss/attachment/web/images/0/2023/4/1JNnQFGxp4GpzTWeSzJo0U6dtoohM1K9.png" />
+						
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+	$(function(){
+		$(".help-newer .help-item").click(function(){
+			var $this = $(this),helpitem = $(this).index();
+			$this.addClass('active');
+			if(helpitem==0){
+				$this.next().removeClass('active');
+				$('body').removeClass('showkeyboard');
+				if(XCV3Config.loadtype=='1'){
+					if($(".hdQrbox").is(':hidden')){
+						$(".openqr").trigger('click');
+					}
+				}else{
+					$(window.parent.document).find('body').removeClass('showkeyboard');
+					if($(".hdQrbox").is(':hidden')){
+						$(window.parent.document).find(".openqr").trigger('click');
+					}
+				}
+			}else{
+				$this.prev().removeClass('active');
+				$('body').addClass('showkeyboard');
+				if(XCV3Config.loadtype=='1'){
+					if(!$(".hdQrbox").is(':hidden')){
+						$(".openqr").trigger('click');
+					}
+				}else{
+					$(window.parent.document).find('body').addClass('showkeyboard');
+					if(!$(".hdQrbox").is(':hidden')){
+						$(window.parent.document).find(".openqr").trigger('click');
+					}
+				}
+			}
+		});
+		$(".help-newer .help-close").click(function(){
+			require(['layerBox'],function(layerBox){
+				layerBox.showConfirm('温馨提醒','新手引导关闭后可通过点击右下角帮助菜单重新打开?',['确定','取消'],function(){
+					if(XCV3Config.loadtype=='1'){
+						$(".openhelp").trigger('click');
+					}else{
+						$(window.parent.document).find('.openhelp').trigger('click');
+					}
+					window.localStorage.setItem("closehelp"+XCV3Config.hdid,'1');
+				});
+			});
+		});
+	})
+</script>
+<script type="text/javascript">
+var opennewerlayer = "1";
+$(function(){
+	$(".openhelp").click(function(){
+		if($('body').hasClass('showhelp')){
+			$('body').removeClass('showhelp');
+			if(XCV3Config.loadtype=='2'){
+				$("#myframe").contents().find('body').removeClass('showhelp');
+			}
+		}else{
+			$('body').addClass('showhelp');
+			if(XCV3Config.loadtype=='2'){
+				$("#myframe").contents().find('body').addClass('showhelp');
+				if($("#myframe").contents().find(".hdQrbox").is(':hidden')){
+					$(".control-normal-list .openqr").trigger('click');
+				}
+			}else{
+				if($(".hdQrbox").is(':hidden')){
+					$(".control-normal-list .openqr").trigger('click');
+				}
+			}
+		}
+	});
+	if(XCV3Config.loadtype=='1'){
+		var hadclose = window.localStorage.getItem("closehelp"+XCV3Config.hdid);
+		if(opennewerlayer=='1' && hadclose!='1'){
+			$(".openhelp").trigger('click');
+		}
+	}else{
+		document.getElementById('myframe').addEventListener('load', function(){
+			var hadclose = window.localStorage.getItem("closehelp"+XCV3Config.hdid);
+			if(hadclose!='1'){
+				//需要开屏打开指引
+				if($('body').hasClass('showhelp')) {
+					$("#myframe").contents().find('body').addClass('showhelp');
+					if($("#myframe").contents().find(".hdQrbox").is(':hidden')){
+						$(".control-normal-list .openqr").trigger('click');
+					}
+				}else{
+					if(opennewerlayer!='1') return false;
+					$(".openhelp").trigger('click');
+				}
+			}else{
+				if($('body').hasClass('showhelp')) {
+					if($("#myframe").contents().find(".hdQrbox").is(':hidden')){
+						$(".control-normal-list .openqr").trigger('click');
+					}
+					$("#myframe").contents().find('body').addClass('showhelp');
+				}
+			}
+		}, true);
+	}
+})
+</script>
+			<style>
+.fulldmBox {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left:0;
+	overflow: hidden;
+	pointer-events: none;
+	z-index:11;
+	-webkit-perspective: 1000;
+    perspective: 1000;
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+     webkit-transform: translate3d(0,0,0);
+	-moz-transform: translate3d(0,0,0);
+	-ms-transform: translate3d(0,0,0);
+	-o-transform: translate3d(0,0,0);
+	transform: translate3d(0,0,0);
+}
+.fulldmBox-item{
+	display: -webkit-box!important;
+	display: -webkit-flex!important;
+	display: -ms-flexbox!important;
+	display: flex!important;
+	position: absolute;
+	will-change: transform;
+	-webkit-backface-visibility: hidden;
+   -moz-backface-visibility: hidden;
+   -ms-backface-visibility: hidden;
+   backface-visibility: hidden;
+   -webkit-perspective: 1000;
+   -moz-perspective: 1000;
+   -ms-perspective: 1000;
+   perspective: 1000;
+			height:100px;
+		padding:10px 0;
+			top:0;
+		border:0;
+	border-radius:5px;
+	box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	}
+.fulldmBox-item.active{
+	z-index: 999999;
+}
+.fulldmBox-one{
+	display: -webkit-box!important;
+	display: -webkit-flex!important;
+	display: -ms-flexbox!important;
+	display: flex!important;
+	border-radius:8px;
+}
+.fulldmBox-one.fulldmBox-one2{
+	min-height: 80px;
+	
+}
+.fulldmBox-one .fulldmBox-avatar {
+	height: 80px;
+	padding:0 15px;
+	display: -webkit-box!important;
+	display: -webkit-flex!important;
+	display: -ms-flexbox!important;
+	display: flex!important;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	-ms-flex-align: center;
+	align-items: center;
+}
+.fulldmBox-one .fulldmBox-avatar.fulldmBox-avatar2{
+	position: absolute;
+	top: 0;
+	width: 70px;
+	height: 80px;
+	padding: 0;
+}
+.fulldmBox-one .fulldmBox-avatar img {
+	width: 60px;
+	height: 60px;
+	display:inline-block;
+	border-radius: 50%;
+}
+.fulldmBox-one .fulldmBox-info{
+	position: relative;
+	display: -webkit-box!important;
+	display: -webkit-flex!important;
+	display: -ms-flexbox!important;
+	display: flex!important;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	-ms-flex-align: center;
+	align-items: center;
+	border-radius: 10px;
+			padding-right:20px;
+		}
+
+.fulldmBox-one .fulldmBox-info span.qipao{display: none}
+.fulldmBox-one .fulldmBox-info div{
+			height:80px;
+		line-height:80px;
+		white-space: nowrap;
+		color:#ffffff;
+	font-size:25px;
+	font-weight:bold;
+}
+.fulldmBox-one .fulldmBox-info.fulldmBox-info2 .fulldmBox-nickname{
+}
+.fulldmBox-one .fulldmBox-info .fulldmBox-nickname {
+			margin-right:10px;
+	}
+.fulldmBox-one .fulldmBox-info.fulldmBox-info2  .fulldmBox-msg{
+	width:100%;
+			padding: 10px 0;
+		text-align: left;
+	box-sizing: border-box;
+}
+.fulldmBox-one .fulldmBox-info .fulldmBox-msg .faceImg{
+	width:25px;
+	height:25px;
+	vertical-align:middle
+}
+/*风格一 普通弹幕*/
+.fulldmBox-one.style1 .fulldmBox-avatar,.fulldmBox-one.style1 .fulldmBox-info{
+	}
+.fulldmBox-one.style1 .fulldmBox-avatar{
+	}
+.fulldmBox-one.style1 .fulldmBox-avatar{
+			border-radius: 10px;
+		border-top-right-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+.fulldmBox-one.style1 .fulldmBox-info{
+			border-top-left-radius: 0;
+		border-bottom-left-radius: 0;
+		}
+.fulldmBox-one.style1 .fulldmBox-info.fulldmBox-info2{
+	padding-left: 70px;box-sizing: border-box;}
+/*气泡弹幕*/
+.fulldmBox-one.style2 .fulldmBox-info.fulldmBox-info2{
+	margin-left: 76px;}
+.fulldmBox-one.style2 .fulldmBox-avatar{background:none;}
+.fulldmBox-one.style2 .fulldmBox-avatar img{
+	width: 60px;
+	height:60px;
+	border:4px solid rgba(0,0,0,0.5);
+}
+.fulldmBox-one.style2 .fulldmBox-info span.qipao{
+	display: inline-block;
+	border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+	position: absolute;
+	top: 18px;
+			border-right: 10px solid rgba(0,0,0,0.5);
+		left: -10px;
+	}
+.fulldmBox-one.style2 .fulldmBox-info{
+			padding-left:20px;
+		background-color: rgba(0,0,0,0.5);}
+.fulldmBox-imgbox{
+	width: 100%;
+	overflow: hidden;
+	border-radius: 10px;
+	}
+.fulldmBox-img{
+	width: 100%;
+	margin-top: 8px;
+}
+.fulldmBox-img img{
+	max-width: 80%;
+	border-radius: 5px;
+}
+.fulldmBox-user{
+	width:100%;
+	padding: 5px;
+	box-sizing: border-box;
+}
+.fulldmBox-userimg{
+	width: 70px;
+	height: 66px;
+}
+.fulldmBox-userimg img{
+	width: 60px;
+	height: 60px;
+	display:inline-block;
+	border-radius: 50%;
+}
+.fulldmBox-username{
+	max-width: calc(100% - 70px);
+	color:#ffffff;
+	font-size:25px;
+}
+</style>
+<div class="fulldmBox"></div>
+<script type="text/html" id="fulldm-tpl">
+<div class="fulldmBox-one style1">
+				{{ if showavatar=='1'}}
+			<div class="fulldmBox-avatar">
+				<img src="{{ data.avatar }}" class="imgavatar">
+			</div>
+			{{ /if }}
+			<div class="fulldmBox-info">
+				<span class="qipao"></span>
+			    {{ if showname=='1'}}
+				<div class="fulldmBox-son fulldmBox-nickname">{{ data.nickname }}：</div>
+				{{ /if }}
+				<div class="fulldmBox-son fulldmBox-msg">{{# data.content }}</div>
+			</div>
+		</div>
+</script>
+
+			<style>
+    .hdQrbox {
+        position:absolute;
+        top:20%;
+        left:50%;
+        width:150px;
+        color:#646464;
+        display:none;
+        z-index:11
+    }
+    .hdQrbox.active:before {
+        content: '';
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        left: -2px;
+        top: -2px;
+        border:2px solid #4886ff;
+        z-index:-1
+    }
+    .hdQrbox-txt {
+        margin:0;
+        height:40px;
+        color:#fff;
+        text-align:center;
+        line-height:40px;
+        cursor:default;
+        overflow:hidden;
+        text-overflow:ellipsis;
+        white-space:nowrap;
+        box-sizing:border-box
+    }
+    .hdQrbox img {
+        display:block;
+        width:100%;
+        height:calc(100% - 40px);
+        vertical-align: middle;
+        cursor:move;
+        border-radius:5px;
+    }
+    .hdQrbox span{
+        width: 10px;
+        height: 10px;
+        overflow: hidden;
+        border-radius: 10px;
+        background-color: #4886ff;
+        position:absolute;
+        z-index: 1;
+        cursor:nwse-resize;
+        display:none;
+    }
+    .hdQrbox.active span{
+        display:block;
+    }
+    .hdQrbox .bl,.hdQrbox .tl,.hdQrbox .lc,.hdQrbox .lc{
+        left:-6px
+    }
+    .hdQrbox .br,.hdQrbox .tr,.hdQrbox .rc,.hdQrbox .rc{
+        right:-6px
+    }
+    .hdQrbox .bl,.hdQrbox .br,.hdQrbox .bc{
+        bottom:-6px
+    }
+    .hdQrbox .tl,.hdQrbox .tr,.hdQrbox .tc{
+        top:-6px
+    }
+    .hdQrbox .bl,.hdQrbox .tr {
+        cursor:nesw-resize
+    }
+    .hdQrbox .lc,.hdQrbox .rc {
+        top:calc(50% - 5px);
+        cursor:w-resize;
+        display:none;
+    }
+    .hdQrbox .tc,.hdQrbox .bc {
+        left:calc(50% - 5px);
+        cursor:n-resize;
+        display:none;
+    }
+    .hdQrbox .help-qr{
+        position: absolute;
+        width: 340px;
+        height: 120px;
+        top: 50%;
+        right: -350px;
+        transform: translate(0,-50%);
+        background-size: 100% 100%;
+        
+    }
+    </style>
+    <div class="hdQrbox hdQrbox1">
+        <span class="tr"></span>
+        <span class="tl"></span>
+        <span class="br"></span>
+        <span class="bl"></span>
+        <span class="lc"></span>
+        <span class="rc"></span>
+        <span class="tc"></span>
+        <span class="bc"></span>
+        <div style="position:relative;width:100%;height:100%;">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMkAAADJCAIAAAAGpIFSAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAIdElEQVR4nO2dUW7cOBBE7c3ewUBy/+vkFso1vH9GwIXaLFUXRQ3e+zNGQ7U0BbPUajbfPz8/3wAC/HN3APCyoC1IgbYgBdqCFGgLUqAtSIG2IMbnCcsCOI7jLIb/hzEcvCwMicaRG29djrMA+L8FKdAWpEBbkAJtQYp/J4/7/fv3x8dHyyl//frVMs7b29txHJfPO1xRHdVxHD9//jz79P39fX7kYajhuxL1yAPrf8FZbX18fBRx34UTUu6K9rxX66NiToQUaAtSoC1IMeu3BiQHWnvMemTHcTtDDQfXLnh4pJAeGqRPaySrnvsFv7iorWU0OlBpKOng+sh6KOfTzWFOhBRoC1KgLUixu9+SkvhOxl8y7wP1Q8MwlGP8a6457hy7a2sZyx4aHOP/LJgTIQXaghRoC1I82281prwd11zb8xrH+G/Os7W1Sco7V+rzaF/PnAgp0BakQFuQ4qLfkgrVnTLtusjE8baO8XdKbuowlrHgF7yorWUec1meutH4P8KALwiSORFSoC1IgbYgxazf2iQj7JTADzhZ+7owX1qDuuxdwvpf8JXz8s5371oZ+0rl88yJkAJtQQq0BSlO/ZaUt3WQcr5DVLmKFCeZ3lvM8/efzr1az6m29vSMdVR7xuwYcOeKbr8bzImQAm1BCrQFKU79Vp1rdjopDtS154N7lTLgtZmV+tg4SK1pGmvtc7/RJNvl5Rsd6Mt3rNw8Tc+cCCnQFqRAW5BiNi/vNGOpybVfl74r+WIpSGnkxlvXmJevYz7bl+piXv71mrFsYt43WZHbAnMipEBbkAJtQYrZ3GltZpe1W3HWoA4MQTq151KqfVkPHOkdRv04cu0poScvv+dS2D2jGtjz5UHN5EmZEyEF2oIUaAtSXPRbjuV0hpJw8vKOtXfcunSvnPNK9nxpHxuJR6Tpc0FKw96Vl09cO3MipEBbkAJtQYrZevkayQg37qwk1cs7y1mdjpVSFY1U8y412xlofIQ6q7F5+zxBGv04juK70qc1jd/NXeCymJ3b3shZ8MyJkAJtQQq0BSku5k5zjRXrUvRlqz2lJwwpDMlxL8Op0z/jorbuaqy4Sbv5HdTQS+LGMidCCrQFKdAWpJhd+1rbN6l1Yq5V5EBjr3annNw5r5TEH2i83uY+NrdXaPjc1au9cWHwo5veMCdCCrQFKdAWpJitsZGcoLNZkkRjJb7Tt8cpbnHWzZq/0d9/Jjr1z+bl9zSVy6rLcy74rrux4HqZEyEF2oIUaAtS9OTlnZp3Cacy3THgTs27s6y0McU/IL1puEZPXn5ZRcpdSW1n5Nx+T5svKmZOhBRoC1KgLUjxfrZyzak9l9LHA98uK/3x48fZd3O7I/358+fvT6UwHF8sOe4hyAHpfcBwgcPIw1BnErphr6hN/LjEDjF8S65hzrXLZ06EFGgLUqAtSHExL+8kpp3Fn1JfFweniMi5XqdxjYRUvdPcX74xI/yIPu+NPKIgx4H+8nAzaAtSoC1IMZuXr/Pj0rao9VB1Clgi95RQ5+UH6ity7pWzZ+xA/SvU53Xz8svKunfwqv/nEbtB7bZnLHMipEBbkAJtQYqeevmaxh7xNdJWro37rzb24l/WdLNxV9gzeurla3IF441s8vJgk8x7C8yJkAJtQQq0BSlmc6eNVrfRrkq1H5LTr3EayEjmfUBaRttYtn+NWW3dtX5V4i4XvKxj/rNsPnMipEBbkAJtQYrZnpSSE2zcYbWmPlJy3I0NHSUa919tPJHzsPLFDWtfa+5qPvPCntrn2o/CnAgp0BakQFuQYrbGxmkz2dgF3izMH747H0bOcTtbR0kLkmukmzN7os8O6lMcxzH/XedgaSjpEnLUlyAdLF2vxLUTMSdCCrQFKdAWpDhd+zoeV5roxgWrjdROv6axJU6Ns3WU09ZGalxzZ0/K18tT31W3vmfDTnpSwl6gLUiBtiBFT395p6H8QGNiuu6+Uo8sfbfG6VQzULeXqfvLD0iNawYm+9ic5uXno3xbmB93TiSN7NyNxpj3ZLiEs8OYEyEF2oIUaAtSXOxJqW4Du6aBZaMBH2jc38p5h+G8achxJqFZL++UgjgjO1ZXuD3f0Vgm5AQp/QrLOLs05kRIgbYgBdqCFJH1iXXXSakS3+ly01iKrj67FAc7u+DWOHVBjaX3X9yw9rUu2LirYc6yXjSN3918KOZESIG2IAXaghQX/VZji0op1+w43zpmqRS9/tRZkVuzbIGuszfvFxe19cTuj9IXc13gX6mDfA1zIqRAW5ACbUGKi31s6oMHpMz7gOSanZy+Y7EHJMfd2PbdWZcgPSRNxtyzV1Tu4GWtIl/AYu/2hMGcCCnQFqRAW5Bitr98jmX7r9Z21THv0h5V9ae1TZaqhpwdAlreJWzXXz5nqF9gj6pHdNf5gjkRUqAtSIG2IMWs32rs0Sg5UAnp9UB93sYnDLX3zhDG339KP4H0XSmqyT42s9p6RNo6F2Eu419/6pz39rcUzImQAm1BCrQFKS7mTp2OlRJOC/XGjaUat5B1au3rO5lr63/tAWu7vPzAsmeIxoWyuVr7Z8GcCCnQFqRAW5Bid781UOfHpfL5AWkoqWymMS+/ySZckzxMW7nC/NxQd+Xlb4c5EVKgLUiBtiDF7n6rcaWo0wxSKmOvh3LeNDSet6Yl5t21leOuDo5PPC/18rAXaAtSoC1I0dOTssap8q6HktLWjVU0A5Ifb+zk3tjPckB6l3BKYv8jaXek3MjSieqDv7+PV8nt+9oY1bWYmRMhBdqCFGgLUsx6+WXVHc7aVyflLe1gNbBJvXxjUX/NcPCZt3upvHyu+/wmveklbg+DORFSoC1IgbYgxbuZZAM4g/9bkAJtQQq0BSnQFqRAW5ACbUEKtAUp/gN9kriRGJSLcQAAAABJRU5ErkJggg==">
+            <p class="hdQrbox-txt">微信扫一扫参与互动</p>
+            <div class="help-popimg help-qr"></div>
+        </div>
+    </div>
+    			  </div><!--full-main-->
+ </div><!--pc-box-->
+  <div class="pcbgBox">
+	<div class="main-bg">
+						<video class="videoBg" src="/oss/attachment/web/videos/0/2024/12/zh1s6uDPdwk2UgtbpRywhFQlSpM6bJDY.mp4" poster="/static/images/screen/importcj/bg-poster.jpg" loop="loop" muted="muted" preload="none" data-src="/oss/attachment/web/videos/0/2024/12/zh1s6uDPdwk2UgtbpRywhFQlSpM6bJDY.mp4"></video>
+						</div>
+	 </div>
+<audio id="bgmusic" src="/static/images/screen/importcj/bg.mp3" preload="none" loop="loop"></audio>
+<div class="offlinebox" title="网络连接出现异常，请检查您的网络是否正常"></div>
+<div class="nopubtip display-none"></div>
+<script type="text/html" id="google-tpl">
+<div class="broswer-tip zam-app-flex-ajCenter2">
+		<i class="mxc-infofill"></i> 
+		<p class="red">为了保证您的使用效果，强烈推荐使用</p> 
+		<a class="downgoogle" href="https://www.google.cn/intl/zh-CN/chrome/" target="_blank">
+			<div class="zam-app-flex-ajCenter2">
+				<img src="/static/images/screen/common/google.png"> 
+				<span>谷歌浏览器</span>
+			</div>
+		</a> 
+		<div class="close-broswer-tip" onclick="javascript:$('.broswer-tip').remove();">
+			<i class="mxc-close"></i>
+		</div>
+	</div>
+</div>
+</script>
+<script>
+var isselfsocket = "2",needinitfulldm = "1";
+require(['screencore','template','layerBox','marqueen','screensocket','fulldm','keyboard','dragqr'],function (screencore,template,layerBox,marqueen,screensocket,fulldm,keyboardJS,dragqr) {
+	if(isselfsocket=='2'){
+		screensocket.init({
+			onmessage:function(data){
+				if(data.type=='connected'){
+					screensocket.isclose = false;
+					screencore.connectsocket({clientid:data.clientid});
+				}else if(data.type=='screendm'){
+					var messages = data.messages;
+					if(messages){
+						if($.isArray(messages)&&messages.length>0){
+							$.each(messages,function(i, val){
+								fulldm.addBullet(val);
+							});
+						}
+					}else{
+						fulldm.addBullet(data);
+					}
+				}else if(data.type=='screendeldm'){
+					if(!$.isArray(data.msgid)){
+						fulldm.delBullet(data.msgid);
+					}else{
+						$.each(data.msgid,function(index,val){
+							fulldm.delBullet(val);
+						});
+					}
+				}else if(data.type=='screenresetdm'){
+					fulldm.resetBullet();
+				}
+			}
+		});
+	}
+	var ischrome =  navigator.userAgent.indexOf('Chrome') > -1;
+	if(!ischrome){
+		$("body").append(template('google-tpl',{}));
+	}
+	if(needinitfulldm=='1'){
+		fulldm.init($(".fulldmBox"),{"id":97,"huodong_id":97,"opendm":1,"dmpos":1,"dmrolltype":1,"dmspeed":2,"isloop":1,"loadhistory":1,"historynum":0,"dmtype":1,"hoverstop":1,"clickdel":2,"needbg":1,"bgcolortype":2,"bgcolor":"rgba(0,0,0,0.5)","needavatar":1,"neednickname":1,"fontcolortype":1,"fontcolor":"#ffffff","fontsize":25,"fromtype":1,"vwidth":270,"ismiji":1});
+	}
+	if($(".headerTitle li").length > 1){
+		marqueen.init('.headerTitle',0.02,10e3);
+	}
+	Object.create(dragqr).init("hdQrbox1",true);
+	if($(".hdQrbox2").length){
+		Object.create(dragqr).init("hdQrbox2",true);
+	}
+	$(window).resize(function () {  
+		if($(".videoBg").length>0){
+			screencore.videofullScreen(".videoBg",screencore.getvideoData($(".videoBg")[0]));
+		}
+	});
+	$("body").on("mouseenter", "*[lay-tips]", function() {
+		var e = this;
+		layerBox.showTips($(e).attr("lay-tips"),e,$(e).attr('lay-direction'));
+	}).on("mouseleave", "*[lay-tips]", function() {
+		layerBox.close($(this).data("index"));
+	}).on("click", "*[lay-tips]", function() {
+		layerBox.close($(this).data("index"));
+	});
+	
+			$('.footer-controlBox').on('mouseover',function(){
+			$('.footer-controlBox').removeClass('down').addClass('up');
+			$(".menuArrowbox-icon-up").removeClass("menuArrowbox-icon-up").addClass("menuArrowbox-icon-down");
+		})
+		$('.footer-controlBox').on('mouseleave',function(){
+			$(".menutooltip").remove();
+			$('.footer-controlBox').removeClass('up').addClass('down');
+			$(".menuArrowbox-icon-down").removeClass("menuArrowbox-icon-down").addClass("menuArrowbox-icon-up");
+		});
+		$('.footer-controlBox .menuArrowbox').on('click',function(){
+			if($(".menuArrowbox-icon-down").length){
+				$(".menuArrowbox-icon-down").removeClass("menuArrowbox-icon-down").addClass("menuArrowbox-icon-up");
+				$('.footer-controlBox').removeClass('down').addClass('up');
+			}else{
+				$(".menuArrowbox-icon-up").removeClass("menuArrowbox-icon-up").addClass("menuArrowbox-icon-down");
+				$('.footer-controlBox').removeClass('up').addClass('down');
+			}		
+		});
+		$(".control-module-list .icon-box").on('click',function(){
+			var $this = $(this);
+			if(XCV3Config.screenfollow == '1'){
+				screencore.ajaxSubmit('/screen/common/followurl',{module:$this.attr("data-module")}).then(function(data){
+					if(data.code!=0){
+						layerBox.showMsg(data.msg);
+					}
+				}, function(){
+					layerBox.showMsg('网络太差，请稍后重试');
+				});
+			}
+			window.location.href = $this.attr('data-href') + ($this.data('ishandadd')=='2' ? "?hdid=K1Pfub016BFf5zxF1f1xDffu1dfzRfo6":"");
+		});
+		$(".control-module-list .icon-box").on('mouseenter',function(e) {
+			$(".menutooltip").remove();
+			var gamemodule = $(this).attr('data-module')||'';
+			var modulestyles = gamestyles[gamemodule]??[];
+			if($.isArray(modulestyles) && modulestyles.length){
+				var ParentOl = $(".control-module-list .wrapbox")[0].offsetLeft,plusW = 20;
+				$('.footer-controlBox').append(template('gamestyle-tpl',{
+					css:{
+						width: $(this).outerWidth(true) + plusW,
+						left: $(this)[0].offsetLeft + (ParentOl - plusW) / 2
+					},
+					styles: modulestyles
+				}));
+			}
+		});
+		$('.footer-controlBox').on('click','.menutooltip li',function(){
+			var $this = $(this),isactive = $this.hasClass('active')?'1':'2';
+			screencore.ajaxSubmit('/screen/common/changestyle',{module:$this.attr("data-module"),styleid:$this.attr("data-styleid"),isactive:isactive,rotateid:"0"}).then(function(data){
+				if(data.code==0){
+					screensocket.isclose = false;
+					window.location.href = data.msg;
+				}else{
+					layerBox.showMsg(data.msg);
+				}
+			}, function(){
+				console.log('网络太差，请稍后重试.');
+			});
+		});
+		$(".control-module-list .switch-next").on('click',function(){
+			$(".menutooltip").remove();
+			if(modulepage >= moduleallpage){
+				modulepage = 1;
+			}else{
+				modulepage++;
+			}
+			$(".control-module-list .wrap").css({"transform":`translateY(${-modulepage * 65 + 65}px)`});
+		});
+		$(".control-module-list .switch-prev").on('click',function(){
+			$(".menutooltip").remove();
+			if(modulepage==1){
+				modulepage = moduleallpage;
+			}else{
+				modulepage--;
+			}
+			$(".control-module-list .wrap").css({"transform":`translateY(${-modulepage * 65 + 65}px)`});
+		});
+		$(".control-normal-list .openqr").on('click',function(e,params){
+			var stopicon = $(this).find('.isstop');
+			if ($('.hdQrbox').is(':hidden')) {
+				$(".hdQrbox").fadeIn();
+				stopicon.hide();
+				params != '1' && window.localStorage.setItem("openqr"+XCV3Config.hdid,'1');
+			}else{
+				$(".hdQrbox").fadeOut();
+				stopicon.show();
+				params != '1' && window.localStorage.setItem("openqr"+XCV3Config.hdid,'2');
+			}
+		});
+		var nofootermenumodules = [
+			'dzqy',
+			'yaohao',
+			'ppqd',
+			'photocj',
+			'importcj',
+			'bigmenu',
+		],hdhidefootermenu = "2",openqrstatus = window.localStorage.getItem("openqr"+XCV3Config.hdid);
+		if($.inArray(XCV3Config.gametype,nofootermenumodules)==-1){
+			if(hdhidefootermenu=='1'){
+				screencore.hideFootMenu();
+			}
+			if(openqrstatus != '2'){
+				$(".control-normal-list .openqr").trigger('click');
+			}
+		}else{
+			$('.footer-controlBox').trigger('mouseleave');
+		}
+		$(".control-normal-list .openfull").on('click',function(){
+			if ($(this).attr('data-open')=='2') {
+				screencore.fullScreen();
+				$(this).attr('data-open','1');
+			}else{
+				screencore.exitFullScreen();
+				$(this).attr('data-open','2');
+			}
+		});
+		$(".control-normal-list .openmusic").on('click',function(){
+			if(!$("#bgmusic").length) return;
+			var $this = $(this),stopicon = $this.find('.isstop'),videobgobj = $(".pcbgBox .videoBg");
+			if ($this.attr('data-open')=='1') {
+				stopicon.removeClass('display-none');
+				$("#bgmusic")[0].pause();
+				$this.attr('data-open','2');
+			}else{
+				$("#bgmusic")[0].play().then(() => {
+	           		stopicon.addClass('display-none');
+					$this.attr('data-open','1');
+		        }).catch(err => {
+		            console.log('您的浏览器暂不支持自动播放音频，请通过点击右下角的音频按钮播放');
+		        });
+		        if(videobgobj.length){
+					var videosrc = videobgobj.attr('data-src'), videosrcs = videosrc.split('.'), videotype = ( videosrcs[videosrcs.length-1] ? videosrcs[videosrcs.length-1] : '' );
+					if(videotype.indexOf('m3u8') != -1){
+						videobgobj[0].volume = 1;
+						videobgobj[0].play();
+					}
+				}
+			}
+		});
+		if(XCV3Config.gametype != 'baping' && XCV3Config.openbgmusic=='1' && $("#bgmusic").length){ 
+			// 背景音乐 2.3MB：不在解析期起播（会自动播放被拦但仍全量下载），
+			// 交给 screenimportcj.deferMedia 在首屏列表可见后再触发。
+			window.__importcjAutoMusic = true;
+		}
+		keyboardJS.bind('1', function(e) {
+			$(".control-normal-list .openmusic").trigger('click');
+		});
+		keyboardJS.bind('2', function(e) {
+			$(".control-normal-list .opendm").trigger('click');
+		});
+		keyboardJS.bind('3', function(e) {
+			$(".control-normal-list .openqr").trigger('click');
+		});
+		keyboardJS.bind('4', function(e) {
+			$(".control-normal-list .openfull").trigger('click');
+		});
+		keyboardJS.bind('5', function(e) {
+			$(".hdQrbox img").trigger('dblclick');
+		});
+		
+						keyboardJS.bind('q', function(e) {
+					$(".control-module-list .icon-box[data-module='shouye']").trigger('click');
+				});
+									keyboardJS.bind('e', function(e) {
+					$(".control-module-list .icon-box[data-module='msg']").trigger('click');
+				});
+											keyboardJS.bind('z', function(e) {
+					$(".control-module-list .icon-box[data-module='vote']").trigger('click');
+				});
+									keyboardJS.bind('w', function(e) {
+					$(".control-module-list .icon-box[data-module='sign']").trigger('click');
+				});
+									keyboardJS.bind('r', function(e) {
+					$(".control-module-list .icon-box[data-module='shake']").trigger('click');
+				});
+									keyboardJS.bind('t', function(e) {
+					$(".control-module-list .icon-box[data-module='redpack']").trigger('click');
+				});
+									keyboardJS.bind('y', function(e) {
+					$(".control-module-list .icon-box[data-module='lottery']").trigger('click');
+				});
+									keyboardJS.bind('u', function(e) {
+					$(".control-module-list .icon-box[data-module='shuqian']").trigger('click');
+				});
+									keyboardJS.bind('i', function(e) {
+					$(".control-module-list .icon-box[data-module='answerbs']").trigger('click');
+				});
+									keyboardJS.bind('o', function(e) {
+					$(".control-module-list .icon-box[data-module='dgshake']").trigger('click');
+				});
+									keyboardJS.bind('p', function(e) {
+					$(".control-module-list .icon-box[data-module='jjb']").trigger('click');
+				});
+									keyboardJS.bind('alt+b', function(e) {
+					$(".control-module-list .icon-box[data-module='cutfruit']").trigger('click');
+				});
+									keyboardJS.bind('alt+n', function(e) {
+					$(".control-module-list .icon-box[data-module='liuyancj']").trigger('click');
+				});
+									keyboardJS.bind('d', function(e) {
+					$(".control-module-list .icon-box[data-module='bigcj']").trigger('click');
+				});
+									keyboardJS.bind('f', function(e) {
+					$(".control-module-list .icon-box[data-module='tug']").trigger('click');
+				});
+									keyboardJS.bind('g', function(e) {
+					$(".control-module-list .icon-box[data-module='threed']").trigger('click');
+				});
+									keyboardJS.bind('h', function(e) {
+					$(".control-module-list .icon-box[data-module='dzqy']").trigger('click');
+				});
+									keyboardJS.bind('j', function(e) {
+					$(".control-module-list .icon-box[data-module='livemark']").trigger('click');
+				});
+									keyboardJS.bind('k', function(e) {
+					$(".control-module-list .icon-box[data-module='yaohao']").trigger('click');
+				});
+									keyboardJS.bind('l', function(e) {
+					$(".control-module-list .icon-box[data-module='ppqd']").trigger('click');
+				});
+									keyboardJS.bind('x', function(e) {
+					$(".control-module-list .icon-box[data-module='ydj']").trigger('click');
+				});
+									keyboardJS.bind('c', function(e) {
+					$(".control-module-list .icon-box[data-module='monkey']").trigger('click');
+				});
+									keyboardJS.bind('v', function(e) {
+					$(".control-module-list .icon-box[data-module='horse']").trigger('click');
+				});
+									keyboardJS.bind('b', function(e) {
+					$(".control-module-list .icon-box[data-module='car']").trigger('click');
+				});
+									keyboardJS.bind('n', function(e) {
+					$(".control-module-list .icon-box[data-module='bike']").trigger('click');
+				});
+									keyboardJS.bind('m', function(e) {
+					$(".control-module-list .icon-box[data-module='mls']").trigger('click');
+				});
+									keyboardJS.bind('m', function(e) {
+					$(".control-module-list .icon-box[data-module='swim']").trigger('click');
+				});
+									keyboardJS.bind('c', function(e) {
+					$(".control-module-list .icon-box[data-module='mouse']").trigger('click');
+				});
+									keyboardJS.bind('c+1', function(e) {
+					$(".control-module-list .icon-box[data-module='normalcj']").trigger('click');
+				});
+									keyboardJS.bind('mm', function(e) {
+					$(".control-module-list .icon-box[data-module='cjx']").trigger('click');
+				});
+									keyboardJS.bind('nn', function(e) {
+					$(".control-module-list .icon-box[data-module='zjd']").trigger('click');
+				});
+											keyboardJS.bind('9', function(e) {
+					$(".control-module-list .icon-box[data-module='shakestart']").trigger('click');
+				});
+									keyboardJS.bind('ctrl+p', function(e) {
+					$(".control-module-list .icon-box[data-module='photocj']").trigger('click');
+				});
+									keyboardJS.bind('8', function(e) {
+					$(".control-module-list .icon-box[data-module='importcj']").trigger('click');
+				});
+									keyboardJS.bind('ctrl+a', function(e) {
+					$(".control-module-list .icon-box[data-module='dzp']").trigger('click');
+				});
+									keyboardJS.bind('alt+h', function(e) {
+					$(".control-module-list .icon-box[data-module='hbwall']").trigger('click');
+				});
+									keyboardJS.bind('alt+d', function(e) {
+					$(".control-module-list .icon-box[data-module='dhh']").trigger('click');
+				});
+									keyboardJS.bind('alt+m', function(e) {
+					$(".control-module-list .icon-box[data-module='mapqd']").trigger('click');
+				});
+									keyboardJS.bind('alt+p', function(e) {
+					$(".control-module-list .icon-box[data-module='ddp']").trigger('click');
+				});
+									keyboardJS.bind('shift+q', function(e) {
+					$(".control-module-list .icon-box[data-module='jumprace']").trigger('click');
+				});
+									keyboardJS.bind('alt+j', function(e) {
+					$(".control-module-list .icon-box[data-module='clickrace']").trigger('click');
+				});
+									keyboardJS.bind('alt+l', function(e) {
+					$(".control-module-list .icon-box[data-module='puzzle']").trigger('click');
+				});
+									keyboardJS.bind('alt+2', function(e) {
+					$(".control-module-list .icon-box[data-module='qdbook']").trigger('click');
+				});
+									keyboardJS.bind('alt+3', function(e) {
+					$(".control-module-list .icon-box[data-module='mosaicqd']").trigger('click');
+				});
+									keyboardJS.bind('alt+4', function(e) {
+					$(".control-module-list .icon-box[data-module='photowall']").trigger('click');
+				});
+									keyboardJS.bind('alt+6', function(e) {
+					$(".control-module-list .icon-box[data-module='lantern']").trigger('click');
+				});
+									keyboardJS.bind('alt+7', function(e) {
+					$(".control-module-list .icon-box[data-module='rankreport']").trigger('click');
+				});
+									keyboardJS.bind('alt+8', function(e) {
+					$(".control-module-list .icon-box[data-module='swingsnake']").trigger('click');
+				});
+									keyboardJS.bind('alt+9', function(e) {
+					$(".control-module-list .icon-box[data-module='bigmenu']").trigger('click');
+				});
+									keyboardJS.bind('shift+w', function(e) {
+					$(".control-module-list .icon-box[data-module='lightfire']").trigger('click');
+				});
+									keyboardJS.bind('shift+e', function(e) {
+					$(".control-module-list .icon-box[data-module='airplane']").trigger('click');
+				});
+					});
+
+var videobgobj = $(".pcbgBox .videoBg");
+if(videobgobj.length){
+	var videosrc = videobgobj.attr('data-src'),videosrcs = videosrc.split('.'),videotype = (videosrcs[videosrcs.length-1] ? videosrcs[videosrcs.length-1] : '');
+	if(videotype.indexOf('m3u8') > -1){
+		require(['hls'],function (Hls) {
+			var hls = new Hls();
+			hls.loadSource(videosrc);
+			hls.attachMedia(videobgobj[0]);
+			videobgobj[0].play().then(function(){}).catch(function(err){
+				videobgobj[0].volume = 0;
+	            videobgobj[0].play();
+	        });
+		});
+	}else{
+		videobgobj[0].oncanplaythrough = function(){
+			require(['screencore'],function (screencore) {
+				screencore.videofullScreen(".videoBg",screencore.getvideoData(videobgobj[0]));
+				videobgobj[0].play().then(function(){}).catch(function(err){
+					videobgobj[0].volume = 0;
+		            videobgobj[0].play();
+		        });
+		    });
+		};
+		require(['screencore'],function (screencore) {
+			var videoObj = videobgobj[0],isPlaying = (!videoObj.paused && !videoObj.ended),isMuted = videoObj.muted;
+			if(isPlaying && isMuted){
+				$(".full-main").append(`<a class="btn btn-primary btn-play mxc-notification" style="position:absolute;left:10px;top:10px;font-size:24px;color:#fff;z-index:10;cursor:pointer;opacity:0.01"></a>`)
+				$(".btn-play").on('click',function(){
+					videoObj.muted = !videoObj.muted;
+					if($(this).hasClass('mxc-notificationfill')){
+						$(this).removeClass('mxc-notificationfill').addClass('mxc-notification')
+					}else{
+						$(this).removeClass('mxc-notification').addClass('mxc-notificationfill')
+					}
+				});
+			}
+		});
+	}
+}
+
+window.addEventListener("offline", function (e) {
+  $(".offlinebox").fadeIn();
+});
+window.addEventListener("online", function (e) {
+  $(".offlinebox").fadeOut();
+});
+</script>
+<style>.pub-module-name-price{height:30px;line-height:30px;font-size:14px}.help-shouye{width:551px;height:413px}.threeBox .headImg{border:10px solid #2997d8}.new-sign .avatar{box-shadow:0 0 30px #2997d8;border:5px solid #2997d8}.ballBox .ballpercent{text-shadow:0 0 5px #fff,0 0 10px #fff,0 0 15px #fff,0 0 20px #6621ed,0 0 35px #6621ed,0 0 40px #6621ed,0 0 50px #6621ed,0 0 75px #6621ed}.bigcj-maskbox div{background:rgba(0,0,0,0.4)}.photowall-des-box{padding:.1rem .28rem}.des-calc{margin:.1rem 0}.des-timeaddr{padding-top:.1rem}.photowall-panel-box{padding:.1rem .28rem}.qdbook-body ul li{border-left:1px solid #ffa200}.bg-primary{background-color:#2fd986!important}.label-primary{background-color:#ff9500}.zam-activitylist-timeline-itemright-name{font-size:19px}.btn-primary{background-color:#fd8c99}.wall-list .wall-item-box .wall-msg-box .wall-user-bg {z-index: 1;}.lottery-luckers-name div,.right-luckername div,.lottery-userBox-item p{font-weight:bold;color:#ffff92;text-shadow:.1rem 0rem .2rem #ff5c26,-0.1rem 0rem .2rem #ff5c26,0rem .1rem .2rem #ff5c26,0rem -0.1rem .2rem #ff5c26}.bigcj-popBox ul li .popusername div{white-space:nowrap;word-break:break-all;font-weight:bold;color:#ffff92;text-shadow:.1rem 0rem .2rem #ff5c26,-0.1rem 0rem .2rem #ff5c26,0rem .1rem .2rem #ff5c26,0rem -0.1rem .2rem #ff5c26}.bigcj-maskbox div{background:rgba(0,0,0,0.2)}.bigcj-cube div{background-color:#f00}.bigmenu-container{border:2px solid #ffaf77ad}</style><style type="text/css">.bigcj-popBox ul li .popusername div{white-space:nowrap;word-break:break-all;font-weight:bold;color:#ffff92;text-shadow:.1rem 0rem .2rem #ff5c26,-0.1rem 0rem .2rem #ff5c26,0rem .1rem .2rem #ff5c26,0rem -0.1rem .2rem #ff5c26}#container div img{margin-top:43px}</style>
+<style type="text/css">
+.loadadvbox{
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: #fff;
+    z-index: 99999999;
+}
+.loadadvbox .loadadv-iconbox{
+    width: 30px;
+    height: 30px;
+}
+.loadadvbox .loadadv-iconbox.hidden{display: none}
+.loadadvbox .loadadv-icon{
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    border: 2px solid #999;
+    border-radius: 50%;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    animation: cssload-spin .4s infinite linear;
+    -webkit-animation: cssload-spin .4s infinite linear;
+}
+.loadadvbox .loadadv-iconimg{
+    width: 100%;
+}
+.loadadvbox .loadadv-iconimg.hidden{display: none}
+.loadadvbox .loadadv-iconimg img{
+    max-width: 80%;
+    animation: loadimgani 1s infinite cubic-bezier(0.1, 0.15, 0.9, 1);
+    display: inline-block;
+}
+@keyframes loadimgani {
+    0% {
+      transform: translateY(0px);
+    }
+    25% {
+      transform: translateY(6px);
+    }
+    50% {
+      transform: translateY(0px);
+    }
+    75% {
+      transform: translateY(-6px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+}
+.loadadvbox .loadadvtxt{
+    width: 100%;
+    padding: 0 0.24rem;
+    margin-top: 15px;
+    color: #000;
+    font-size: 24px;
+    text-align: center;
+}
+.loadadvbox .loadadvtxt.hidden{display: none}
+@keyframes cssload-spin{100%{transform:rotate(360deg);transform:rotate(360deg)}}
+.advbox{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999999;
+    transform: scale(1);
+    -webkit-transform: scale(1); 
+}
+.advboxani {
+    animation: scales 1.5s ease;
+    -webkit-animation: scales 1.5s ease;
+}
+@keyframes scales {
+    from {
+        transform: scale(1.2);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+.advboxanihide {
+    animation: scalehide 1s ease;
+    -webkit-animation: scalehide 1s ease;
+}
+@keyframes scalehide {
+    from {
+      opacity: 1
+    }
+    to {
+      opacity: 0
+    }
+}
+.advbox .scrollbox{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+.advbox .scrollbox .advimg{
+    width: 100%;
+    height: auto;
+}
+.advbox .advinfobox{
+    position: absolute;
+    top:0;
+    left:0;
+    display: none;
+}
+.advbox .advinfobox .advdjsbox{
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    height: 72px;
+    line-height: 72px;
+    background-color: rgba(0,0,0,0.42);
+    color: #fff;
+    border-radius: 36px;
+    padding: 0 42px;
+    font-size: 32px;
+    z-index: 1;
+    max-width: calc(100% - 48px);
+    box-sizing: border-box;
+}
+.advbox .advinfobox .advdjsbox .advseconds{width:62px;margin-right: 10px;text-align: center;}
+.advbox .advinfobox .advdjsbox .advtitle{
+    max-width: calc(100% - 84px);
+    margin-right: 10px;
+}
+.advbox .advinfobox .advdjsbox .advtitle.hidden{
+    display: none;
+}
+.advbox .advinfobox .advdetailbox{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    padding: 0 34px;
+    font-size:36px;
+    color: #fff;
+    background-color: rgba(0,0,0,0.42);
+    font-weight: 600;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+.advbox .advinfobox .advdetailbox.hidden{
+    display: none
+}
+.advbox .advinfobox .advdetailbox div{
+    line-height: 120px;
+}
+.advbox .advinfobox .advdetailbox .lefttxt{
+    float:left;
+}
+.advbox .advinfobox .advdetailbox .righticon{
+    float:right;
+}
+.advbox .advinfobox .advclose{
+    position: fixed;
+    bottom: 140px;
+    right: 24px;
+    height: 72px;
+    line-height: 72px;
+    background-color: rgba(0,0,0,0.42);
+    color: #fff;
+    border-radius: 36px;
+    padding: 0 42px;
+    font-size: 32px;
+    letter-spacing: 2px;
+    z-index: 1;
+    cursor: pointer;
+}
+.advbox .advinfobox .advclose.hidden{
+    display: none;
+}
+.advbox .advinfobox .advclose.alignbottom{
+    bottom:40px;
+}
+</style>
+<script type="text/javascript">
+var advdjstimer = null;
+if(XCV3Config.adv.open && XCV3Config.adv.open == '1'){
+    if(XCV3Config.adv.open=='1' && (XCV3Config.adv.loadopen == '1' || XCV3Config.adv.advopen == '1')){
+        if(XCV3Config.adv.loadopen == '1'){
+            $("body").append(`
+                <section class="loadadvbox zam-app-flex-ajCenter">
+                    <div class="loadadv-iconimg zam-app-flex-ajCenter${XCV3Config.adv.loadimg === '' ? ' hidden' : ''}">
+                        <img src="${XCV3Config.adv.loadimg}" />
+                    </div>
+                    <div class="loadadv-iconbox${XCV3Config.adv.loadimg != '' ? ' hidden' : ''}">
+                        <div class="loadadv-icon"></div>
+                    </div>
+                    <div class="loadadvtxt${XCV3Config.adv.loadtxt==='' ? ' hidden' : ''}">${XCV3Config.adv.loadtxt==='' ? '' : XCV3Config.adv.loadtxt}</div>
+            </section>`);
+            if(XCV3Config.adv.advopen == '1' && XCV3Config.adv.advimg != ''){
+                var img = new Image();
+                img.onload = img.onerror = function(){
+                    setTimeout(function(){
+                        $(".loadadvbox").remove();
+                        $("body").append(`
+                            <section class="advbox zam-app-flex-ajCenter">
+                                <div class="scrollbox">
+                                    <img class="advimg" src="${XCV3Config.adv.advimg}">
+                                </div>
+                                <div class="advinfobox">
+                                    <div class="advdjsbox zam-app-flex">
+                                        <div class="advtitle limitbox${XCV3Config.adv.advtitle==='' ? ' hidden' : ''}">${XCV3Config.adv.advtitle==='' ? '' : XCV3Config.adv.advtitle}</div>
+                                        <div class="advseconds">${XCV3Config.adv.advtime}</div>秒
+                                    </div>
+                                    <div class="advdetailbox${XCV3Config.adv.advurl==='' ? ' hidden' : ''}">
+                                        <div class="lefttxt">查看详情</div>
+                                        <div class="righticon"><i class="mxc-right"></i></div>
+                                    </div>
+                                    <div class="advclose${XCV3Config.adv.advclose==='2' ? ' hidden' : ''}${XCV3Config.adv.advurl==='' ? ' alignbottom' : ''}">${XCV3Config.adv.advclose==='2' ? '' : '跳过'}</div>
+                                </div>
+                            </section>
+                        `);
+                        $("body").on('click','.advbox .advinfobox .advdetailbox',function(){
+                            if(XCV3Config.adv.advurl=='') return false;
+                            clearInterval(advdjstimer);
+                            window.location.href = XCV3Config.adv.advurl;
+                        });
+                        $("body").on('click','.advbox .advinfobox .advclose',function(){
+                            clearInterval(advdjstimer);
+                            $(".advbox").remove();
+                        });
+                        $('.advbox').addClass('advboxani').one('webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', function () {
+                            $(this).find('.advinfobox').fadeIn();
+                            var advseconds = XCV3Config.adv.advtime;
+                            advdjstimer = setInterval(function(){
+                                advseconds--;
+                                $(".advbox .advdjsbox .advseconds").text(advseconds);
+                                if(advseconds <= 0){
+                                    clearInterval(advdjstimer);
+                                    $('.advbox').addClass('advboxanihide').one('webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', function () {
+                                        $(".advbox").remove();
+                                    })
+                                }
+                            },1e3);      
+                        });
+                    },XCV3Config.adv.loadtime * 1e3);
+                }
+                img.src = XCV3Config.adv.advimg;
+            }else{
+                setTimeout(function(){
+                    $(".loadadvbox").remove();
+                },XCV3Config.adv.loadtime * 1e3)
+            }
+        }else{
+            if(XCV3Config.adv.advopen == '1' && XCV3Config.adv.advimg != ''){
+                var img = new Image();
+                img.onload = img.onerror = function(){
+                    $("body").append(`
+                        <section class="advbox zam-app-flex-ajCenter">
+                            <div class="scrollbox">
+                                <img class="advimg" src="${XCV3Config.adv.advimg}">
+                            </div>
+                            <div class="advinfobox">
+                                <div class="advdjsbox zam-app-flex">
+                                    <div class="advtitle limitbox${XCV3Config.adv.advtitle==='' ? ' hidden' : ''}">${XCV3Config.adv.advtitle==='' ? '' : XCV3Config.adv.advtitle}</div>
+                                    <div class="advseconds">${XCV3Config.adv.advtime}</div>秒
+                                </div>
+                                <div class="advdetailbox${XCV3Config.adv.advurl==='' ? ' hidden' : ''}">
+                                    <div class="lefttxt">查看详情</div>
+                                    <div class="righticon"><i class="mxc-right"></i></div>
+                                </div>
+                                <div class="advclose${XCV3Config.adv.advclose==='2' ? ' hidden' : ''}${XCV3Config.adv.advurl==='' ? ' alignbottom' : ''}">${XCV3Config.adv.advclose==='2' ? '' : '跳过1'}</div>
+                            </div>
+                        </section>
+                    `);
+                    $("body").on('click','.advbox .advinfobox .advdetailbox',function(){
+                        if(XCV3Config.adv.advurl=='') return false;
+                        clearInterval(advdjstimer);
+                        window.location.href = XCV3Config.adv.advurl;
+                    });
+                    $("body").on('click','.advbox .advinfobox .advclose',function(){
+                        clearInterval(advdjstimer);
+                        $(".advbox").remove();
+                    });
+                    $('.advbox').addClass('advboxani').one('webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', function () {
+                        $(this).find('.advinfobox').fadeIn();
+                        var advseconds = XCV3Config.adv.advtime;
+                        advdjstimer = setInterval(function(){
+                            advseconds--;
+                            $(".advbox .advdjsbox .advseconds").text(advseconds);
+                            if(advseconds <= 0){
+                                clearInterval(advdjstimer);
+                                $('.advbox').addClass('advboxanihide').one('webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', function () {
+                                    $(".advbox").remove();
+                                })
+                            }
+                        },1e3);      
+                    });
+                };
+                img.src = XCV3Config.adv.advimg;
+            }
+        }
+    }
+}
+</script>
+</body>
+</html>
